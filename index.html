@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" id="metaThemeColor" content="#0d9488">
     <title>FazzTahfidzKu — Hafal Al-Qur'an Modern &amp; Sistematis</title>
-	<link rel="icon" type="image/svg+xml" href="fazz_logo.png">
+    <link rel="icon" type="image/svg+xml" href="fazz_logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -183,20 +183,10 @@
         }
 
         @keyframes floatUp {
-            0% {
-                transform: translateY(0) translateX(0) scale(0.85);
-                opacity: 0;
-            }
-            15% {
-                opacity: 0.85;
-            }
-            80% {
-                opacity: 0.65;
-            }
-            100% {
-                transform: translateY(-105vh) translateX(var(--drift, 14px)) scale(1.05);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
+            15% { opacity: 0.85; }
+            80% { opacity: 0.65; }
+            100% { transform: translateY(-105vh) translateX(var(--drift, 14px)) scale(1.05); opacity: 0; }
         }
 
         .sparkle {
@@ -248,7 +238,7 @@
             height: 100%;
             object-fit: cover;
             display: block;
-			border-radius:50%;
+            border-radius: 50%;
         }
 
         @keyframes logoEntrance {
@@ -266,6 +256,7 @@
             z-index: 2;
             font-size: 1.85rem;
             font-weight: 800;
+			color:cyan;
             letter-spacing: -0.02em;
             line-height: 1.2;
             margin-bottom: 0.45rem;
@@ -327,7 +318,7 @@
             font-weight: 800;
             font-size: 0.95rem;
             letter-spacing: -0.01em;
-			color:lime;
+            color: lime;
         }
 
         .splash-skip {
@@ -692,14 +683,16 @@
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
 
+        /* ================= ACTION BUTTONS (DENGAN TERJEMAH PER KATA) ================= */
         .action-row {
             display: grid;
-            grid-template-columns: 1fr auto;
+            grid-template-columns: 1fr 1fr;
             gap: 0.55rem;
             margin-top: 0.8rem;
         }
 
         .btn-primary-range {
+            grid-column: 1 / -1;
             min-height: 46px;
             border: none;
             border-radius: var(--radius-md);
@@ -717,25 +710,35 @@
             transition: transform 0.15s ease;
         }
 
+        @media (min-width: 640px) {
+            .action-row {
+                grid-template-columns: 1.4fr auto auto;
+            }
+            .btn-primary-range {
+                grid-column: auto;
+            }
+        }
+
         .btn-primary-range:active {
             transform: scale(0.98);
         }
 
         .btn-secondary {
-            min-height: 46px;
-            padding: 0 0.9rem;
+            min-height: 44px;
+            padding: 0 0.8rem;
             border-radius: var(--radius-md);
             border: 1.5px solid var(--border);
             background: var(--surface);
             color: var(--text);
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.35rem;
+            transition: all 0.2s ease;
         }
 
         .btn-secondary.active-toggle {
@@ -852,6 +855,7 @@
             color: #fff;
         }
 
+        /* ================= STANDARD ARABIC BOX ================= */
         .arabic-box {
             font-family: 'Amiri Quran', serif;
             font-size: 1.85rem;
@@ -871,6 +875,64 @@
             }
         }
 
+        /* ================= WORD-BY-WORD (TERJEMAH PER KATA) ================= */
+        .wbw-container {
+            display: flex;
+            flex-wrap: wrap;
+            direction: rtl;
+            gap: 0.5rem 0.42rem;
+            margin: 0.35rem 0 0.95rem;
+            user-select: none;
+        }
+
+        .wbw-item {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.35rem 0.58rem 0.45rem;
+            min-width: 58px;
+            max-width: 150px;
+            transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .wbw-item.end-marker {
+            background: var(--primary-soft);
+            border-color: var(--primary-ring);
+            min-width: 44px;
+            justify-content: center;
+        }
+
+        .wbw-ar {
+            font-family: 'Amiri Quran', serif;
+            font-size: 1.65rem;
+            line-height: 1.85;
+            color: var(--text);
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .wbw-ar {
+                font-size: 1.95rem;
+            }
+        }
+
+        .wbw-tr {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            direction: ltr;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            text-align: center;
+            line-height: 1.25;
+            margin-top: 0.15rem;
+            word-break: break-word;
+        }
+
+        /* Blur / Hide States untuk Mode Sebagian & Uji Hafal */
         .blur-word {
             filter: blur(7px);
             background: var(--blur-chip);
@@ -885,13 +947,36 @@
             background: transparent;
         }
 
-        .hide-all .arabic-box {
+        .wbw-item.blur-wbw {
+            cursor: pointer;
+            background: var(--blur-chip);
+        }
+
+        .wbw-item.blur-wbw .wbw-ar,
+        .wbw-item.blur-wbw .wbw-tr {
+            filter: blur(7px);
+            transition: filter 0.2s ease;
+        }
+
+        .wbw-item.blur-wbw.revealed {
+            background: var(--surface-subtle);
+            border-color: var(--primary);
+        }
+
+        .wbw-item.blur-wbw.revealed .wbw-ar,
+        .wbw-item.blur-wbw.revealed .wbw-tr {
+            filter: blur(0);
+        }
+
+        .hide-all .arabic-box,
+        .hide-all .wbw-container {
             filter: blur(11px);
             cursor: pointer;
             transition: filter 0.25s ease;
         }
 
-        .hide-all.revealed .arabic-box {
+        .hide-all.revealed .arabic-box,
+        .hide-all.revealed .wbw-container {
             filter: blur(0);
         }
 
@@ -1053,21 +1138,19 @@
     </div>
 
     <div class="brand-mark-wrap">
-	
         <div class="brand-mark" aria-hidden="true">
-            <!-- Ganti src dengan path gambar logo Anda jika punya file lokal, misal: tahfidz_logo.png -->
             <svg class="brand-logo-img" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M32 14C24.5 10.5 15.5 11 10 15.5V48.5C15.5 44 24.5 43.5 32 47C39.5 43.5 48.5 44 54 48.5V15.5C48.5 11 39.5 10.5 32 14Z" fill="rgba(255,255,255,0.18)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
                 <path d="M32 14V47" stroke="#99f6e4" stroke-width="2.5" stroke-linecap="round"/>
                 <circle cx="32" cy="28" r="5" stroke="#ffffff" stroke-width="2.5"/>
                 <path d="M32 21L34 26L39 28L34 30L32 35L30 30L25 28L30 26L32 21Z" fill="#ffffff"/>
             </svg>
-			<img src="fazz_logo.png" alt="fasawwa-ahmadi-aqna" class="brand-logo-img" decoding="async" style="width:99px;height:auto;" loading="eager">
+            <img src="fazz_logo.png" alt="fasawwa-ahmadi-aqna" class="brand-logo-img" decoding="async" style="width:99px;height:auto;" loading="eager">
         </div>
     </div>
 
     <div class="brand-name">FazzTahfidzKu</div>
-    <p class="brand-tagline">Menghafal Al-Qur'an bertahap dengan metode 3T, pengulangan murottal otomatis, dan pelacak progres.</p>
+    <p class="brand-tagline">Menghafal Al-Qur'an bertahap dengan metode 3T, terjemah per kata, dan pelacak progres.</p>
 </div>
 
 <!-- ================= SPLASH SCREEN SLIDER ================= -->
@@ -1087,10 +1170,10 @@
             </div>
 
             <div class="splash-slide">
-                <div class="slide-visual">🧩</div>
-                <span class="slide-pill">Langkah 2 • Latihan Aktif</span>
-                <h2>Uji Ingatan &amp; Ulang Audio Otomatis</h2>
-                <p>Gunakan mode <strong>Sembunyikan Sebagian</strong> atau <strong>Uji Hafal</strong>, lalu ketuk ayat saat lupa. Atur pengulangan murottal otomatis per ayat sesuai target Anda.</p>
+                <div class="slide-visual">🔤</div>
+                <span class="slide-pill">Langkah 2 • Paham Makna</span>
+                <h2>Terjemah Per Kata &amp; Uji Ingatan</h2>
+                <p>Aktifkan fitur <strong>Per Kata</strong> untuk memahami arti setiap lafaz pada ayat panjang, lalu latih ingatan dengan mode <strong>Sebagian</strong> atau <strong>Uji Hafal</strong>.</p>
             </div>
 
             <div class="splash-slide">
@@ -1116,7 +1199,7 @@
 <header class="app-header">
     <div class="header-inner">
         <div>
-            <div class="brand-badge">✨ Metode 3T • Mobile Ready</div>
+            <div class="brand-badge">✨ Metode 3T • Per Kata</div>
             <h1>FazzTahfidzKu</h1>
             <p>Menghafal Al-Qur'an bertahap &amp; terukur dari HP</p>
         </div>
@@ -1142,12 +1225,12 @@
 
     <details class="guide-details">
         <summary>
-            <span>💡 Tips Cepat Menghafal Sistematis (Ketuk untuk buka)</span>
+            <span>💡 Tips Menghafal Ayat Panjang &amp; Sistematis (Ketuk)</span>
             <span>▾</span>
         </summary>
         <ol class="guide-list">
-            <li><strong>Talqin:</strong> Pilih 3–5 ayat, atur <em>Tikrar</em> ke <strong>3x–5x</strong>, lalu dengarkan sambil menyimak lafaz &amp; tajwid.</li>
-            <li><strong>Tikrar:</strong> Ulangi bacaan bersama audio, lalu aktifkan mode <strong>Sebagian</strong> untuk melatih sambungan kata.</li>
+            <li><strong>Pahami Per Kata:</strong> Nyalakan tombol <strong>🔤 Per Kata</strong> saat menghafal ayat panjang agar otak mengingat alur makna tiap potongan lafaz.</li>
+            <li><strong>Talqin &amp; Tikrar:</strong> Pilih 3–5 ayat, atur <em>Tikrar</em> ke <strong>3x–5x</strong>, dengarkan audio lalu aktifkan mode <strong>Sebagian</strong>.</li>
             <li><strong>Tasmi':</strong> Aktifkan <strong>Uji Hafal</strong>, baca dari ingatan, lalu ketuk kartu ayat jika ingin mengintip.</li>
         </ol>
     </details>
@@ -1199,6 +1282,9 @@
         <div class="action-row">
             <button class="btn-primary-range" id="playRangeBtn" onclick="togglePlayRange()">
                 ▶️ Putar Rentang Ayat
+            </button>
+            <button class="btn-secondary active-toggle" id="toggleWbwBtn" onclick="toggleWordByWord()">
+                🔤 Per Kata: ON
             </button>
             <button class="btn-secondary active-toggle" id="toggleTransBtn" onclick="toggleTranslation()">
                 🌐 Arti: ON
@@ -1352,8 +1438,10 @@
     /* ================= QURAN & TAHSIN LOGIC ================= */
     let currentSurahData = null;
     let currentTranslationData = null;
+    let wordByWordData = {}; // Menyimpan data terjemah per kata per nomor ayat
     let currentMode = 'normal';
     let showTranslation = true;
+    let showWordByWord = localStorage.getItem('tahfidz_wbw_enabled') !== 'false';
     let memorizedData = JSON.parse(localStorage.getItem('tahfidz_progress_v2')) || {};
 
     const audioPlayer = document.getElementById('audioPlayer');
@@ -1369,9 +1457,16 @@
     const qariSelect = document.getElementById('qariSelect');
     const ayahContainer = document.getElementById('ayahContainer');
 
+    function updateWbwButtonUI() {
+        const btn = document.getElementById('toggleWbwBtn');
+        btn.textContent = `🔤 Per Kata: ${showWordByWord ? 'ON' : 'OFF'}`;
+        btn.classList.toggle('active-toggle', showWordByWord);
+    }
+
     async function init() {
         initTheme();
         initSplash();
+        updateWbwButtonUI();
         try {
             const res = await fetch('https://api.alquran.cloud/v1/surah');
             const json = await res.json();
@@ -1390,14 +1485,17 @@
     async function loadSurah(surahNumber) {
         stopAudio();
         localStorage.setItem('tahfidz_last_surah', surahNumber);
-        ayahContainer.innerHTML = `<div class="state-box">Mengambil teks &amp; audio surah...</div>`;
+        ayahContainer.innerHTML = `<div class="state-box">Mengambil teks, audio &amp; terjemah per kata...</div>`;
+        wordByWordData = {};
 
         const qari = qariSelect.value;
 
         try {
-            const [arRes, idRes] = await Promise.all([
+            const [arRes, idRes, wbwRes] = await Promise.all([
                 fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/${qari}`),
-                fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/id.indonesian`)
+                fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/id.indonesian`),
+                fetch(`https://api.quran.com/api/v4/verses/by_chapter/${surahNumber}?language=id&words=true&word_fields=text_uthmani&per_page=300`)
+                    .catch(() => null)
             ]);
 
             const arJson = await arRes.json();
@@ -1405,6 +1503,16 @@
 
             currentSurahData = arJson.data;
             currentTranslationData = idJson.data;
+
+            // Parsing data terjemah per kata dari Quran.com API v4
+            if (wbwRes && wbwRes.ok) {
+                const wbwJson = await wbwRes.json();
+                if (wbwJson && Array.isArray(wbwJson.verses)) {
+                    wbwJson.verses.forEach(verse => {
+                        wordByWordData[verse.verse_number] = verse.words || [];
+                    });
+                }
+            }
 
             const maxAyah = currentSurahData.numberOfAyahs;
             startAyahInput.max = maxAyah;
@@ -1442,6 +1550,7 @@
             const ayah = currentSurahData.ayahs[i];
             const trans = currentTranslationData.ayahs[i];
             const isMem = surahMem.includes(ayah.numberInSurah);
+            const words = wordByWordData[ayah.numberInSurah];
 
             activeAyahList.push({
                 index: i,
@@ -1449,7 +1558,11 @@
                 audio: ayah.audio
             });
 
-            const formattedArabic = formatArabicText(ayah.text, currentMode);
+            // Pilih tampilan Per Kata jika aktif & data tersedia, atau tampilan standar
+            const arabicDisplayHtml = (showWordByWord && words && words.length > 0)
+                ? renderWordByWordBox(words, currentMode)
+                : `<div class="arabic-box">${formatArabicText(ayah.text, currentMode)}</div>`;
+
             const extraClasses = [
                 currentMode === 'hideAll' ? 'hide-all' : '',
                 isMem ? 'memorized' : ''
@@ -1469,7 +1582,7 @@
                         </div>
                     </div>
                     <div class="peek-hint">Ketuk kartu untuk mengintip ayat</div>
-                    <div class="arabic-box">${formattedArabic}</div>
+                    ${arabicDisplayHtml}
                     <div class="translation-box ${showTranslation ? '' : 'hidden'}">
                         <strong>${ayah.numberInSurah}.</strong> ${trans.text}
                     </div>
@@ -1478,6 +1591,36 @@
         }
 
         ayahContainer.innerHTML = html || `<div class="state-box">Tidak ada ayat dalam rentang yang dipilih.</div>`;
+    }
+
+    function renderWordByWordBox(words, mode) {
+        let wordIndex = 0;
+        const itemsHtml = words.map(w => {
+            const arText = w.text_uthmani || w.text || '';
+            const isEndMarker = w.char_type_name === 'end';
+
+            if (isEndMarker) {
+                return `
+                    <div class="wbw-item end-marker">
+                        <span class="wbw-ar">${arText}</span>
+                    </div>
+                `;
+            }
+
+            const trText = (w.translation && w.translation.text) ? w.translation.text : '-';
+            const shouldBlur = (mode === 'partial' && wordIndex % 2 === 1);
+            wordIndex++;
+
+            return `
+                <div class="wbw-item ${shouldBlur ? 'blur-wbw' : ''}"
+                     ${shouldBlur ? `onclick="event.stopPropagation(); this.classList.toggle('revealed')"` : ''}>
+                    <span class="wbw-ar">${arText}</span>
+                    <span class="wbw-tr">${trText}</span>
+                </div>
+            `;
+        }).join('');
+
+        return `<div class="wbw-container">${itemsHtml}</div>`;
     }
 
     function formatArabicText(text, mode) {
@@ -1502,6 +1645,13 @@
         if (mode === 'normal') document.getElementById('modeNormal').classList.add('active');
         if (mode === 'partial') document.getElementById('modePartial').classList.add('active');
         if (mode === 'hideAll') document.getElementById('modeHideAll').classList.add('active');
+        renderAyahs();
+    }
+
+    function toggleWordByWord() {
+        showWordByWord = !showWordByWord;
+        localStorage.setItem('tahfidz_wbw_enabled', showWordByWord);
+        updateWbwButtonUI();
         renderAyahs();
     }
 
