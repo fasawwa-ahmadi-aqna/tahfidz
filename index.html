@@ -2,20 +2,27 @@
 <html lang="id" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="theme-color" id="metaThemeColor" content="#0d9488">
-    <title>FazzTahfidzKu — Hafal Al-Qur'an Modern &amp; Sistematis</title>
-	<meta name="description" content="FazzTahfidzKu: aplikasi bantu hafal Al-Qur'an bertahap dengan metode 3T, terjemah per kata, mode uji hafal, ulangan murottal otomatis, dan pelacak progres.">
-    <meta name="keywords" content="tahfidz quran, menghafal alquran, terjemah per kata, metode 3T, murottal tikrar, aplikasi hafalan quran">
+    <title>FazzTahfidzKu — Hafal Al-Qur'an Modern, Terjemah Per Kata &amp; Metode 3T</title>
+    <meta name="description" content="FazzTahfidzKu: aplikasi web bantu hafal Al-Qur'an bertahap dengan metode 3T (Talqin, Tikrar, Tasmi'), terjemah per kata, mode uji hafal, ulangan murottal otomatis, dan pelacak progres.">
+    <meta name="keywords" content="tahfidz quran, menghafal alquran, terjemah per kata, metode 3T, murottal tikrar, aplikasi hafalan quran, FazzTahfidzKu">
     <meta name="robots" content="index, follow">
-    <!-- Ganti href di bawah dengan URL asli website Anda saat sudah di-hosting -->
     <link rel="canonical" href="https://fasawwa-ahmadi-aqna.github.io/tahfidz/">
-    <!-- Open Graph (WhatsApp, Telegram, Facebook, dll.) -->
+
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
-    <meta property="og:title" content="FazzTahfidzKu — Hafal Al-Qur'an Modern & Sistematis">
+    <meta property="og:site_name" content="FazzTahfidzKu">
+    <meta property="og:title" content="FazzTahfidzKu — Hafal Al-Qur'an Modern &amp; Terjemah Per Kata">
     <meta property="og:description" content="Hafal ayat panjang lebih mudah dengan terjemah per kata, metode 3T, pengulangan audio otomatis, dan pelacak progres hafalan.">
-    <!-- Schema.org JSON-LD -->
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="FazzTahfidzKu — Hafal Al-Qur'an Modern &amp; Terjemah Per Kata">
+    <meta name="twitter:description" content="Menghafal Al-Qur'an bertahap dari HP dengan terjemah per kata, metode 3T, dan murottal berulang otomatis.">
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -24,10 +31,11 @@
       "inLanguage": "id",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
-      "description": "Aplikasi web untuk menghafal Al-Qur'an bertahap dengan metode 3T, terjemah per kata, dan murottal berulang."
+      "description": "Aplikasi web untuk menghafal Al-Qur'an bertahap dengan metode 3T, terjemah per kata, mode uji hafal, dan pengulangan murottal otomatis."
     }
     </script>
-    <link rel="icon" type="image/svg+xml" href="fazz_logo.png">
+
+    <link rel="icon" type="image/png" href="fazz_logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -278,7 +286,7 @@
             z-index: 2;
             font-size: 1.85rem;
             font-weight: 800;
-			color:cyan;
+			color: cyan;
             letter-spacing: -0.02em;
             line-height: 1.2;
             margin-bottom: 0.45rem;
@@ -475,11 +483,11 @@
             transform: scale(0.98);
         }
 
-        /* ================= TOP HERO HEADER ================= */
+        /* ================= TOP HERO HEADER (MOBILE RESPONSIVE) ================= */
         .app-header {
             background: var(--header-grad);
             color: #ffffff;
-            padding: 1.25rem 1rem 2.2rem;
+            padding: 1.2rem 0.95rem 2.2rem;
             border-bottom-left-radius: 26px;
             border-bottom-right-radius: 26px;
             position: relative;
@@ -489,9 +497,17 @@
             max-width: 820px;
             margin: 0 auto;
             display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 0.6rem;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        @media (min-width: 640px) {
+            .header-inner {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 0.75rem;
+            }
         }
 
         .brand-badge {
@@ -523,31 +539,56 @@
         }
 
         .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.38rem;
-            flex-shrink: 0;
-            flex-wrap: wrap;
-            justify-content: flex-end;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.42rem;
+            width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            .header-actions {
+                display: flex;
+                align-items: center;
+                flex-wrap: nowrap;
+                width: auto;
+                flex-shrink: 0;
+            }
         }
 
         .header-btn {
             background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.26);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             color: #fff;
-            padding: 0.48rem 0.65rem;
+            min-height: 38px;
+            padding: 0.45rem 0.5rem;
             border-radius: var(--radius-sm);
             font-family: inherit;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
             backdrop-filter: blur(6px);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+		
+		.header-btn:hover {
+            background: rgba(249, 0, 255, 0.33);
+            border: 1px solid rgba(249, 0, 255, 0.41);
             transition: transform 0.15s ease, background 0.2s ease;
         }
 
         .header-btn:active {
             transform: scale(0.96);
+        }
+
+        .header-btn.confirm-reset {
+            background: #dc2626;
+            border-color: #fca5a5;
+            color: #ffffff;
         }
 
         /* ================= MAIN CONTAINER ================= */
@@ -705,7 +746,7 @@
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
 
-        /* ================= ACTION BUTTONS (DENGAN TERJEMAH PER KATA) ================= */
+        /* ================= ACTION BUTTONS ================= */
         .action-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1167,7 +1208,7 @@
                 <circle cx="32" cy="28" r="5" stroke="#ffffff" stroke-width="2.5"/>
                 <path d="M32 21L34 26L39 28L34 30L32 35L30 30L25 28L30 26L32 21Z" fill="#ffffff"/>
             </svg>
-            <img src="fazz_logo.png" alt="fasawwa-ahmadi-aqna" class="brand-logo-img" decoding="async" style="width:99px;height:auto;" loading="eager">
+            <img src="fazz_logo.png" alt="Logo FazzTahfidzKu" class="brand-logo-img" decoding="async" style="width:99px;height:auto;" loading="eager">
         </div>
     </div>
 
@@ -1221,21 +1262,21 @@
 <header class="app-header">
     <div class="header-inner">
         <div>
-            <div class="brand-badge">✨ Metode 3T</div>
-            <h1><font color:"cyan">FazzTahfidzKu</font></h1>
+            <div class="brand-badge">✨ Metode 3T • Per Kata</div>
+            <h1 style="color:cyan">FazzTahfidzKu</h1>
             <p>Menghafal Al-Qur'an bertahap &amp; terukur dari HP</p>
         </div>
-        <div class="header-actions">
-            <button class="header-btn" onclick="playLogoSplash()" title="Putar ulang animasi logo">✦ Logo</button>
-            <button class="header-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Ganti tema terang/gelap">🌙 Gelap</button>
-            <button class="header-btn" onclick="openSplash()" title="Buka panduan slider">ℹ Intro</button>
-            <button class="header-btn" onclick="resetCurrentSurahProgress()" title="Reset progres surah ini">↺ Reset</button>
-        </div>
+        <nav class="header-actions" aria-label="Menu pengaturan aplikasi">
+            <button type="button" class="header-btn" onclick="playLogoSplash()" title="Putar ulang animasi logo">✦ Logo</button>
+            <button type="button" class="header-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Ganti tema terang/gelap">🌙 Gelap</button>
+            <button type="button" class="header-btn" onclick="openSplash()" title="Buka panduan slider">ℹ Intro</button>
+            <button type="button" class="header-btn" id="resetProgressBtn" onclick="resetCurrentSurahProgress()" title="Reset progres surah ini">↺ Reset</button>
+        </nav>
     </div>
 </header>
 
 <main class="container">
-    <section class="card progress-card">
+    <section class="card progress-card" aria-label="Progres hafalan surah">
         <div class="progress-top">
             <span class="progress-title" id="progressLabel">Memuat surah...</span>
             <span class="progress-stat" id="progressPercent">0% (0/0)</span>
@@ -1257,7 +1298,7 @@
         </ol>
     </details>
 
-    <section class="card">
+    <section class="card" aria-label="Pengaturan surah dan metode hafalan">
         <div class="controls-grid">
             <div class="field">
                 <label for="surahSelect">Surah</label>
@@ -1296,37 +1337,40 @@
 
         <div class="section-label">Mode Hafalan</div>
         <div class="mode-pills" role="tablist">
-            <button class="mode-pill active" id="modeNormal" onclick="setMode('normal')">👁️ Penuh</button>
-            <button class="mode-pill" id="modePartial" onclick="setMode('partial')">🧩 Sebagian</button>
-            <button class="mode-pill" id="modeHideAll" onclick="setMode('hideAll')">🙈 Uji Hafal</button>
+            <button type="button" class="mode-pill active" id="modeNormal" onclick="setMode('normal')">👁️ Penuh</button>
+            <button type="button" class="mode-pill" id="modePartial" onclick="setMode('partial')">🧩 Sebagian</button>
+            <button type="button" class="mode-pill" id="modeHideAll" onclick="setMode('hideAll')">🙈 Uji Hafal</button>
         </div>
 
         <div class="action-row">
-            <button class="btn-primary-range" id="playRangeBtn" onclick="togglePlayRange()">
+            <button type="button" class="btn-primary-range" id="playRangeBtn" onclick="togglePlayRange()">
                 ▶️ Putar Rentang Ayat
             </button>
-            <button class="btn-secondary active-toggle" id="toggleWbwBtn" onclick="toggleWordByWord()">
+            <button type="button" class="btn-secondary active-toggle" id="toggleWbwBtn" onclick="toggleWordByWord()">
                 🔤 Per Kata: ON
             </button>
-            <button class="btn-secondary active-toggle" id="toggleTransBtn" onclick="toggleTranslation()">
+            <button type="button" class="btn-secondary active-toggle" id="toggleTransBtn" onclick="toggleTranslation()">
                 🌐 Arti: ON
             </button>
         </div>
     </section>
 
-    <section id="ayahContainer">
-        <div class="state-box">Memuat ayat Al-Qur'an...</div>
+    <section id="ayahContainer" aria-label="Daftar ayat Al-Qur'an">
+        <div class="state-box">
+            <strong>FazzTahfidzKu — Hafal Al-Qur'an Bertahap &amp; Terjemah Per Kata</strong><br>
+            Memuat daftar surah, teks Al-Qur'an, terjemahan bahasa Indonesia, dan audio murottal...
+        </div>
     </section>
 </main>
 
-<div class="mini-player" id="miniPlayer">
+<div class="mini-player" id="miniPlayer" role="region" aria-label="Pemutar audio murottal">
     <div class="player-meta">
         <div class="player-title" id="playerTitle">Siap memutar murottal</div>
         <div class="player-sub" id="playerSub">Pilih ayat atau tekan Putar Rentang Ayat</div>
     </div>
     <div class="player-controls">
-        <button class="player-btn stop" onclick="stopAudio()" title="Hentikan">⏹</button>
-        <button class="player-btn" id="miniPlayBtn" onclick="togglePlayRange()" title="Putar / Jeda">▶</button>
+        <button type="button" class="player-btn stop" onclick="stopAudio()" title="Hentikan">⏹</button>
+        <button type="button" class="player-btn" id="miniPlayBtn" onclick="togglePlayRange()" title="Putar / Jeda">▶</button>
     </div>
 </div>
 
@@ -1460,7 +1504,7 @@
     /* ================= QURAN & TAHSIN LOGIC ================= */
     let currentSurahData = null;
     let currentTranslationData = null;
-    let wordByWordData = {}; // Menyimpan data terjemah per kata per nomor ayat
+    let wordByWordData = {};
     let currentMode = 'normal';
     let showTranslation = true;
     let showWordByWord = localStorage.getItem('tahfidz_wbw_enabled') !== 'false';
@@ -1472,6 +1516,7 @@
     let currentRepeatCount = 0;
     let currentSingleAyahNum = null;
     let activeAyahList = [];
+    let resetConfirmTimer = null;
 
     const surahSelect = document.getElementById('surahSelect');
     const startAyahInput = document.getElementById('startAyah');
@@ -1526,7 +1571,6 @@
             currentSurahData = arJson.data;
             currentTranslationData = idJson.data;
 
-            // Parsing data terjemah per kata dari Quran.com API v4
             if (wbwRes && wbwRes.ok) {
                 const wbwJson = await wbwRes.json();
                 if (wbwJson && Array.isArray(wbwJson.verses)) {
@@ -1580,7 +1624,6 @@
                 audio: ayah.audio
             });
 
-            // Pilih tampilan Per Kata jika aktif & data tersedia, atau tampilan standar
             const arabicDisplayHtml = (showWordByWord && words && words.length > 0)
                 ? renderWordByWordBox(words, currentMode)
                 : `<div class="arabic-box">${formatArabicText(ayah.text, currentMode)}</div>`;
@@ -1595,10 +1638,10 @@
                     <div class="ayah-header">
                         <span class="ayah-num-pill">QS. ${currentSurahData.englishName} : ${ayah.numberInSurah}</span>
                         <div class="ayah-actions" onclick="event.stopPropagation()">
-                            <button class="tap-btn" onclick="playSingleAyah(${ayah.numberInSurah}, '${ayah.audio}')">
+                            <button type="button" class="tap-btn" onclick="playSingleAyah(${ayah.numberInSurah}, '${ayah.audio}')">
                                 🔊 ${repeatTarget}x
                             </button>
-                            <button class="tap-btn ${isMem ? 'is-memorized' : ''}" onclick="toggleMemorized(${surahNum}, ${ayah.numberInSurah})">
+                            <button type="button" class="tap-btn ${isMem ? 'is-memorized' : ''}" onclick="toggleMemorized(${surahNum}, ${ayah.numberInSurah})">
                                 ${isMem ? '✓ Hafal' : 'Tandai'}
                             </button>
                         </div>
@@ -1796,13 +1839,34 @@
     function resetCurrentSurahProgress() {
         if (!currentSurahData) return;
         const surahNum = currentSurahData.number;
+        const btn = document.getElementById('resetProgressBtn');
         if (!memorizedData[surahNum] || memorizedData[surahNum].length === 0) return;
-        if (confirm(`Hapus semua tanda hafal untuk surah ${currentSurahData.englishName}?`)) {
-            memorizedData[surahNum] = [];
-            localStorage.setItem('tahfidz_progress_v2', JSON.stringify(memorizedData));
-            renderAyahs();
-            updateProgressUI();
+
+        if (btn && !btn.dataset.armed) {
+            btn.dataset.armed = 'true';
+            btn.classList.add('confirm-reset');
+            btn.textContent = '✓ Yakin?';
+
+            clearTimeout(resetConfirmTimer);
+            resetConfirmTimer = setTimeout(() => {
+                delete btn.dataset.armed;
+                btn.classList.remove('confirm-reset');
+                btn.textContent = '↺ Reset';
+            }, 3500);
+            return;
         }
+
+        clearTimeout(resetConfirmTimer);
+        if (btn) {
+            delete btn.dataset.armed;
+            btn.classList.remove('confirm-reset');
+            btn.textContent = '↺ Reset';
+        }
+
+        memorizedData[surahNum] = [];
+        localStorage.setItem('tahfidz_progress_v2', JSON.stringify(memorizedData));
+        renderAyahs();
+        updateProgressUI();
     }
 
     function updateProgressUI() {
