@@ -1302,7 +1302,7 @@
         <div class="controls-grid">
             <div class="field">
                 <label for="surahSelect">Surah</label>
-                <select id="surahSelect" style="font-size: 22px; font-weight: 600; color: #E8F5E9; direction: rtl; font-family: 'Traditional Arabic', 'Amiri', serif; margin-top: 4px; min-height: 30px;">
+                <select id="surahSelect" style="font-size: 18px; font-weight: 600; color: #E8F5E9; direction: rtl; font-family: 'Traditional Arabic', 'Amiri', serif; margin-top: 4px; min-height: 30px;">
                     <option value="">Memuat daftar surah...</option>
                 </select>
             </div>
@@ -1538,7 +1538,7 @@
             const res = await fetch('https://api.alquran.cloud/v1/surah');
             const json = await res.json();
             surahSelect.innerHTML = json.data.map(s =>
-                `<option value="${s.number}">${s.number}. ${s.englishName} • ${s.numberOfAyahs} Ayat</option>`
+                `<option value="${s.number}">${s.number}. ${s.englishName} (${s.name}) • ${s.numberOfAyahs} Ayat</option>`
             ).join('');
 
             const savedSurah = localStorage.getItem('tahfidz_last_surah') || '1';
