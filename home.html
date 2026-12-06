@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fazz Celestia — Dashboard Menu</title>
+  <link rel="icon" type="image/svg+xml" href="fazz_celestia.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 84% 14%, #1b2848 0%, #090e1d 45%, #03060f 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .nebula {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.25;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .nebula-1 {
+      width: 420px;
+      height: 420px;
+      top: -80px;
+      left: -60px;
+      background: #1d4ed8;
+    }
+
+    .nebula-2 {
+      width: 360px;
+      height: 360px;
+      bottom: -90px;
+      right: 10%;
+      background: #6d28d9;
+      animation-delay: -6s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(28px, -20px) scale(1.08); }
+    }
+
+    /* Bulan purnama realistis tanpa kotak latar belakang */
+    .moon-container {
+      position: fixed;
+      top: 5%;
+      right: 6%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .moon-halo {
+      position: absolute;
+      inset: -48px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(254, 249, 195, 0.32) 0%, rgba(186, 230, 253, 0.18) 46%, transparent 74%);
+      animation: pulseHalo 7s ease-in-out infinite;
+    }
+
+    .moon-svg {
+      width: 124px;
+      height: 124px;
+      border-radius: 9999px;
+      display: block;
+      position: relative;
+      filter: drop-shadow(0 0 26px rgba(254, 249, 195, 0.42))
+              drop-shadow(0 0 68px rgba(147, 197, 253, 0.22));
+    }
+
+    @media (min-width: 768px) {
+      .moon-svg {
+        width: 152px;
+        height: 152px;
+      }
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(0.96); opacity: 0.72; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: var(--min-o, 0.2);
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.35);
+      }
+    }
+
+    /* Animasi bintang jatuh dengan frekuensi lebih jarang */
+    .shooting-star {
+      position: absolute;
+      width: 125px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(186, 230, 253, 0.4) 45%, rgba(255, 255, 255, 0) 100%);
+      filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.65));
+      opacity: 0;
+      transform: rotate(-28deg) translate3d(0, 0, 0);
+      animation: shoot var(--shoot-dur, 1.6s) cubic-bezier(0.16, 1, 0.3, 1) var(--shoot-delay, 0s) infinite;
+    }
+
+    .shooting-star::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 9px #ffffff, 0 0 16px #7dd3fc;
+      transform: translateY(-50%);
+    }
+
+    @keyframes shoot {
+      0% {
+        opacity: 0;
+        transform: rotate(-28deg) translate3d(0, 0, 0);
+      }
+      4% {
+        opacity: 0.95;
+      }
+      14% {
+        opacity: 0;
+        transform: rotate(-28deg) translate3d(-440px, 230px, 0);
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(-28deg) translate3d(-440px, 230px, 0);
+      }
+    }
+
+    /* Animasi halus pada cincin orbit logo header */
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .logo-orbit {
+      transform-origin: 22px 22px;
+      animation: orbitSpin 22s linear infinite;
+    }
+
+    /* ===== ORBIT MENU LAYOUT ===== */
+    .orbit-system {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 720px;
+      padding: 20px 0 60px;
+    }
+
+    @media (min-width: 1024px) {
+      .orbit-system {
+        min-height: 900px;
+      }
+    }
+
+    /* Pusat orbit (logo & judul) */
+    .orbit-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .orbit-center-core {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.92) 70%);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow:
+        0 0 40px rgba(56, 189, 248, 0.25),
+        0 0 90px rgba(56, 189, 248, 0.12),
+        inset 0 0 30px rgba(56, 189, 248, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    @media (min-width: 1024px) {
+      .orbit-center-core {
+        width: 170px;
+        height: 170px;
+      }
+    }
+
+    .orbit-center-core::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px dashed rgba(125, 211, 252, 0.2);
+      animation: orbitSpin 30s linear infinite;
+    }
+
+    .orbit-center-core::after {
+      content: '';
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      border: 1px solid rgba(167, 139, 250, 0.12);
+      animation: orbitSpin 45s linear infinite reverse;
+    }
+
+    .orbit-center-title {
+      margin-top: 16px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #6ee7b7;
+      text-shadow: 0 0 24px rgba(110, 231, 183, 0.3);
+    }
+
+    @media (min-width: 1024px) {
+      .orbit-center-title {
+        font-size: 1.875rem;
+      }
+    }
+
+    .orbit-center-sub {
+      margin-top: 4px;
+      font-size: 0.75rem;
+      color: rgba(203, 213, 225, 0.7);
+      max-width: 200px;
+      line-height: 1.5;
+    }
+
+    /* Cincin orbit (garis visual) */
+    .orbit-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .orbit-ring-1 {
+      width: 340px;
+      height: 340px;
+      border-color: rgba(56, 189, 248, 0.15);
+      box-shadow: 0 0 60px rgba(56, 189, 248, 0.04) inset;
+    }
+
+    .orbit-ring-2 {
+      width: 560px;
+      height: 560px;
+      border-color: rgba(167, 139, 250, 0.12);
+      box-shadow: 0 0 80px rgba(167, 139, 250, 0.03) inset;
+    }
+
+    @media (min-width: 1024px) {
+      .orbit-ring-1 {
+        width: 420px;
+        height: 420px;
+      }
+      .orbit-ring-2 {
+        width: 700px;
+        height: 700px;
+      }
+    }
+
+    /* Container berputar */
+    .orbit-spinner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      animation: orbitSpin 40s linear infinite;
+      z-index: 10;
+      transition: animation-play-state 0s;
+    }
+
+    .orbit-spinner-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* Setiap planet menu */
+    .orbit-planet {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 15;
+      animation: counterSpin 40s linear infinite;
+    }
+
+    @keyframes counterSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(-360deg); }
+    }
+
+    /* ===== PAUSE SAAT HOVER PLANET ===== */
+    .orbit-system:hover .orbit-spinner,
+    .orbit-system:hover .orbit-planet {
+      animation-play-state: paused;
+    }
+
+    /* Kartu planet */
+    .planet-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  background 0.3s ease,
+                  box-shadow 0.3s ease;
+      text-align: center;
+      padding: 8px;
+      outline: none;
+    }
+
+    @media (min-width: 1024px) {
+      .planet-card {
+        width: 112px;
+        height: 112px;
+      }
+    }
+
+    .planet-card:hover,
+    .planet-card:focus-visible {
+      transform: scale(1.12);
+      background: rgba(23, 35, 62, 0.9);
+      border-color: rgba(125, 211, 252, 0.55);
+      box-shadow:
+        0 0 24px -4px rgba(56, 189, 248, 0.4),
+        0 0 50px -10px rgba(56, 189, 248, 0.2);
+      z-index: 30;
+    }
+
+    .planet-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .planet-card:hover .planet-icon {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+    .planet-label {
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #e2e8f0;
+      max-width: 80px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    @media (min-width: 1024px) {
+      .planet-label {
+        font-size: 10px;
+        max-width: 95px;
+      }
+    }
+
+    /* Legend / petunjuk */
+    .orbit-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.6);
+      text-align: center;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Modal styles tetap */
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-panel {
+      animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Sembunyikan orbit spinner hover pause saat modal terbuka */
+    body.modal-open .orbit-spinner,
+    body.modal-open .orbit-planet {
+      animation-play-state: paused;
+    }
+  </style>
+<style>
+.moon-scene {
+    position: fixed;
+    top: 13%;
+    right: 13%;
+    width: 210px;
+    height: 210px;
+    z-index: 3;
+    pointer-events: none;
+    animation: moonFloat 12s ease-in-out infinite;
+  }
+
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50%      { transform: translateY(-14px) translateX(-6px); }
+  }
+
+  .moon-halo {
+    position: absolute;
+    inset: -80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 245, 220, 0.35) 0%, rgba(255, 235, 190, 0.22) 25%, rgba(200, 180, 255, 0.12) 45%, transparent 70%);
+    filter: blur(20px);
+    animation: haloBreathe 6s ease-in-out infinite;
+  }
+
+  @keyframes haloBreathe {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50%      { transform: scale(1.25); opacity: 1; }
+  }
+
+  .moon-halo-2 {
+    position: absolute;
+    inset: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 250, 230, 0.55) 0%, rgba(255, 240, 200, 0.35) 30%, rgba(255, 220, 240, 0.15) 55%, transparent 75%);
+    filter: blur(14px);
+    animation: haloBreathe 5s 0.5s ease-in-out infinite;
+  }
+
+  .moon-body {
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fdf6e3 35%, #f0e5c8 65%, #d8cba0 100%);
+    box-shadow: 0 0 40px rgba(255, 245, 220, 0.9), 0 0 80px rgba(255, 235, 190, 0.55), 0 0 140px rgba(200, 180, 255, 0.35), inset -12px -12px 30px rgba(180, 160, 120, 0.35), inset 8px 8px 20px rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+  }
+
+  .moon-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-image:
+      radial-gradient(circle at 28% 35%, rgba(190, 175, 140, 0.4) 0%, rgba(190, 175, 140, 0.4) 4%, transparent 5%),
+      radial-gradient(circle at 62% 28%, rgba(180, 165, 130, 0.35) 0%, rgba(180, 165, 130, 0.35) 6%, transparent 7%),
+      radial-gradient(circle at 72% 60%, rgba(200, 185, 150, 0.4) 0%, rgba(200, 185, 150, 0.4) 5%, transparent 6%),
+      radial-gradient(circle at 38% 68%, rgba(180, 165, 130, 0.3) 0%, rgba(180, 165, 130, 0.3) 7%, transparent 8%),
+      radial-gradient(circle at 22% 58%, rgba(190, 175, 140, 0.28) 0%, rgba(190, 175, 140, 0.28) 3.5%, transparent 4.5%),
+      radial-gradient(circle at 55% 78%, rgba(180, 165, 130, 0.25) 0%, rgba(180, 165, 130, 0.25) 4%, transparent 5%);
+    opacity: 0.85;
+    mix-blend-mode: multiply;
+  }
+
+  .moon-body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.7) 0%, transparent 45%);
+    animation: moonShine 8s ease-in-out infinite;
+  }
+
+  @keyframes moonShine {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50%      { opacity: 1; transform: scale(1.05); }
+  }
+
+  .moon-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #fff, 0 0 16px rgba(200, 200, 255, 0.8);
+    animation: starTwinkle 3s ease-in-out infinite;
+  }
+
+  @keyframes starTwinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.7); }
+    50%      { opacity: 1; transform: scale(1.2); }
+  }
+
+  .moon-rays {
+    position: absolute;
+    inset: -100px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg, rgba(255, 245, 220, 0.08) 10deg, transparent 20deg,
+      transparent 60deg, rgba(255, 245, 220, 0.06) 70deg, transparent 80deg,
+      transparent 140deg, rgba(255, 245, 220, 0.08) 150deg, transparent 160deg,
+      transparent 220deg, rgba(255, 245, 220, 0.06) 230deg, transparent 240deg,
+      transparent 300deg, rgba(255, 245, 220, 0.07) 310deg, transparent 320deg
+    );
+    filter: blur(8px);
+    animation: raysRotate 60s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes raysRotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 720px) {
+    .moon-scene { top: 31%; right: 33%; width: 150px; height: 150px; opacity: 0.95; z-index: 11; }
+  }
+
+  @media (max-width: 380px) {
+    .moon-scene { width: 120px; height: 120px; right: 33%; z-index: 11; }
+  }
+ </style> 
+</head>
+<body class="relative selection:bg-sky-400/30 selection:text-sky-100">
+
+  <!-- Background Langit Malam, Nebula, Bintang & Bintang Jatuh -->
+  <div id="sky" class="sky-layer" aria-hidden="true">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <span class="shooting-star" style="top: 10%; left: 66%; --shoot-dur: 12s; --shoot-delay: 2s;"></span>
+    <span class="shooting-star" style="top: 24%; left: 84%; --shoot-dur: 15s; --shoot-delay: 8s;"></span>
+  </div>
+
+  <!-- Bulan Purnama Realistis Transparan/Tanpa Latar Belakang Kotak -->
+  <div class="moon-container" aria-hidden="true">
+    <div class="moon-halo"></div>
+    <!-- ===== BULAN PURNAMA ===== -->
+	<div class="moon-scene">
+	  <div class="moon-rays"></div>
+	  <div class="moon-halo"></div>
+	  <div class="moon-halo-2"></div>
+	  <div class=""></div>
+	  <div style="display: flex; justify-content: center; width: 100%;">
+		  <img src="bulan.png" style="width: 110px; height: auto; opacity: 0.5;" />
+	  </div>
+	  <div class="moon-star" style="top: 0; left: 40%; animation-delay: 0s;"></div>
+	  <div class="moon-star" style="top: 10%; right: -10%; animation-delay: 0.8s;"></div>
+	  <div class="moon-star" style="bottom: 5%; left: -15%; animation-delay: 1.5s;"></div>
+	  <div class="moon-star" style="top: 50%; right: -25%; animation-delay: 2.2s; width: 2px; height: 2px;"></div>
+	  <div class="moon-star" style="bottom: 15%; right: -5%; animation-delay: 1.1s; width: 2px; height: 2px;"></div>
+	  
+	</div>
+
+  </div>
+
+  <!-- Konten Utama Dashboard Menu -->
+  <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+    <!-- Header Fazz Celestia dengan Logo SVG Bintang & Cincin Orbit -->
+    <header class="mb-10 sm:mb-12 max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/70 border border-sky-400/25 text-sky-300 text-xs font-medium mb-4 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+        <span>Dashboard Digital</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-slate-900/80 border border-amber-300/25 flex items-center justify-center shrink-0 shadow-lg shadow-slate-950/60 backdrop-blur-md">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Fazz Celestia">
+            <g class="logo-orbit">
+              <circle cx="22" cy="22" r="18" stroke="url(#fcOrbitGrad)" stroke-width="1.5" stroke-dasharray="68 18" stroke-linecap="round" />
+              <circle cx="34.5" cy="9.5" r="2.2" fill="#7DD3FC" />
+            </g>
+            <path d="M22 8.5L25.3 18.7L35.5 22L25.3 25.3L22 35.5L18.7 25.3L8.5 22L18.7 18.7L22 8.5Z" fill="url(#fcStarGrad)" />
+            <circle cx="22" cy="22" r="2.2" fill="#FFFBEB" />
+            <defs>
+              <linearGradient id="fcOrbitGrad" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE68A" />
+                <stop offset="0.55" stop-color="#38BDF8" />
+                <stop offset="1" stop-color="#A78BFA" />
+              </linearGradient>
+              <linearGradient id="fcStarGrad" x1="8.5" y1="8.5" x2="35.5" y2="35.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFBEB" />
+                <stop offset="0.55" stop-color="#FBBF24" />
+                <stop offset="1" stop-color="#F59E0B" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-emerald-300">
+            Fazz Celestia
+          </h1>
+          <p class="mt-1 text-slate-300/85 text-sm sm:text-base">
+            Pilih salah satu dari 8 menu berikut untuk mengakses layanan dan fitur interaktif.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== ORBIT MENU SYSTEM ===== -->
+    <section class="orbit-system" aria-label="Daftar 8 Menu Fazz Celestia">
+
+      <!-- Garis cincin orbit -->
+      <div class="orbit-ring orbit-ring-1"></div>
+      <div class="orbit-ring orbit-ring-2"></div>
+
+      <!-- Pusat orbit -->
+      <div class="orbit-center">
+        <div class="orbit-center-core">
+          <!--<svg width="70" height="70" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="logo-orbit">
+              <circle cx="22" cy="22" r="18" stroke="url(#ocOrbitGrad)" stroke-width="1.5" stroke-dasharray="68 18" stroke-linecap="round" />
+              <circle cx="34.5" cy="9.5" r="2.2" fill="#7DD3FC" />
+            </g>
+            <path d="M22 8.5L25.3 18.7L35.5 22L25.3 25.3L22 35.5L18.7 25.3L8.5 22L18.7 18.7L22 8.5Z" fill="url(#ocStarGrad)" />
+            <circle cx="22" cy="22" r="2.2" fill="#FFFBEB" />
+            <defs>
+              <linearGradient id="ocOrbitGrad" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE68A" />
+                <stop offset="0.55" stop-color="#38BDF8" />
+                <stop offset="1" stop-color="#A78BFA" />
+              </linearGradient>
+              <linearGradient id="ocStarGrad" x1="8.5" y1="8.5" x2="35.5" y2="35.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFBEB" />
+                <stop offset="0.55" stop-color="#FBBF24" />
+                <stop offset="1" stop-color="#F59E0B" />
+              </linearGradient>
+            </defs>
+          </svg>-->
+		  <img src="fazz_celestia.png" alt="Logo FazzQuranic Belajar Faraid" style="width:131px;height:auto;border-radius:50%;" loading="eager">
+        </div>
+        <div class="orbit-center-title">Fazz Celestia</div>
+        <div class="orbit-center-sub">8 modul dalam orbit</div>
+      </div>
+
+      <!-- Spinner orbit dengan planet-planet menu -->
+      <div class="orbit-spinner" id="orbitSpinner">
+        <div class="orbit-spinner-inner" id="orbitInner"></div>
+      </div>
+
+      <!-- Petunjuk -->
+      <div class="orbit-hint">Hover planet untuk menghentikan orbit · Klik untuk membuka menu</div>
+    </section>
+  </main>
+
+  <!-- Modal Interaktif Menu -->
+  <div id="menu-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modal-title"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div id="modal-backdrop" class="fixed inset-0" aria-hidden="true"></div>
+
+    <div class="modal-panel relative z-10 w-full max-w-xl rounded-2xl bg-slate-900/95 border border-sky-400/25 p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="modal-icon-box" class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
+            <i id="modal-icon" data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span id="modal-code" class="text-xs font-semibold uppercase tracking-wider text-sky-300/80">Menu 01</span>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white mt-0.5">Nama Menu</h3>
+          </div>
+        </div>
+        <button id="close-modal-btn"
+                type="button"
+                aria-label="Tutup modal"
+                class="w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p id="modal-desc" class="mt-4 text-sm text-slate-300 leading-relaxed">
+        Deskripsi modul.
+      </p>
+
+      <!-- 1. Antarmuka Interaktif SmartQuranic -->
+      <div id="quran-interactive" class="hidden mt-5 rounded-xl bg-slate-950/70 border border-emerald-400/20 p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <input id="quran-search"
+                 type="text"
+                 placeholder="Cari nama surat atau tema (cth: pembuka, malam, tauhid)..."
+                 class="w-full sm:flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+          <span id="quran-bookmark-label" class="text-xs font-semibold text-emerald-300 shrink-0">Penanda: -</span>
+        </div>
+
+        <div id="quran-surah-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1"></div>
+
+        <div id="quran-detail-box" class="rounded-lg bg-slate-900/90 border border-slate-800 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h4 id="quran-detail-title" class="text-sm font-bold text-emerald-300">Pilih surat</h4>
+            <button id="quran-bookmark-btn"
+                    type="button"
+                    class="px-2.5 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 text-xs font-semibold transition-colors cursor-pointer">
+              Tandai Terakhir Dibaca
+            </button>
+          </div>
+          <p id="quran-detail-theme" class="text-xs text-slate-300 leading-relaxed"></p>
+          <p id="quran-detail-note" class="text-xs text-slate-400 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- 2. Antarmuka Interaktif Khatam Bareng -->
+      <div id="khatam-interactive" class="hidden mt-5 rounded-xl bg-slate-950/70 border border-amber-400/20 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Progres Tilawah Kelompok</span>
+            <p id="khatam-progress-text" class="text-sm font-bold text-white mt-0.5">0 dari 30 Juz selesai (0%)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="khatam-next-btn"
+                    type="button"
+                    class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 text-xs font-semibold transition-colors cursor-pointer">
+              + Selesaikan Juz Berikutnya
+            </button>
+            <button id="khatam-reset-btn"
+                    type="button"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden mb-4">
+          <div id="khatam-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="juz-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2" aria-label="Daftar 30 Juz"></div>
+      </div>
+
+      <!-- 3. Antarmuka Interaktif Belajar Sholat -->
+      <div id="sholat-interactive" class="hidden mt-5 rounded-xl bg-slate-950/70 border border-violet-400/20 p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-violet-300">Urutan Gerakan &amp; Bacaan</span>
+          <span id="sholat-step-counter" class="text-xs font-bold text-white">Tahap 1 dari 6</span>
+        </div>
+
+        <div id="sholat-step-pills" class="flex flex-wrap gap-1.5"></div>
+
+        <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-4 space-y-2.5">
+          <h4 id="sholat-step-title" class="text-sm sm:text-base font-bold text-violet-200">Judul Tahap</h4>
+          <p id="sholat-step-posture" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          <div class="pt-2 border-t border-slate-800">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Pokok Bacaan &amp; Ketentuan</span>
+            <p id="sholat-step-recitation" class="text-xs text-slate-300 leading-relaxed mt-1"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button id="sholat-prev-btn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors cursor-pointer">
+            Sebelumnya
+          </button>
+          <button id="sholat-next-btn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-lg bg-violet-500/25 hover:bg-violet-500/35 border border-violet-400/40 text-violet-200 text-xs font-semibold transition-colors cursor-pointer">
+            Tahap Berikutnya
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Antarmuka Interaktif Tahfidz Digital -->
+      <div id="tahfidz-interactive" class="hidden mt-5 rounded-xl bg-slate-950/70 border border-rose-400/20 p-4 space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-3">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400">Total Halaman</span>
+            <p id="tahfidz-total-pages" class="text-lg font-extrabold text-rose-300 mt-0.5">0 hlm</p>
+          </div>
+          <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-3">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400">Estimasi Juz</span>
+            <p id="tahfidz-total-juz" class="text-lg font-extrabold text-emerald-300 mt-0.5">0.0 Juz</p>
+          </div>
+        </div>
+
+        <form id="tahfidz-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input id="tahfidz-surah"
+                 type="text"
+                 required
+                 placeholder="Nama surat / juz (cth: Al-Mulk)"
+                 class="sm:col-span-6 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-400" />
+          <input id="tahfidz-pages"
+                 type="number"
+                 min="1"
+                 max="604"
+                 required
+                 placeholder="Hlm"
+                 class="sm:col-span-3 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-400" />
+          <button type="submit"
+                  class="sm:col-span-3 px-3 py-2 rounded-lg bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-xs font-bold transition-colors cursor-pointer">
+            + Catat
+          </button>
+        </form>
+
+        <div class="max-h-44 overflow-y-auto space-y-2 pr-1" id="tahfidz-list" aria-label="Riwayat setoran hafalan"></div>
+      </div>
+
+      <!-- 5. Antarmuka Interaktif Fazz AgroClimate -->
+      <div id="agro-interactive" class="hidden mt-5 rounded-xl bg-slate-950/70 border border-teal-400/20 p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="agro-crop" class="text-xs font-semibold uppercase tracking-wider text-teal-300">Komoditas Lahan</label>
+          <select id="agro-crop"
+                  class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-white focus:outline-none focus:border-teal-400">
+            <option value="padi">Padi Sawah</option>
+            <option value="cabai">Cabai Merah</option>
+            <option value="jagung">Jagung Manis</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-3">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-slate-300 font-medium">Suhu Udara</span>
+              <span id="agro-temp-val" class="font-bold text-amber-300">29°C</span>
+            </div>
+            <input id="agro-temp" type="range" min="18" max="38" value="29" class="w-full accent-teal-400 cursor-pointer" />
+          </div>
+
+          <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-3">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-slate-300 font-medium">Kelembapan Tanah</span>
+              <span id="agro-moisture-val" class="font-bold text-sky-300">55%</span>
+            </div>
+            <input id="agro-moisture" type="range" min="15" max="95" value="55" class="w-full accent-teal-400 cursor-pointer" />
+          </div>
+        </div>
+
+        <div id="agro-recommendation" class="rounded-lg bg-teal-500/10 border border-teal-400/30 p-3.5 text-xs sm:text-sm text-teal-100 leading-relaxed"></div>
+      </div>
+
+      <!-- 6. Daftar Fitur Standar (untuk menu lain) -->
+      <div id="standard-features-box" class="mt-5">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Fitur Utama</h4>
+        <ul id="modal-features" class="space-y-2 text-sm text-slate-200"></ul>
+      </div>
+
+      <div id="modal-status-banner" class="hidden mt-4 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-xs font-medium">
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
+        <button id="cancel-modal-btn"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition-colors cursor-pointer">
+          Tutup
+        </button>
+        <button id="launch-module-btn"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-bold transition-colors inline-flex items-center gap-2 cursor-pointer">
+          <span>Simpan &amp; Lanjutkan</span>
+          <i data-lucide="check" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    /* ===== ORBIT MENU GENERATION ===== */
+    const orbitMenus = [
+      { key: 'smartquranic', title: 'SmartQuranic', icon: 'book-open-check', color: 'emerald', bg: 'rgba(16,185,129,0.15)', border: 'rgba(52,211,153,0.35)', iconColor: '#6ee7b7', ring: 1 },
+      { key: 'khatam-bareng', title: 'Khatam Bareng', icon: 'users', color: 'amber', bg: 'rgba(245,158,11,0.15)', border: 'rgba(251,191,36,0.35)', iconColor: '#fcd34d', ring: 1 },
+      { key: 'belajar-faroid', title: 'Belajar Faroid', icon: 'scale', color: 'indigo', bg: 'rgba(99,102,241,0.15)', border: 'rgba(129,140,248,0.35)', iconColor: '#a5b4fc', ring: 1 },
+      { key: 'belajar-huruf-hijaiyah', title: 'Huruf Hijaiyah', icon: 'languages', color: 'cyan', bg: 'rgba(6,182,212,0.15)', border: 'rgba(34,211,238,0.35)', iconColor: '#67e8f9', ring: 1 },
+      { key: 'belajar-sholat', title: 'Belajar Sholat', icon: 'moon-star', color: 'violet', bg: 'rgba(139,92,246,0.15)', border: 'rgba(167,139,250,0.35)', iconColor: '#c4b5fd', ring: 2 },
+      { key: 'tahfidz-digital', title: 'Tahfidz Digital', icon: 'award', color: 'rose', bg: 'rgba(244,63,94,0.15)', border: 'rgba(251,113,133,0.35)', iconColor: '#fda4af', ring: 2 },
+      { key: 'fazz-messenger', title: 'Fazz Messenger', icon: 'message-circle', color: 'sky', bg: 'rgba(14,165,233,0.15)', border: 'rgba(56,189,248,0.35)', iconColor: '#7dd3fc', ring: 2 },
+      { key: 'fazz-agroclimate', title: 'AgroClimate', icon: 'sprout', color: 'teal', bg: 'rgba(20,184,166,0.15)', border: 'rgba(45,212,191,0.35)', iconColor: '#5eead4', ring: 2 },
+    ];
+
+    const orbitInner = document.getElementById('orbitInner');
+    const RING1_RADIUS = 170; // px
+    const RING2_RADIUS = 280; // px
+
+    function buildOrbitPlanets() {
+      orbitInner.innerHTML = '';
+      const ring1Menus = orbitMenus.filter(m => m.ring === 1);
+      const ring2Menus = orbitMenus.filter(m => m.ring === 2);
+
+      // Ring 1
+      ring1Menus.forEach((menu, i) => {
+        const angle = (i / ring1Menus.length) * 2 * Math.PI - Math.PI / 2;
+        const x = RING1_RADIUS * Math.cos(angle);
+        const y = RING1_RADIUS * Math.sin(angle);
+        createPlanet(menu, x, y, 1);
+      });
+
+      // Ring 2
+      ring2Menus.forEach((menu, i) => {
+        const angle = (i / ring2Menus.length) * 2 * Math.PI - Math.PI / 2 + (Math.PI / ring2Menus.length);
+        const x = RING2_RADIUS * Math.cos(angle);
+        const y = RING2_RADIUS * Math.sin(angle);
+        createPlanet(menu, x, y, 2);
+      });
+    }
+
+    function createPlanet(menu, x, y, ringNum) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'orbit-planet';
+      wrapper.style.left = x + 'px';
+      wrapper.style.top = y + 'px';
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.setAttribute('data-menu-key', menu.key);
+      card.className = 'planet-card';
+      card.setAttribute('aria-label', 'Buka ' + menu.title);
+
+      // Ikon
+      const iconWrap = document.createElement('div');
+      iconWrap.className = 'planet-icon';
+      iconWrap.style.background = menu.bg;
+      iconWrap.style.border = '1px solid ' + menu.border;
+
+      const iconEl = document.createElement('i');
+      iconEl.setAttribute('data-lucide', menu.icon);
+      iconEl.style.width = '18px';
+      iconEl.style.height = '18px';
+      iconEl.style.color = menu.iconColor;
+      iconWrap.appendChild(iconEl);
+
+      // Label
+      const label = document.createElement('span');
+      label.className = 'planet-label';
+      label.textContent = menu.title;
+
+      card.appendChild(iconWrap);
+      card.appendChild(label);
+
+      card.addEventListener('click', () => openModal(menu.key));
+
+      wrapper.appendChild(card);
+      orbitInner.appendChild(wrapper);
+    }
+
+    buildOrbitPlanets();
+    lucide.createIcons();
+
+    /* --- State & Render SmartQuranic --- */
+    const QURAN_BOOKMARK_KEY = 'fazz_celestia_quran_bookmark_v1';
+    const quranCatalog = [
+      {
+        num: 1,
+        name: 'Al-Fatihah',
+        verses: 7,
+        theme: 'Pembuka, pujian kepada Allah, pengesahan hari pembalasan, ibadah, dan permohonan petunjuk jalan lurus.',
+        note: 'Dibaca pada setiap rakaat sholat sebagai rukun bacaan pokok.'
+      },
+      {
+        num: 36,
+        name: 'Yasin',
+        verses: 83,
+        theme: 'Penegasan kerasulan, tanda-tanda kekuasaan Allah di alam, kebangkitan, dan peringatan bagi yang menolak kebenaran.',
+        note: 'Sering dibaca dalam majelis dzikir, tilawah malam, atau mendoakan sesama.'
+      },
+      {
+        num: 55,
+        name: 'Ar-Rahman',
+        verses: 78,
+        theme: 'Rincian karunia kasih sayang Allah, ciptaan langit dan bumi, keseimbangan alam, serta nikmat surga.',
+        note: 'Menonjolkan pengulangan pertanyaan reflektif mengenai nikmat yang didustakan.'
+      },
+      {
+        num: 67,
+        name: 'Al-Mulk',
+        verses: 30,
+        theme: 'Kedaulatan mutlak Allah atas kerajaan langit dan bumi, penciptaan kehidupan dan kematian, serta kesempurnaan ciptaan.',
+        note: 'Dianjurkan untuk dibaca secara rutin sebelum tidur.'
+      },
+      {
+        num: 112,
+        name: 'Al-Ikhlas',
+        verses: 4,
+        theme: 'Kemurnian tauhid dan keesaan Allah yang tidak beranak, tidak diperanakkan, serta tidak setara dengan apa pun.',
+        note: 'Salah satu surat pendek utama dalam rangkaian dzikir pagi dan petang.'
+      }
+    ];
+
+    let selectedSurahNum = 1;
+    let bookmarkedSurah = '';
+    try {
+      bookmarkedSurah = localStorage.getItem(QURAN_BOOKMARK_KEY) || '';
+    } catch (_) {}
+
+    function saveQuranBookmark(label) {
+      bookmarkedSurah = label;
+      try { localStorage.setItem(QURAN_BOOKMARK_KEY, label); } catch (_) {}
+    }
+
+    function renderQuranUI() {
+      const searchInput = document.getElementById('quran-search');
+      const listEl = document.getElementById('quran-surah-list');
+      const bookmarkLabel = document.getElementById('quran-bookmark-label');
+      const cardBadge = document.getElementById('card-quran-badge');
+
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const filtered = quranCatalog.filter((s) =>
+        s.name.toLowerCase().includes(query) ||
+        String(s.num) === query ||
+        s.theme.toLowerCase().includes(query)
+      );
+
+      if (bookmarkLabel) {
+        bookmarkLabel.textContent = bookmarkedSurah ? `Penanda: ${bookmarkedSurah}` : 'Penanda: belum ada';
+      }
+      if (cardBadge && bookmarkedSurah) {
+        cardBadge.textContent = bookmarkedSurah;
+      }
+
+      if (listEl) {
+        listEl.innerHTML = '';
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<p class="col-span-full text-xs text-slate-400 text-center py-3">Tidak ada surat yang cocok dengan kata kunci.</p>`;
+        } else {
+          filtered.forEach((s) => {
+            const active = s.num === selectedSurahNum;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = active
+              ? 'p-2.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-left transition-colors cursor-pointer'
+              : 'p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-emerald-400/35 text-left transition-colors cursor-pointer';
+            btn.innerHTML = `
+              <div class="flex items-center justify-between text-xs font-bold text-white">
+                <span>${s.num}. ${s.name}</span>
+                <span class="text-[11px] font-medium text-emerald-300">${s.verses} ayat</span>
+              </div>
+            `;
+            btn.addEventListener('click', () => {
+              selectedSurahNum = s.num;
+              renderQuranUI();
+            });
+            listEl.appendChild(btn);
+          });
+        }
+      }
+
+      const current = quranCatalog.find((s) => s.num === selectedSurahNum) || filtered[0] || quranCatalog[0];
+      if (current) {
+        selectedSurahNum = current.num;
+        document.getElementById('quran-detail-title').textContent = `${current.num}. ${current.name} (${current.verses} Ayat)`;
+        document.getElementById('quran-detail-theme').textContent = `Pokok Tema: ${current.theme}`;
+        document.getElementById('quran-detail-note').textContent = `Catatan: ${current.note}`;
+      }
+    }
+
+    /* --- State & Render Belajar Sholat --- */
+    const sholatSteps = [
+      {
+        pill: '1. Takbir',
+        title: 'Takbiratul Ihram & Niat',
+        posture: 'Berdiri tegak menghadap kiblat dengan pandangan mengarah ke tempat sujud, lalu mengangkat kedua tangan sejajar bahu atau telinga.',
+        recitation: 'Niat sholat dihadirkan di dalam hati bersamaan dengan mengucap "Allahu Akbar" sebagai tanda masuk ke ibadah sholat.'
+      },
+      {
+        pill: '2. Berdiri',
+        title: 'Berdiri, Doa Iftitah & Al-Fatihah',
+        posture: 'Meletakkan tangan kanan di atas punggung tangan kiri di depan dada atau di bawah dada sesuai tuntunan yang diikuti, tetap tenang dan khusyuk.',
+        recitation: 'Membaca doa iftitah, surat Al-Fatihah pada setiap rakaat, dilanjutkan membaca surat atau ayat Al-Qur\'an.'
+      },
+      {
+        pill: '3. Ruku',
+        title: 'Ruku dengan Thuma\'ninah',
+        posture: 'Membungkukkan badan hingga punggung rata sejajar dengan lantai, kedua tangan memegang lutut, serta berhenti sejenak (thuma\'ninah).',
+        recitation: 'Membaca dzikir ruku (seperti tasbih ruku) dan saat bangkit membaca "Sami\'allahu liman hamidah" lalu "Rabbana lakal hamd".'
+      },
+      {
+        pill: '4. Sujud',
+        title: 'Sujud di Atas Tujuh Anggota Tubuh',
+        posture: 'Turun menempelkan dahi dan hidung, kedua telapak tangan, kedua lutut, serta ujung jari kedua kaki ke lantai dengan tenang.',
+        recitation: 'Membaca tasbih sujud dan memperbanyak doa, dipisahkan oleh duduk di antara dua sujud.'
+      },
+      {
+        pill: '5. Tasyahud',
+        title: 'Duduk Tasyahud Awal & Akhir',
+        posture: 'Duduk iftirasy pada tasyahud awal atau duduk tawarruk pada tasyahud akhir sesuai rakaat sholat.',
+        recitation: 'Membaca bacaan tasyahud, shalawat kepada Nabi Muhammad ﷺ, dan doa perlindungan pada tasyahud akhir.'
+      },
+      {
+        pill: '6. Salam',
+        title: 'Salam Penutup Sholat',
+        posture: 'Menolehkan kepala ke arah kanan hingga pipi terlihat dari samping, kemudian ke arah kiri.',
+        recitation: 'Mengucap salam ("Assalamu\'alaikum warahmatullah") sebagai penanda berakhirnya rangkaian sholat.'
+      }
+    ];
+
+    let activeSholatStep = 0;
+
+    function renderSholatUI() {
+      const total = sholatSteps.length;
+      const step = sholatSteps[activeSholatStep] || sholatSteps[0];
+
+      document.getElementById('sholat-step-counter').textContent = `Tahap ${activeSholatStep + 1} dari ${total}`;
+      document.getElementById('sholat-step-title').textContent = step.title;
+      document.getElementById('sholat-step-posture').textContent = step.posture;
+      document.getElementById('sholat-step-recitation').textContent = step.recitation;
+
+      const pillsEl = document.getElementById('sholat-step-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = '';
+        sholatSteps.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = idx === activeSholatStep
+            ? 'px-2.5 py-1 rounded-md bg-violet-500/30 border border-violet-400/60 text-violet-100 text-xs font-bold cursor-pointer'
+            : 'px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 text-xs font-medium cursor-pointer';
+          btn.textContent = s.pill;
+          btn.addEventListener('click', () => {
+            activeSholatStep = idx;
+            renderSholatUI();
+          });
+          pillsEl.appendChild(btn);
+        });
+      }
+    }
+
+    /* --- State & Render Khatam Bareng --- */
+    const KHATAM_KEY = 'fazz_celestia_khatam_juz_v1';
+    let completedJuz = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(KHATAM_KEY) || '[]');
+      if (Array.isArray(saved)) {
+        completedJuz = new Set(saved.filter((n) => Number.isInteger(n) && n >= 1 && n <= 30));
+      }
+    } catch (_) {}
+
+    function saveKhatam() {
+      try { localStorage.setItem(KHATAM_KEY, JSON.stringify([...completedJuz])); } catch (_) {}
+    }
+
+    function renderKhatamUI() {
+      const count = completedJuz.size;
+      const pct = Math.round((count / 30) * 100);
+      const badge = document.getElementById('card-khatam-badge');
+      if (badge) badge.textContent = `${count}/30 Juz`;
+
+      const progressText = document.getElementById('khatam-progress-text');
+      const progressBar = document.getElementById('khatam-progress-bar');
+      const juzGrid = document.getElementById('juz-grid');
+      if (progressText) progressText.textContent = `${count} dari 30 Juz selesai (${pct}%)`;
+      if (progressBar) progressBar.style.width = `${pct}%`;
+
+      if (juzGrid) {
+        juzGrid.innerHTML = '';
+        for (let j = 1; j <= 30; j++) {
+          const done = completedJuz.has(j);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(done));
+          btn.className = done
+            ? 'py-2 rounded-lg text-xs font-bold bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 transition-colors cursor-pointer'
+            : 'py-2 rounded-lg text-xs font-semibold bg-slate-900 border border-slate-700/70 text-slate-300 hover:border-amber-400/50 hover:text-amber-200 transition-colors cursor-pointer';
+          btn.textContent = `Juz ${j}`;
+          btn.addEventListener('click', () => {
+            if (completedJuz.has(j)) completedJuz.delete(j);
+            else completedJuz.add(j);
+            saveKhatam();
+            renderKhatamUI();
+          });
+          juzGrid.appendChild(btn);
+        }
+      }
+    }
+
+    /* --- State & Render Tahfidz Digital --- */
+    const TAHFIDZ_KEY = 'fazz_celestia_tahfidz_logs_v1';
+    let tahfidzLogs = [];
+    try {
+      const savedLogs = JSON.parse(localStorage.getItem(TAHFIDZ_KEY) || '[]');
+      if (Array.isArray(savedLogs)) tahfidzLogs = savedLogs;
+    } catch (_) {}
+
+    function saveTahfidz() {
+      try { localStorage.setItem(TAHFIDZ_KEY, JSON.stringify(tahfidzLogs)); } catch (_) {}
+    }
+
+    function renderTahfidzUI() {
+      const totalPages = tahfidzLogs.reduce((acc, item) => acc + (Number(item.pages) || 0), 0);
+      const estJuz = (totalPages / 20).toFixed(1);
+
+      const cardBadge = document.getElementById('card-tahfidz-badge');
+      if (cardBadge) cardBadge.textContent = `${tahfidzLogs.length} Setoran`;
+
+      const pagesEl = document.getElementById('tahfidz-total-pages');
+      const juzEl = document.getElementById('tahfidz-total-juz');
+      const listEl = document.getElementById('tahfidz-list');
+
+      if (pagesEl) pagesEl.textContent = `${totalPages} hlm`;
+      if (juzEl) juzEl.textContent = `${estJuz} Juz`;
+
+      if (listEl) {
+        listEl.innerHTML = '';
+        if (tahfidzLogs.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada setoran hafalan. Tambahkan setoran pertama di atas.</p>`;
+          return;
+        }
+        tahfidzLogs.forEach((entry) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 rounded-lg bg-slate-900/90 border border-slate-800 px-3 py-2 text-xs';
+
+          const left = document.createElement('div');
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'font-semibold text-white';
+          titleSpan.textContent = entry.surah;
+
+          const metaSpan = document.createElement('span');
+          metaSpan.className = 'ml-2 text-rose-300 font-medium';
+          metaSpan.textContent = `${entry.pages} hlm`;
+
+          left.appendChild(titleSpan);
+          left.appendChild(metaSpan);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'text-slate-400 hover:text-rose-300 px-1.5 py-0.5 rounded transition-colors cursor-pointer';
+          delBtn.textContent = 'Hapus';
+          delBtn.addEventListener('click', () => {
+            tahfidzLogs = tahfidzLogs.filter((x) => x.id !== entry.id);
+            saveTahfidz();
+            renderTahfidzUI();
+          });
+
+          row.appendChild(left);
+          row.appendChild(delBtn);
+          listEl.appendChild(row);
+        });
+      }
+    }
+
+    /* --- Simulator Fazz AgroClimate --- */
+    function renderAgroUI() {
+      const cropEl = document.getElementById('agro-crop');
+      const tempEl = document.getElementById('agro-temp');
+      const moistEl = document.getElementById('agro-moisture');
+      const tempVal = document.getElementById('agro-temp-val');
+      const moistVal = document.getElementById('agro-moisture-val');
+      const recBox = document.getElementById('agro-recommendation');
+      const cardBadge = document.getElementById('card-agro-badge');
+
+      if (!cropEl || !tempEl || !moistEl) return;
+
+      const crop = cropEl.value;
+      const temp = Number(tempEl.value);
+      const moisture = Number(moistEl.value);
+
+      if (tempVal) tempVal.textContent = `${temp}°C`;
+      if (moistVal) moistVal.textContent = `${moisture}%`;
+
+      const cropNames = { padi: 'Padi Sawah', cabai: 'Cabai Merah', jagung: 'Jagung Manis' };
+      const minMoisture = crop === 'padi' ? 65 : crop === 'cabai' ? 50 : 45;
+
+      let statusText = 'Optimal';
+      let advice = `Kondisi iklim mikro untuk ${cropNames[crop]} tergolong seimbang. Pertahankan pemantauan rutin pagi dan sore hari.`;
+
+      if (moisture < minMoisture) {
+        statusText = 'Perlu Irigasi';
+        advice = `Kelembapan tanah (${moisture}%) di bawah ambang ideal ${cropNames[crop]} (${minMoisture}%). Disarankan melakukan penyiraman terukur pada sore atau pagi hari.`;
+      } else if (temp >= 34) {
+        statusText = 'Suhu Tinggi';
+        advice = `Suhu udara mencapai ${temp}°C. Perhatikan risiko evapotranspirasi berlebih pada ${cropNames[crop]} dan jaga ketersediaan air akar.`;
+      }
+
+      if (cardBadge) cardBadge.textContent = `${temp}°C · ${statusText}`;
+      if (recBox) {
+        recBox.innerHTML = `<strong class="text-teal-300">Rekomendasi (${cropNames[crop]} — ${statusText}):</strong> ${advice}`;
+      }
+    }
+
+    const menuData = {
+      'smartquranic': {
+        code: 'Menu 01',
+        title: 'SmartQuranic',
+        icon: 'book-open-check',
+        desc: 'Cari surat berdasarkan nama atau tema, tinjau ringkasan kandungan, dan simpan penanda bacaan terakhir.',
+        features: []
+      },
+      'khatam-bareng': {
+        code: 'Menu 02',
+        title: 'Khatam Bareng',
+        icon: 'users',
+        desc: 'Klik tombol Juz 1–30 untuk menandai capaian tilawah. Progres otomatis tersimpan di browser.',
+        features: []
+      },
+      'belajar-faroid': {
+        code: 'Menu 03',
+        title: 'Belajar Faroid',
+        icon: 'scale',
+        desc: 'Pelajari dasar-dasar ilmu waris Islam beserta contoh kasus dan simulasi pembagian porsi ahli waris.',
+        features: [
+          'Materi pengenalan ahli waris dan ashobah',
+          'Simulasi pembagian harta waris terstruktur',
+          'Ringkasan aturan dan pengecualian umum'
+        ]
+      },
+      'belajar-huruf-hijaiyah': {
+        code: 'Menu 04',
+        title: 'Belajar Huruf Hijaiyah',
+        icon: 'languages',
+        desc: 'Kenali huruf hijaiyah dari awal, perubahan bentuk di awal/tengah/akhir kata, harakat, hingga latihan makhraj.',
+        features: [
+          'Kartu huruf hijaiyah lengkap dengan harakat',
+          'Contoh bentuk sambung huruf dalam kata',
+          'Kuis pengenalan huruf interaktif'
+        ]
+      },
+      'belajar-sholat': {
+        code: 'Menu 05',
+        title: 'Belajar Sholat',
+        icon: 'moon-star',
+        desc: 'Telusuri tahapan gerakan dan pokok bacaan sholat satu per satu untuk latihan yang terstruktur.',
+        features: []
+      },
+      'tahfidz-digital': {
+        code: 'Menu 06',
+        title: 'Tahfidz Digital',
+        icon: 'award',
+        desc: 'Catat setoran hafalan per surat atau halaman untuk memantau total halaman dan estimasi capaian juz.',
+        features: []
+      },
+      'fazz-messenger': {
+        code: 'Menu 07',
+        title: 'Fazz Messenger',
+        icon: 'message-circle',
+        desc: 'Ruang percakapan untuk koordinasi cepat, diskusi kelompok, dan berbagi pembaruan dalam komunitas Fazz Celestia.',
+        features: [
+          'Ruang obrolan langsung dan grup diskusi',
+          'Penanda pesan penting dan pengumuman',
+          'Tampilan ringkas dan responsif'
+        ]
+      },
+      'fazz-agroclimate': {
+        code: 'Menu 08',
+        title: 'Fazz AgroClimate',
+        icon: 'sprout',
+        desc: 'Sesuaikan komoditas, suhu udara, dan kelembapan tanah untuk melihat rekomendasi perawatan lahan.',
+        features: []
+      }
+    };
+
+    const modal = document.getElementById('menu-modal');
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const cancelModalBtn = document.getElementById('cancel-modal-btn');
+    const launchModuleBtn = document.getElementById('launch-module-btn');
+    const statusBanner = document.getElementById('modal-status-banner');
+    const quranBox = document.getElementById('quran-interactive');
+    const khatamBox = document.getElementById('khatam-interactive');
+    const sholatBox = document.getElementById('sholat-interactive');
+    const tahfidzBox = document.getElementById('tahfidz-interactive');
+    const agroBox = document.getElementById('agro-interactive');
+    const standardBox = document.getElementById('standard-features-box');
+
+    let activeKey = null;
+
+    function openModal(key) {
+      const item = menuData[key];
+      if (!item) return;
+      activeKey = key;
+
+      document.getElementById('modal-code').textContent = item.code;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-desc').textContent = item.desc;
+      document.getElementById('modal-icon').setAttribute('data-lucide', item.icon);
+
+      quranBox.classList.add('hidden');
+      khatamBox.classList.add('hidden');
+      sholatBox.classList.add('hidden');
+      tahfidzBox.classList.add('hidden');
+      agroBox.classList.add('hidden');
+      standardBox.classList.add('hidden');
+
+      if (key === 'smartquranic') {
+        quranBox.classList.remove('hidden');
+        renderQuranUI();
+      } else if (key === 'khatam-bareng') {
+        khatamBox.classList.remove('hidden');
+        renderKhatamUI();
+      } else if (key === 'belajar-sholat') {
+        sholatBox.classList.remove('hidden');
+        renderSholatUI();
+      } else if (key === 'tahfidz-digital') {
+        tahfidzBox.classList.remove('hidden');
+        renderTahfidzUI();
+      } else if (key === 'fazz-agroclimate') {
+        agroBox.classList.remove('hidden');
+        renderAgroUI();
+      } else {
+        standardBox.classList.remove('hidden');
+        const featuresList = document.getElementById('modal-features');
+        featuresList.innerHTML = '';
+        item.features.forEach((feat) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2.5';
+          li.innerHTML = `<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span><span>${feat}</span>`;
+          featuresList.appendChild(li);
+        });
+      }
+
+      statusBanner.classList.add('hidden');
+      statusBanner.textContent = '';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      document.body.classList.add('modal-open');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      document.body.classList.remove('modal-open');
+      activeKey = null;
+    }
+
+    document.getElementById('quran-search').addEventListener('input', renderQuranUI);
+
+    document.getElementById('quran-bookmark-btn').addEventListener('click', () => {
+      const current = quranCatalog.find((s) => s.num === selectedSurahNum);
+      if (!current) return;
+      saveQuranBookmark(`${current.name} (${current.num})`);
+      renderQuranUI();
+      statusBanner.textContent = `Penanda bacaan disimpan pada surat ${current.name}.`;
+      statusBanner.classList.remove('hidden');
+    });
+
+    document.getElementById('sholat-prev-btn').addEventListener('click', () => {
+      activeSholatStep = (activeSholatStep - 1 + sholatSteps.length) % sholatSteps.length;
+      renderSholatUI();
+    });
+
+    document.getElementById('sholat-next-btn').addEventListener('click', () => {
+      activeSholatStep = (activeSholatStep + 1) % sholatSteps.length;
+      renderSholatUI();
+    });
+
+    document.getElementById('khatam-next-btn').addEventListener('click', () => {
+      for (let j = 1; j <= 30; j++) {
+        if (!completedJuz.has(j)) {
+          completedJuz.add(j);
+          saveKhatam();
+          renderKhatamUI();
+          break;
+        }
+      }
+    });
+
+    document.getElementById('khatam-reset-btn').addEventListener('click', () => {
+      completedJuz.clear();
+      saveKhatam();
+      renderKhatamUI();
+    });
+
+    document.getElementById('tahfidz-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const surahInput = document.getElementById('tahfidz-surah');
+      const pagesInput = document.getElementById('tahfidz-pages');
+      const surah = surahInput.value.trim();
+      const pages = parseInt(pagesInput.value, 10);
+      if (!surah || !Number.isFinite(pages) || pages < 1) return;
+
+      tahfidzLogs.unshift({
+        id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        surah,
+        pages
+      });
+      saveTahfidz();
+      renderTahfidzUI();
+      surahInput.value = '';
+      pagesInput.value = '';
+    });
+
+    document.getElementById('agro-crop').addEventListener('change', renderAgroUI);
+    document.getElementById('agro-temp').addEventListener('input', renderAgroUI);
+    document.getElementById('agro-moisture').addEventListener('input', renderAgroUI);
+
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelModalBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', closeModal);
+
+    launchModuleBtn.addEventListener('click', () => {
+      if (!activeKey || !menuData[activeKey]) return;
+      if (activeKey === 'smartquranic') {
+        const current = quranCatalog.find((s) => s.num === selectedSurahNum) || quranCatalog[0];
+        statusBanner.textContent = `SmartQuranic aktif pada surat ${current.name}. Penanda tersimpan: ${bookmarkedSurah || 'belum ada'}.`;
+      } else if (activeKey === 'belajar-sholat') {
+        const step = sholatSteps[activeSholatStep] || sholatSteps[0];
+        statusBanner.textContent = `Panduan Belajar Sholat berada pada tahap ${activeSholatStep + 1}/${sholatSteps.length}: ${step.title}.`;
+      } else if (activeKey === 'khatam-bareng') {
+        statusBanner.textContent = `Progres Khatam Bareng (${completedJuz.size}/30 Juz) sudah tersimpan otomatis.`;
+      } else if (activeKey === 'tahfidz-digital') {
+        const totalPages = tahfidzLogs.reduce((acc, item) => acc + (Number(item.pages) || 0), 0);
+        statusBanner.textContent = `Setoran Tahfidz Digital (${tahfidzLogs.length} entri, ${totalPages} hlm) tersimpan di browser.`;
+      } else if (activeKey === 'fazz-agroclimate') {
+        const cropText = document.getElementById('agro-crop').selectedOptions[0].textContent;
+        const temp = document.getElementById('agro-temp').value;
+        const moist = document.getElementById('agro-moisture').value;
+        statusBanner.textContent = `Skenario Fazz AgroClimate (${cropText}, ${temp}°C, kelembapan ${moist}%) siap digunakan.`;
+      } else {
+        statusBanner.textContent = `Modul "${menuData[activeKey].title}" siap dihubungkan ke rute atau halaman fitur Anda.`;
+      }
+      statusBanner.classList.remove('hidden');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    renderQuranUI();
+    renderSholatUI();
+    renderKhatamUI();
+    renderTahfidzUI();
+    renderAgroUI();
+
+    // Generate bintang kerlap-kerlip di langit malam
+    const sky = document.getElementById('sky');
+    const starCount = 100;
+
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+
+      const size = (Math.random() * 2.4 + 1).toFixed(1);
+      const x = (Math.random() * 100).toFixed(2);
+      const y = (Math.random() * 100).toFixed(2);
+      const dur = (Math.random() * 3.5 + 2).toFixed(2) + 's';
+      const delay = (Math.random() * 4).toFixed(2) + 's';
+      const minO = (Math.random() * 0.35 + 0.15).toFixed(2);
+
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${x}%`;
+      star.style.top = `${y}%`;
+      star.style.setProperty('--dur', dur);
+      star.style.setProperty('--delay', delay);
+      star.style.setProperty('--min-o', minO);
+
+      sky.appendChild(star);
+    }
+  </script>
+</body>
+</html>
