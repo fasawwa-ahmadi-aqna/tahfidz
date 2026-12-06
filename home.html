@@ -248,7 +248,7 @@
 
     .orbit-center-sub {
       margin-top: 2px;
-      font-size: clamp(0.6rem, 2.6vw, 0.75rem);
+      font-size: clamp(0.75rem, 2.6vw, 0.85rem);
       color: rgba(203, 213, 225, 0.7);
       max-width: 180px;
       line-height: 1.4;
@@ -370,7 +370,7 @@
     }
 
     .planet-label {
-      font-size: clamp(7px, 2vw, 10px);
+      font-size: clamp(10px, 2.2vw, 12px);
       font-weight: 700;
       line-height: 1.15;
       color: #e2e8f0;
@@ -388,7 +388,7 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 25;
-      font-size: clamp(9px, 2.6vw, 11px);
+      font-size: clamp(10px, 2.6vw, 12px);
       color: rgba(148, 163, 184, 0.6);
       text-align: center;
       pointer-events: none;
@@ -875,14 +875,14 @@
       const isTablet = containerW >= 640 && containerW < 1024;
 
       // Ukuran planet maksimum (sesuai clamp CSS)
-      const planetSize = isMobile ? 64 : (isTablet ? 88 : 112);
+      const planetSize = isMobile ? 70 : (isTablet ? 88 : 112);
 
       // Ruang yang tersedia: setengah lebar container, dikurangi setengah planet + margin
       const halfW = containerW / 2;
       const padding = planetSize / 2 + 12;
 
       // Ring 2 = orbit terluar, isi sisa ruang
-      const ring2Radius = Math.max(110, halfW - padding);
+      const ring2Radius = Math.max(210, halfW - padding);
       // Ring 1 = sekitar 60% dari ring 2, tapi tetap lebih besar dari pusat
       const ring1Radius = Math.max(70, ring2Radius * 0.58);
 
