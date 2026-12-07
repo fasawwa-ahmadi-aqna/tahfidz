@@ -289,12 +289,7 @@
       z-index: 10;
     }
 
-    .orbit-spinner-inner {
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-
+    .orbit-spinner-inner {position: absolute;top: 0;left: 0;}
     .orbit-planet {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -302,18 +297,13 @@
       animation: counterSpin 40s linear infinite;
     }
 
-    @keyframes counterSpin {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(-360deg); }
-    }
+    @keyframes counterSpin {from { transform: translate(-50%, -50%) rotate(0deg); }to { transform: translate(-50%, -50%) rotate(-360deg); }}
 
-    /* Pause saat hover */
     .orbit-system:hover .orbit-spinner,
     .orbit-system:hover .orbit-planet {
       animation-play-state: paused;
     }
 
-    /* Kartu planet — ukuran responsif */
     .planet-card {
       display: flex;
       flex-direction: column;
@@ -365,10 +355,7 @@
       height: clamp(13px, 3.2vw, 18px);
     }
 
-    .planet-card:hover .planet-icon {
-      transform: scale(1.1) rotate(-4deg);
-    }
-
+    .planet-card:hover .planet-icon {transform: scale(1.1) rotate(-4deg);}
     .planet-label {
       font-size: clamp(10px, 2.2vw, 12px);
       font-weight: 700;
@@ -396,14 +383,8 @@
       padding: 0 10px;
     }
 
-    @keyframes modalPop {
-      from { opacity: 0; transform: translateY(14px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .modal-panel {
-      animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    @keyframes modalPop {from { opacity: 0; transform: translateY(14px) scale(0.96); }to { opacity: 1; transform: translateY(0) scale(1); }}
+    .modal-panel {animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;}
 
     body.modal-open .orbit-spinner,
     body.modal-open .orbit-planet {
@@ -421,11 +402,7 @@
     pointer-events: none;
     animation: moonFloat 12s ease-in-out infinite;
   }
-
-  @keyframes moonFloat {
-    0%, 100% { transform: translateY(0) translateX(0); }
-    50%      { transform: translateY(-14px) translateX(-6px); }
-  }
+  @keyframes moonFloat {0%, 100% { transform: translateY(0) translateX(0); }50%      { transform: translateY(-14px) translateX(-6px); }}
 
   .moon-halo {
     position: absolute;
@@ -435,11 +412,7 @@
     filter: blur(20px);
     animation: haloBreathe 6s ease-in-out infinite;
   }
-
-  @keyframes haloBreathe {
-    0%, 100% { transform: scale(1); opacity: 0.85; }
-    50%      { transform: scale(1.25); opacity: 1; }
-  }
+  @keyframes haloBreathe {0%, 100% { transform: scale(1); opacity: 0.85; }50%      { transform: scale(1.25); opacity: 1; }}
 
   .moon-halo-2 {
     position: absolute;
@@ -484,11 +457,7 @@
     animation: moonShine 8s ease-in-out infinite;
   }
 
-  @keyframes moonShine {
-    0%, 100% { opacity: 0.6; transform: scale(1); }
-    50%      { opacity: 1; transform: scale(1.05); }
-  }
-
+  @keyframes moonShine {0%, 100% { opacity: 0.6; transform: scale(1); }50%      { opacity: 1; transform: scale(1.05); }}
   .moon-star {
     position: absolute;
     width: 3px;
@@ -499,11 +468,7 @@
     animation: starTwinkle 3s ease-in-out infinite;
   }
 
-  @keyframes starTwinkle {
-    0%, 100% { opacity: 0.2; transform: scale(0.7); }
-    50%      { opacity: 1; transform: scale(1.2); }
-  }
-
+  @keyframes starTwinkle {0%, 100% { opacity: 0.2; transform: scale(0.7); }50%      { opacity: 1; transform: scale(1.2); }}
   .moon-rays {
     position: absolute;
     inset: -100px;
@@ -520,20 +485,51 @@
     animation: raysRotate 60s linear infinite;
     opacity: 0.7;
   }
-
-  @keyframes raysRotate {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
-
-  @media (max-width: 720px) {
-    .moon-scene { top: 31%; right: 33%; width: 150px; height: 150px; opacity: 0.95; z-index: 11; }
-  }
-
-  @media (max-width: 380px) {
-    .moon-scene { width: 120px; height: 120px; right: 33%; z-index: 11; }
-  }
+  @keyframes raysRotate {from { transform: rotate(0deg); }to   { transform: rotate(360deg); }}
+  @media (max-width: 720px) {.moon-scene { top: 31%; right: 33%; width: 150px; height: 150px; opacity: 0.95; z-index: 11; }}
+  @media (max-width: 380px) {.moon-scene { width: 120px; height: 120px; right: 33%; z-index: 11; }}
  </style>
+<style>
+.orbit-center {display: flex;flex-direction: column;align-items: center;gap: 10px;}
+.orbit-center-core {position: relative;width: 130px;height: 130px;border-radius: 50%;display: flex;align-items: center;justify-content: center;z-index: 1;}
+.orbit-center-core::before {
+  content: "";
+  position: absolute;
+  inset: -5px; 
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #38bdf8 90deg,
+    #a855f7 180deg,
+    transparent 240deg,
+    #38bdf8 360deg
+  );
+  animation: spin-glow 4s linear infinite;
+  z-index: -2;
+}
+
+.orbit-center-core::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #38bdf8 90deg,
+    #a855f7 180deg,
+    transparent 240deg,
+    #38bdf8 360deg
+  );
+  filter: blur(12px);
+  opacity: 0.75;
+  animation: spin-glow 4s linear infinite;
+  z-index: -3;
+}
+.orbit-center-core img {width: 100%;height: 100%;object-fit: cover;border-radius: 50%;background: #0f172a; /* Sesuaikan dengan warna latar tema Anda */}
+@keyframes spin-glow {from {transform: rotate(0deg);}to {transform: rotate(360deg);}}
+</style>
  
 </head>
 <body class="relative selection:bg-sky-400/30 selection:text-sky-100">
@@ -600,7 +596,7 @@
             Fazz Celestia
           </h1>
           <p class="mt-1 text-slate-300/85 text-sm sm:text-base">
-            Pilih salah satu dari 8 menu berikut untuk mengakses layanan dan fitur interaktif.
+            <i>A modern interactive digital platform powered by orbiting planet navigation.</i>
           </p>
         </div>
       </div>
@@ -612,26 +608,6 @@
 
       <div class="orbit-center">
         <div class="orbit-center-core">
-          <!--<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g class="logo-orbit">
-              <circle cx="22" cy="22" r="18" stroke="url(#ocOrbitGrad)" stroke-width="1.5" stroke-dasharray="68 18" stroke-linecap="round" />
-              <circle cx="34.5" cy="9.5" r="2.2" fill="#7DD3FC" />
-            </g>
-            <path d="M22 8.5L25.3 18.7L35.5 22L25.3 25.3L22 35.5L18.7 25.3L8.5 22L18.7 18.7L22 8.5Z" fill="url(#ocStarGrad)" />
-            <circle cx="22" cy="22" r="2.2" fill="#FFFBEB" />
-            <defs>
-              <linearGradient id="ocOrbitGrad" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FDE68A" />
-                <stop offset="0.55" stop-color="#38BDF8" />
-                <stop offset="1" stop-color="#A78BFA" />
-              </linearGradient>
-              <linearGradient id="ocStarGrad" x1="8.5" y1="8.5" x2="35.5" y2="35.5" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FFFBEB" />
-                <stop offset="0.55" stop-color="#FBBF24" />
-                <stop offset="1" stop-color="#F59E0B" />
-              </linearGradient>
-            </defs>
-          </svg>-->
 		  <img src="fazz_celestia2.png" style="width: 130px; height: auto; border-radius: 50%;" />
         </div>
         <div class="orbit-center-title">Fazz Celestia</div>
@@ -825,6 +801,69 @@
 
         <div id="agro-recommendation" class="rounded-lg bg-teal-500/10 border border-teal-400/30 p-3.5 text-xs sm:text-sm text-teal-100 leading-relaxed"></div>
       </div>
+	  
+		<!-- 6. Antarmuka Interaktif Music Player -->
+		<div id="music-interactive" class="hidden mt-5 rounded-xl bg-slate-950/70 border border-pink-400/20 p-4 space-y-4">
+		  <div class="flex items-center gap-3">
+			<div class="w-14 h-14 rounded-full bg-gradient-to-br from-pink-500/30 to-fuchsia-500/20 border border-pink-400/40 flex items-center justify-center shrink-0">
+			  <i data-lucide="music" class="w-6 h-6 text-pink-200"></i>
+			</div>
+			<div class="min-w-0 flex-1">
+			  <p id="music-now-title" class="text-sm font-bold text-white truncate">Pilih track untuk diputar</p>
+			  <p id="music-now-sub" class="text-xs text-slate-400 truncate">Belum ada track aktif</p>
+			</div>
+			<span id="music-status" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25 shrink-0">Idle</span>
+		  </div>
+
+		  <div class="space-y-1">
+			<div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+			  <div id="music-progress-bar" class="h-full bg-gradient-to-r from-pink-400 to-fuchsia-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+			</div>
+			<div class="flex items-center justify-between text-[10px] text-slate-400">
+			  <span id="music-time-current">0:00</span>
+			  <span id="music-time-duration">0:00</span>
+			</div>
+		  </div>
+
+		  <div class="flex items-center justify-center gap-3">
+			<button id="music-prev-btn" type="button" aria-label="Track sebelumnya"
+					class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">
+			  <i data-lucide="skip-back" class="w-4 h-4"></i>
+			</button>
+			<button id="music-play-btn" type="button" aria-label="Putar atau jeda"
+					class="w-12 h-12 rounded-full bg-pink-500 hover:bg-pink-400 text-slate-950 flex items-center justify-center transition-colors cursor-pointer shadow-lg shadow-pink-500/30">
+			  <i id="music-play-icon" data-lucide="play" class="w-5 h-5"></i>
+			</button>
+			<button id="music-next-btn" type="button" aria-label="Track berikutnya"
+					class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">
+			  <i data-lucide="skip-forward" class="w-4 h-4"></i>
+			</button>
+		  </div>
+
+		  <div class="rounded-lg bg-slate-900/70 border border-slate-800 p-3">
+			<label for="music-file-input"
+				   class="flex flex-col items-center justify-center gap-1 py-3 px-3 rounded-lg border-2 border-dashed border-pink-400/30 hover:border-pink-400/60 bg-slate-950/40 cursor-pointer transition-colors">
+			  <i data-lucide="upload" class="w-5 h-5 text-pink-300"></i>
+			  <span class="text-xs font-semibold text-pink-200">Tambah lagu dari perangkat</span>
+			  <span class="text-[10px] text-slate-400">Klik atau tarik file audio (MP3, WAV, M4A, OGG)</span>
+			</label>
+			<input id="music-file-input" type="file" accept="audio/*" multiple class="hidden" />
+			<p id="music-upload-hint" class="text-[10px] text-slate-400 text-center mt-1.5">File hanya disimpan di sesi ini (tidak diunggah).</p>
+		  </div>
+
+		  <div>
+			<div class="flex items-center justify-between mb-2">
+			  <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Playlist</h4>
+			  <button id="music-clear-local-btn" type="button"
+					  class="text-[10px] font-semibold text-slate-400 hover:text-pink-300 transition-colors cursor-pointer hidden">
+				Hapus file lokal
+			  </button>
+			</div>
+			<div id="music-playlist" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+		  </div>
+
+		  <audio id="music-audio" preload="metadata"></audio>
+		</div>
 
       <div id="standard-features-box" class="mt-5">
         <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Fitur Utama</h4>
@@ -843,7 +882,7 @@
         <button id="launch-module-btn"
                 type="button"
                 class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-bold transition-colors inline-flex items-center gap-2 cursor-pointer">
-          <span>Simpan &amp; Lanjutkan</span>
+          <span>Buka Fitur</span>
           <i data-lucide="check" class="w-4 h-4"></i>
         </button>
       </div>
@@ -855,14 +894,15 @@
 
     /* ===== ORBIT MENU GENERATION (RESPONSIF) ===== */
     const orbitMenus = [
-      { key: 'smartquranic', title: 'SmartQuranic', icon: 'book-open-check', bg: 'rgba(16,185,129,0.15)', border: 'rgba(52,211,153,0.35)', iconColor: '#6ee7b7', ring: 1 },
+      { key: 'smartquranic', title: 'Smart Quranic', icon: 'book-open-check', bg: 'rgba(16,185,129,0.15)', border: 'rgba(52,211,153,0.35)', iconColor: '#6ee7b7', ring: 1 },
       { key: 'khatam-bareng', title: 'Khatam Bareng', icon: 'users', bg: 'rgba(245,158,11,0.15)', border: 'rgba(251,191,36,0.35)', iconColor: '#fcd34d', ring: 1 },
       { key: 'belajar-faroid', title: 'Belajar Faroid', icon: 'scale', bg: 'rgba(99,102,241,0.15)', border: 'rgba(129,140,248,0.35)', iconColor: '#a5b4fc', ring: 1 },
       { key: 'belajar-huruf-hijaiyah', title: 'Huruf Hijaiyah', icon: 'languages', bg: 'rgba(6,182,212,0.15)', border: 'rgba(34,211,238,0.35)', iconColor: '#67e8f9', ring: 1 },
       { key: 'belajar-sholat', title: 'Belajar Sholat', icon: 'moon-star', bg: 'rgba(139,92,246,0.15)', border: 'rgba(167,139,250,0.35)', iconColor: '#c4b5fd', ring: 2 },
       { key: 'tahfidz-digital', title: 'Tahfidz Digital', icon: 'award', bg: 'rgba(244,63,94,0.15)', border: 'rgba(251,113,133,0.35)', iconColor: '#fda4af', ring: 2 },
       { key: 'fazz-messenger', title: 'Fazz Messenger', icon: 'message-circle', bg: 'rgba(14,165,233,0.15)', border: 'rgba(56,189,248,0.35)', iconColor: '#7dd3fc', ring: 2 },
-      { key: 'fazz-agroclimate', title: 'AgroClimate', icon: 'sprout', bg: 'rgba(20,184,166,0.15)', border: 'rgba(45,212,191,0.35)', iconColor: '#5eead4', ring: 2 },
+      { key: 'fazz-agroclimate', title: 'Agro Climate', icon: 'sprout', bg: 'rgba(20,184,166,0.15)', border: 'rgba(45,212,191,0.35)', iconColor: '#5eead4', ring: 2 },
+	  { key: 'music-player', title: 'Music Player', icon: 'music', bg: 'rgba(236,72,153,0.15)', border: 'rgba(244,114,182,0.35)', iconColor: '#f9a8d4', ring: 2 },
     ];
 
     const orbitSystem = document.querySelector('.orbit-system');
@@ -882,7 +922,7 @@
       const padding = planetSize / 2 + 12;
 
       // Ring 2 = orbit terluar, isi sisa ruang
-      const ring2Radius = Math.max(210, halfW - padding);
+      const ring2Radius = Math.max(200, halfW - padding);
       // Ring 1 = sekitar 60% dari ring 2, tapi tetap lebih besar dari pusat
       const ring1Radius = Math.max(70, ring2Radius * 0.58);
 
@@ -891,15 +931,10 @@
 
     function buildOrbitPlanets() {
       const { ring1Radius, ring2Radius, isMobile } = computeOrbitRadii();
-
-      // Set CSS variable untuk diameter ring agar garis orbit ikut menyesuaikan
       orbitSystem.style.setProperty('--ring-1-diameter', (ring1Radius * 2) + 'px');
       orbitSystem.style.setProperty('--ring-2-diameter', (ring2Radius * 2) + 'px');
-
-      // Set tinggi minimum orbit system agar konten tidak terpotong
       const neededHeight = ring2Radius * 2 + (isMobile ? 40 : 100);
       orbitSystem.style.minHeight = neededHeight + 'px';
-
       orbitInner.innerHTML = '';
       const ring1Menus = orbitMenus.filter(m => m.ring === 1);
       const ring2Menus = orbitMenus.filter(m => m.ring === 2);
@@ -958,7 +993,6 @@
 
     buildOrbitPlanets();
 
-    // Rebuild orbit saat ukuran layar berubah (debounce ringan)
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
@@ -971,7 +1005,6 @@
     const QURAN_BOOKMARK_KEY = 'fazz_celestia_quran_bookmark_v1';
     const quranCatalog = [
       { num: 1, name: 'Al-Fatihah', verses: 7, theme: 'Pembuka, pujian kepada Allah, pengesahan hari pembalasan, ibadah, dan permohonan petunjuk jalan lurus.', note: 'Dibaca pada setiap rakaat sholat sebagai rukun bacaan pokok.' },
-      { num: 36, name: 'Yasin', verses: 83, theme: 'Penegasan kerasulan, tanda-tanda kekuasaan Allah di alam, kebangkitan, dan peringatan bagi yang menolak kebenaran.', note: 'Sering dibaca dalam majelis dzikir, tilawah malam, atau mendoakan sesama.' },
       { num: 55, name: 'Ar-Rahman', verses: 78, theme: 'Rincian karunia kasih sayang Allah, ciptaan langit dan bumi, keseimbangan alam, serta nikmat surga.', note: 'Menonjolkan pengulangan pertanyaan reflektif mengenai nikmat yang didustakan.' },
       { num: 67, name: 'Al-Mulk', verses: 30, theme: 'Kedaulatan mutlak Allah atas kerajaan langit dan bumi, penciptaan kehidupan dan kematian, serta kesempurnaan ciptaan.', note: 'Dianjurkan untuk dibaca secara rutin sebelum tidur.' },
       { num: 112, name: 'Al-Ikhlas', verses: 4, theme: 'Kemurnian tauhid dan keesaan Allah yang tidak beranak, tidak diperanakkan, serta tidak setara dengan apa pun.', note: 'Salah satu surat pendek utama dalam rangkaian dzikir pagi dan petang.' }
@@ -1218,16 +1251,274 @@
         recBox.innerHTML = `<strong class="text-teal-300">Rekomendasi (${cropNames[crop]} — ${statusText}):</strong> ${advice}`;
       }
     }
+	
+	/* --- State & Render Music Player --- */
+	const musicTracksBuiltin = [
+	  { title: 'Surah Ar-Rahman', sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/55.mp3', isLocal: false },
+	  { title: 'Surah Yasin',     sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/36.mp3', isLocal: false },
+	  { title: 'Surah Al-Mulk',   sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/67.mp3', isLocal: false },
+	  { title: 'Surah Al-Ikhlas', sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/112.mp3', isLocal: false }
+	];
+
+	let musicLocalTracks = [];
+	let musicIndex = 0;
+	let musicPlaying = false;
+
+	const musicAudio = document.getElementById('music-audio');
+	const musicFileInput = document.getElementById('music-file-input');
+	const musicClearLocalBtn = document.getElementById('music-clear-local-btn');
+
+	function getMusicTracks() {
+	  return [...musicTracksBuiltin, ...musicLocalTracks];
+	}
+
+	function formatTime(sec) {
+	  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+	  const m = Math.floor(sec / 60);
+	  const s = Math.floor(sec % 60);
+	  return `${m}:${String(s).padStart(2, '0')}`;
+	}
+
+	function formatFileSize(bytes) {
+	  if (!Number.isFinite(bytes) || bytes <= 0) return '';
+	  const kb = bytes / 1024;
+	  if (kb < 1024) return `${kb.toFixed(0)} KB`;
+	  return `${(kb / 1024).toFixed(1)} MB`;
+	}
+
+	function renderMusicUI() {
+	  const playlistEl = document.getElementById('music-playlist');
+	  const nowTitle = document.getElementById('music-now-title');
+	  const nowSub = document.getElementById('music-now-sub');
+	  const statusEl = document.getElementById('music-status');
+	  const playIcon = document.getElementById('music-play-icon');
+	  const clearBtn = document.getElementById('music-clear-local-btn');
+	  const hintEl = document.getElementById('music-upload-hint');
+
+	  if (!playlistEl) return;
+	  const tracks = getMusicTracks();
+	  playlistEl.innerHTML = '';
+
+	  if (clearBtn) {
+		if (musicLocalTracks.length > 0) clearBtn.classList.remove('hidden');
+		else clearBtn.classList.add('hidden');
+	  }
+	  if (hintEl) {
+		hintEl.textContent = musicLocalTracks.length > 0
+		  ? `${musicLocalTracks.length} file lokal ditambahkan (sesi ini saja).`
+		  : 'File hanya disimpan di sesi ini (tidak diunggah).';
+	  }
+
+	  tracks.forEach((track, i) => {
+		const active = i === musicIndex;
+		const isLocal = track.isLocal;
+
+		const btn = document.createElement('button');
+		btn.type = 'button';
+		btn.className = active
+		  ? 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-pink-500/15 border border-pink-400/40 text-left transition-colors cursor-pointer'
+		  : 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-pink-400/35 text-left transition-colors cursor-pointer';
+
+		const sizeLabel = isLocal && track.size ? formatFileSize(track.size) : '';
+		const badge = isLocal
+		  ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 shrink-0">LOKAL</span>`
+		  : `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30 shrink-0">MUROTTAL</span>`;
+
+		btn.innerHTML = `
+		  <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${active ? 'bg-pink-500/30 text-pink-200' : 'bg-slate-800 text-slate-400'}">
+			<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+		  </span>
+		  <span class="min-w-0 flex-1">
+			<span class="block text-xs font-bold text-white truncate">${track.title}</span>
+			<span class="block text-[10px] text-slate-400 truncate">${track.sub}${sizeLabel ? ' · ' + sizeLabel : ''}</span>
+		  </span>
+		  ${badge}
+		`;
+		btn.addEventListener('click', () => {
+		  musicIndex = i;
+		  loadMusicTrack(true);
+		});
+		playlistEl.appendChild(btn);
+	  });
+	  const current = tracks[musicIndex];
+	  if (nowTitle) nowTitle.textContent = current ? current.title : 'Pilih track untuk diputar';
+	  if (nowSub) nowSub.textContent = current ? current.sub : 'Belum ada track aktif';
+	  if (statusEl) {
+		if (musicPlaying) {
+		  statusEl.textContent = 'Playing';
+		  statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 shrink-0';
+		} else {
+		  statusEl.textContent = current ? 'Paused' : 'Idle';
+		  statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25 shrink-0';
+		}
+	  }
+	  if (playIcon) {
+		playIcon.setAttribute('data-lucide', musicPlaying ? 'pause' : 'play');
+	  }
+	  lucide.createIcons();
+	}
+
+	function loadMusicTrack(autoPlay) {
+	  const tracks = getMusicTracks();
+	  const track = tracks[musicIndex];
+	  if (!track || !musicAudio) return;
+	  if (musicAudio.dataset.objectUrl === '1' && musicAudio.src) {
+		URL.revokeObjectURL(musicAudio.src);
+	  }
+	  musicAudio.src = track.src;
+	  musicAudio.dataset.objectUrl = track.isLocal ? '1' : '0';
+	  musicAudio.load();
+	  if (autoPlay) {
+		musicAudio.play().then(() => {
+		  musicPlaying = true;
+		  renderMusicUI();
+		}).catch(() => {
+		  musicPlaying = false;
+		  renderMusicUI();
+		});
+	  } else {
+		musicPlaying = false;
+		renderMusicUI();
+	  }
+	}
+
+	function toggleMusicPlay() {
+	  if (!musicAudio) return;
+	  const tracks = getMusicTracks();
+	  if (!tracks.length) return;
+
+	  if (!musicAudio.src) {
+		loadMusicTrack(true);
+		return;
+	  }
+	  if (musicAudio.paused) {
+		musicAudio.play().then(() => {
+		  musicPlaying = true;
+		  renderMusicUI();
+		}).catch(() => {});
+	  } else {
+		musicAudio.pause();
+		musicPlaying = false;
+		renderMusicUI();
+	  }
+	}
+
+	function handleMusicFiles(fileList) {
+	  if (!fileList || fileList.length === 0) return;
+	  const added = [];
+
+	  Array.from(fileList).forEach((file) => {
+		if (!file.type.startsWith('audio/')) return;
+		if (file.size > 50 * 1024 * 1024) return;
+		const url = URL.createObjectURL(file);
+		const baseName = file.name.replace(/\.[^.]+$/, '');
+		added.push({
+		  title: baseName,
+		  sub: file.type.replace('audio/', '').toUpperCase(),
+		  src: url,
+		  isLocal: true,
+		  size: file.size
+		});
+	  });
+
+	  if (added.length === 0) return;
+
+	  musicLocalTracks = [...musicLocalTracks, ...added];
+	  musicIndex = musicTracksBuiltin.length + musicLocalTracks.length - added.length;
+	  loadMusicTrack(true);
+	}
+	if (musicFileInput) {
+	  musicFileInput.addEventListener('change', (e) => {
+		handleMusicFiles(e.target.files);
+		e.target.value = ''; 
+	  });
+	}
+
+	const uploadLabel = document.querySelector('label[for="music-file-input"]');
+	if (uploadLabel) {
+	  ['dragenter', 'dragover'].forEach(evt => {
+		uploadLabel.addEventListener(evt, (e) => {
+		  e.preventDefault();
+		  uploadLabel.classList.add('border-pink-400/80', 'bg-pink-500/10');
+		});
+	  });
+	  ['dragleave', 'drop'].forEach(evt => {
+		uploadLabel.addEventListener(evt, (e) => {
+		  e.preventDefault();
+		  uploadLabel.classList.remove('border-pink-400/80', 'bg-pink-500/10');
+		});
+	  });
+	  uploadLabel.addEventListener('drop', (e) => {
+		e.preventDefault();
+		handleMusicFiles(e.dataTransfer.files);
+	  });
+	}
+
+	if (musicClearLocalBtn) {
+	  musicClearLocalBtn.addEventListener('click', () => {
+		musicLocalTracks.forEach(t => { if (t.src) URL.revokeObjectURL(t.src); });
+		musicLocalTracks = [];
+		const total = getMusicTracks().length;
+		if (musicIndex >= total) musicIndex = 0;
+		if (musicAudio && musicAudio.dataset.objectUrl === '1') {
+		  musicAudio.pause();
+		  musicAudio.removeAttribute('src');
+		  musicAudio.load();
+		  musicPlaying = false;
+		}
+		renderMusicUI();
+	  });
+	}
+
+	if (musicAudio) {
+	  musicAudio.addEventListener('timeupdate', () => {
+		const cur = document.getElementById('music-time-current');
+		const dur = document.getElementById('music-time-duration');
+		const bar = document.getElementById('music-progress-bar');
+		if (cur) cur.textContent = formatTime(musicAudio.currentTime);
+		if (dur) dur.textContent = formatTime(musicAudio.duration);
+		if (bar) {
+		  const pct = musicAudio.duration > 0 ? (musicAudio.currentTime / musicAudio.duration) * 100 : 0;
+		  bar.style.width = pct + '%';
+		}
+	  });
+	  musicAudio.addEventListener('loadedmetadata', () => {
+		const dur = document.getElementById('music-time-duration');
+		if (dur) dur.textContent = formatTime(musicAudio.duration);
+	  });
+	  musicAudio.addEventListener('ended', () => {
+		const tracks = getMusicTracks();
+		musicIndex = (musicIndex + 1) % tracks.length;
+		loadMusicTrack(true);
+	  });
+	  musicAudio.addEventListener('play', () => { musicPlaying = true; renderMusicUI(); });
+	  musicAudio.addEventListener('pause', () => { musicPlaying = false; renderMusicUI(); });
+	}
+
+	document.getElementById('music-play-btn').addEventListener('click', toggleMusicPlay);
+	document.getElementById('music-prev-btn').addEventListener('click', () => {
+	  const tracks = getMusicTracks();
+	  musicIndex = (musicIndex - 1 + tracks.length) % tracks.length;
+	  loadMusicTrack(musicPlaying);
+	});
+	document.getElementById('music-next-btn').addEventListener('click', () => {
+	  const tracks = getMusicTracks();
+	  musicIndex = (musicIndex + 1) % tracks.length;
+	  loadMusicTrack(musicPlaying);
+	});
+
+	renderMusicUI();
 
     const menuData = {
-      'smartquranic': { code: 'Menu 01', title: 'SmartQuranic', icon: 'book-open-check', desc: 'Cari surat berdasarkan nama atau tema, tinjau ringkasan kandungan, dan simpan penanda bacaan terakhir.', features: [] },
-      'khatam-bareng': { code: 'Menu 02', title: 'Khatam Bareng', icon: 'users', desc: 'Klik tombol Juz 1–30 untuk menandai capaian tilawah. Progres otomatis tersimpan di browser.', features: [] },
-      'belajar-faroid': { code: 'Menu 03', title: 'Belajar Faroid', icon: 'scale', desc: 'Pelajari dasar-dasar ilmu waris Islam beserta contoh kasus dan simulasi pembagian porsi ahli waris.', features: ['Materi pengenalan ahli waris dan ashobah', 'Simulasi pembagian harta waris terstruktur', 'Ringkasan aturan dan pengecualian umum'] },
-      'belajar-huruf-hijaiyah': { code: 'Menu 04', title: 'Belajar Huruf Hijaiyah', icon: 'languages', desc: 'Kenali huruf hijaiyah dari awal, perubahan bentuk di awal/tengah/akhir kata, harakat, hingga latihan makhraj.', features: ['Kartu huruf hijaiyah lengkap dengan harakat', 'Contoh bentuk sambung huruf dalam kata', 'Kuis pengenalan huruf interaktif'] },
-      'belajar-sholat': { code: 'Menu 05', title: 'Belajar Sholat', icon: 'moon-star', desc: 'Telusuri tahapan gerakan dan pokok bacaan sholat satu per satu untuk latihan yang terstruktur.', features: [] },
-      'tahfidz-digital': { code: 'Menu 06', title: 'Tahfidz Digital', icon: 'award', desc: 'Catat setoran hafalan per surat atau halaman untuk memantau total halaman dan estimasi capaian juz.', features: [] },
-      'fazz-messenger': { code: 'Menu 07', title: 'Fazz Messenger', icon: 'message-circle', desc: 'Ruang percakapan untuk koordinasi cepat, diskusi kelompok, dan berbagi pembaruan dalam komunitas Fazz Celestia.', features: ['Ruang obrolan langsung dan grup diskusi', 'Penanda pesan penting dan pengumuman', 'Tampilan ringkas dan responsif'] },
-      'fazz-agroclimate': { code: 'Menu 08', title: 'Fazz AgroClimate', icon: 'sprout', desc: 'Sesuaikan komoditas, suhu udara, dan kelembapan tanah untuk melihat rekomendasi perawatan lahan.', features: [] }
+      'smartquranic': { code: 'Menu 01', title: 'Fazz Smart Quranic', icon: 'book-open-check', desc: 'Baca Al-Qur\'an dengan tampilan nyaman, terjemahan, telaah sastratika, serta pencarian ayat berdasarkan topik atau kata kunci.', features: ['Pencarian ayat dan surat secara instan','Tampilan terjemahan dan catatan tafsir ringkas','Penanda ayat terakhir dibaca (bookmark)'] },
+      'khatam-bareng': { code: 'Menu 02', title: 'Khatam Bareng', icon: 'users', desc: 'Kelola target khatam bersama kelompok atau keluarga dengan pembagian juz dan pemantauan progres harian.', features: ['Pembagian juz otomatis untuk peserta','Indikator persentase penyelesaian khatam','Pengingat giliran tilawah harian'] },
+      'belajar-faroid': { code: 'Menu 03', title: 'Belajar Faroid', icon: 'scale', desc: 'Pelajari dasar-dasar ilmu waris Islam beserta contoh kasus dan simulasi pembagian porsi ahli waris.', features: ['Materi pengenalan ahli waris dan ashobah','Simulasi pembagian harta waris terstruktur','Ringkasan aturan dan pengecualian umum'] },
+      'belajar-huruf-hijaiyah': { code: 'Menu 04', title: 'Belajar Huruf Hijaiyah', icon: 'languages', desc: 'Kenali huruf hijaiyah dari awal, perubahan bentuk di awal/tengah/akhir kata, harakat, hingga latihan makhraj.', features: ['Kartu huruf hijaiyah lengkap dengan harakat','Contoh bentuk sambung huruf dalam kata','Kuis pengenalan huruf interaktif'] },
+      'belajar-sholat': { code: 'Menu 05', title: 'Belajar Sholat', icon: 'moon-star', desc: 'Panduan langkah demi langkah gerakan, bacaan sholat, syarat sah, dan rukun sholat wajib maupun sunnah.', features: ['Urutan gerakan dan bacaan tiap rakaat','Panduan doa setelah sholat dan dzikir','Catatan sunnah dan hal yang membatalkan'] },
+      'tahfidz-digital': { code: 'Menu 06', title: 'Tahfidz Digital', icon: 'award', desc: 'Catat setoran hafalan baru, jadwal muraja\'ah rutin, dan pantau perkembangan hafalan per surat atau per ayat.', features: ['Log setoran hafalan dan jadwal muraja\'ah','Rekap capaian per juz dan surat','Catatan evaluasi kualitas hafalan'] },
+      'fazz-messenger': { code: 'Menu 07', title: 'Fazz Messenger', icon: 'message-circle', desc: 'Ruang percakapan untuk koordinasi cepat, diskusi kelompok dan berbagi pembaruan dalam komunitas Fazz Celestia.', features: ['Ruang obrolan langsung dan grup diskusi','Penanda pesan penting dan pengumuman', 'Ngobrol dengan Fazz AI Assistant','Tampilan ringkas dan responsif'] },
+      'fazz-agroclimate': { code: 'Menu 08', title: 'Fazz AgroClimate', icon: 'sprout', desc: 'Pantau informasi cuaca, suhu, curah hujan, dan rekomendasi agrikultur berbasis kondisi iklim sekitar.', features: ['Ringkasan kondisi cuaca dan kelembapan','Prakiraan jangka pendek untuk aktivitas tanam','Cek penyakit tanaman dengan Dokter AI'] },
+	  'music-player': { code: 'Menu 09', title: 'Music Player', icon: 'music', desc: 'Putar murottal Al-Qur\'an pilihan atau nada relaksasi untuk menemani tilawah dan muhasabah.', features: []}
     };
 
     const modal = document.getElementById('menu-modal');
@@ -1241,7 +1532,9 @@
     const sholatBox = document.getElementById('sholat-interactive');
     const tahfidzBox = document.getElementById('tahfidz-interactive');
     const agroBox = document.getElementById('agro-interactive');
-    const standardBox = document.getElementById('standard-features-box');
+    const musicBox = document.getElementById('music-interactive');
+	const standardBox = document.getElementById('standard-features-box');
+	
 
     let activeKey = null;
 
@@ -1260,6 +1553,7 @@
       sholatBox.classList.add('hidden');
       tahfidzBox.classList.add('hidden');
       agroBox.classList.add('hidden');
+	  musicBox.classList.add('hidden'); 
       standardBox.classList.add('hidden');
 
       if (key === 'smartquranic') { quranBox.classList.remove('hidden'); renderQuranUI(); }
@@ -1267,6 +1561,7 @@
       else if (key === 'belajar-sholat') { sholatBox.classList.remove('hidden'); renderSholatUI(); }
       else if (key === 'tahfidz-digital') { tahfidzBox.classList.remove('hidden'); renderTahfidzUI(); }
       else if (key === 'fazz-agroclimate') { agroBox.classList.remove('hidden'); renderAgroUI(); }
+	  else if (key === 'music-player') { musicBox.classList.remove('hidden'); renderMusicUI();}
       else {
         standardBox.classList.remove('hidden');
         const featuresList = document.getElementById('modal-features');
@@ -1365,25 +1660,34 @@
     launchModuleBtn.addEventListener('click', () => {
       if (!activeKey || !menuData[activeKey]) return;
       if (activeKey === 'smartquranic') {
-        const current = quranCatalog.find((s) => s.num === selectedSurahNum) || quranCatalog[0];
-        statusBanner.textContent = `SmartQuranic aktif pada surat ${current.name}. Penanda tersimpan: ${bookmarkedSurah || 'belum ada'}.`;
-      } else if (activeKey === 'belajar-sholat') {
-        const step = sholatSteps[activeSholatStep] || sholatSteps[0];
-        statusBanner.textContent = `Panduan Belajar Sholat berada pada tahap ${activeSholatStep + 1}/${sholatSteps.length}: ${step.title}.`;
-      } else if (activeKey === 'khatam-bareng') {
-        statusBanner.textContent = `Progres Khatam Bareng (${completedJuz.size}/30 Juz) sudah tersimpan otomatis.`;
-      } else if (activeKey === 'tahfidz-digital') {
-        const totalPages = tahfidzLogs.reduce((acc, item) => acc + (Number(item.pages) || 0), 0);
-        statusBanner.textContent = `Setoran Tahfidz Digital (${tahfidzLogs.length} entri, ${totalPages} hlm) tersimpan di browser.`;
-      } else if (activeKey === 'fazz-agroclimate') {
-        const cropText = document.getElementById('agro-crop').selectedOptions[0].textContent;
-        const temp = document.getElementById('agro-temp').value;
-        const moist = document.getElementById('agro-moisture').value;
-        statusBanner.textContent = `Skenario Fazz AgroClimate (${cropText}, ${temp}°C, kelembapan ${moist}%) siap digunakan.`;
-      } else {
-        statusBanner.textContent = `Modul "${menuData[activeKey].title}" siap dihubungkan ke rute atau halaman fitur Anda.`;
-      }
-      statusBanner.classList.remove('hidden');
+		  const targetUrl = `https://fazz-smartquranic-4ff03.web.app/`;
+		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
+		} else if (activeKey === 'belajar-sholat') {
+		  const targetUrl = `https://fazz-smartquranic-4ff03.web.app/sholat.html`;
+		  window.open(targetUrl, '_blank', 'noopener,noreferrer');      
+		} else if (activeKey === 'khatam-bareng') {
+          const targetUrl = `https://fazz-smartquranic-4ff03.web.app/khatam.html`;
+		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        } else if (activeKey === 'tahfidz-digital') {
+          const targetUrl = `https://fasawwa-ahmadi-aqna.github.io/tahfidz/`;
+		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        } else if (activeKey === 'fazz-agroclimate') {
+		  const targetUrl = `https://fazz-smartquranic-4ff03.web.app/iklim.html`;
+		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
+		} else if (activeKey === 'belajar-faroid') {
+		  const targetUrl = `https://fasawwa-ahmadi-aqna.github.io/faroid/`;
+		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
+		} else if (activeKey === 'belajar-huruf-hijaiyah') {
+		  const targetUrl = `https://fazz-smartquranic-4ff03.web.app/read.html`;
+		  window.open(targetUrl, '_blank', 'noopener,noreferrer');  
+        } else if (activeKey === 'fazz-messenger') {
+		  const targetUrl = `https://fasawwa-ahmadi-aqna.github.io/messenger/`;
+		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
+		} else if (activeKey === 'music-player') { const current = musicTracks[musicIndex]; statusBanner.textContent = `Music Player: ${current ? current.title : 'belum ada track'} — status ${musicPlaying ? 'memutar' : 'jeda'}.`;
+	    } else {
+          statusBanner.textContent = `Modul "${menuData[activeKey].title}" siap dihubungkan ke rute atau halaman fitur Anda.`;
+		}
+		  statusBanner.classList.remove('hidden');
     });
 
     document.addEventListener('keydown', (e) => {
