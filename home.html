@@ -202,44 +202,6 @@
       pointer-events: none;
     }
 
-    .orbit-center-core {
-      width: clamp(90px, 22vw, 140px);
-      height: clamp(90px, 22vw, 140px);
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.92) 70%);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      box-shadow:
-        0 0 40px rgba(56, 189, 248, 0.25),
-        0 0 90px rgba(56, 189, 248, 0.12),
-        inset 0 0 30px rgba(56, 189, 248, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .orbit-center-core svg {
-      width: 60%;
-      height: 60%;
-    }
-
-    .orbit-center-core::before {
-      content: '';
-      position: absolute;
-      inset: -10px;
-      border-radius: 50%;
-      border: 1px dashed rgba(125, 211, 252, 0.2);
-      animation: orbitSpin 30s linear infinite;
-    }
-
-    .orbit-center-core::after {
-      content: '';
-      position: absolute;
-      inset: -20px;
-      border-radius: 50%;
-      border: 1px solid rgba(167, 139, 250, 0.12);
-      animation: orbitSpin 45s linear infinite reverse;
-    }
 
     .orbit-center-title {
 	  font-family: 'Lobster', cursive;
@@ -510,7 +472,7 @@
     transparent 240deg,
     #38bdf8 360deg
   );
-  animation: spin-glow 4s linear infinite;
+  animation: spin-glow 4s linear infinite reverse;
   z-index: -2;
 }
 
@@ -704,7 +666,7 @@
 
     <div class="brand-mark-wrap">
       <div class="brand-mark" aria-hidden="true">
-        <img src="fazz_celestia2.png" alt="Logo Fazz Celestia" class="brand-logo-img" style="width:111px;height:auto;border-radius:41%;" loading="eager">
+        <img src="fazz_celestia2.png" alt="Logo Fazz Celestia" class="brand-logo-img" style="width:121px;height:auto;border-radius:41%;" loading="eager">
       </div>
     </div>
 
@@ -787,7 +749,7 @@
 
       <div class="orbit-center">
         <div class="orbit-center-core">
-		  <img src="fazz_celestia2.png" style="width: 130px; height: auto; border-radius: 50%;" />
+		  <img src="fazz_celestia2.png" style="width: 130px; height: auto; border-radius: 50%;opacity:0.9" />
         </div>
         <div class="orbit-center-title">Fazz Celestia</div>
         <div class="orbit-center-sub">Digital Platform</div>
@@ -1089,9 +1051,10 @@
       { key: 'belajar-huruf-hijaiyah', title: 'Huruf Hijaiyah', icon: 'languages', bg: 'rgba(6,182,212,0.15)', border: 'rgba(34,211,238,0.35)', iconColor: '#67e8f9', ring: 1 },
       { key: 'belajar-sholat', title: 'Belajar Sholat', icon: 'moon-star', bg: 'rgba(139,92,246,0.15)', border: 'rgba(167,139,250,0.35)', iconColor: '#c4b5fd', ring: 2 },
       { key: 'tahfidz-digital', title: 'Tahfidz Digital', icon: 'award', bg: 'rgba(244,63,94,0.15)', border: 'rgba(251,113,133,0.35)', iconColor: '#fda4af', ring: 2 },
-      { key: 'fazz-messenger', title: 'Fazz Messenger', icon: 'message-circle', bg: 'rgba(14,165,233,0.15)', border: 'rgba(56,189,248,0.35)', iconColor: '#7dd3fc', ring: 2 },
       { key: 'fazz-agroclimate', title: 'Agro Climate', icon: 'sprout', bg: 'rgba(20,184,166,0.15)', border: 'rgba(45,212,191,0.35)', iconColor: '#5eead4', ring: 2 },
 	  { key: 'music-player', title: 'Music Player', icon: 'music', bg: 'rgba(236,72,153,0.15)', border: 'rgba(244,114,182,0.35)', iconColor: '#f9a8d4', ring: 2 },
+	  { key: 'kisah-nabi', title: 'Kisah Nabi', icon: 'book-open-check', bg: 'rgba(99,102,241,0.15)', border: 'rgba(129,140,248,0.35)', iconColor: '#a5b4fc', ring: 2 },
+	  { key: 'fazz-messenger', title: 'Fazz Messenger', icon: 'message-circle', bg: 'rgba(14,165,233,0.15)', border: 'rgba(56,189,248,0.35)', iconColor: '#7dd3fc', ring: 2 },
     ];
 
     const orbitSystem = document.querySelector('.orbit-system');
@@ -1707,7 +1670,8 @@
       'tahfidz-digital': { code: 'Menu 06', title: 'Tahfidz Digital', icon: 'award', desc: 'Catat setoran hafalan baru, jadwal muraja\'ah rutin, dan pantau perkembangan hafalan per surat atau per ayat.', features: ['Log setoran hafalan dan jadwal muraja\'ah','Rekap capaian per juz dan surat','Catatan evaluasi kualitas hafalan'] },
       'fazz-messenger': { code: 'Menu 07', title: 'Fazz Messenger', icon: 'message-circle', desc: 'Ruang percakapan untuk koordinasi cepat, diskusi kelompok dan berbagi pembaruan dalam komunitas Fazz Celestia.', features: ['Ruang obrolan langsung dan grup diskusi','Penanda pesan penting dan pengumuman', 'Ngobrol dengan Fazz AI Assistant','Tampilan ringkas dan responsif'] },
       'fazz-agroclimate': { code: 'Menu 08', title: 'Fazz AgroClimate', icon: 'sprout', desc: 'Pantau informasi cuaca, suhu, curah hujan, dan rekomendasi agrikultur berbasis kondisi iklim sekitar.', features: ['Ringkasan kondisi cuaca dan kelembapan','Prakiraan jangka pendek untuk aktivitas tanam','Cek penyakit tanaman dengan Dokter AI'] },
-	  'music-player': { code: 'Menu 09', title: 'Music Player', icon: 'music', desc: 'Putar murottal Al-Qur\'an pilihan atau nada relaksasi untuk menemani tilawah dan muhasabah.', features: []}
+	  'music-player': { code: 'Menu 09', title: 'Music Player', icon: 'music', desc: 'Putar murottal Al-Qur\'an pilihan atau nada relaksasi untuk menemani tilawah dan muhasabah.', features: []},
+	  'kisah-nabi': { code: 'Menu 10', title: 'Kisah Para Nabi', icon: 'users', desc: 'Jelajahi perjalanan penuh makna para nabi—dari kesabaran, keberanian, hingga rasa syukur—dalam cerita yang mudah dipahami segala usia.', features: []}
     };
 
     const modal = document.getElementById('menu-modal');
@@ -1872,6 +1836,9 @@
         } else if (activeKey === 'fazz-messenger') {
 		  const targetUrl = `https://fasawwa-ahmadi-aqna.github.io/messenger/`;
 		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
+		} else if (activeKey === 'kisah-nabi') {
+		  const targetUrl = `https://fasawwa-ahmadi-aqna.github.io/nabi/`;
+		  window.open(targetUrl, '_blank', 'noopener,noreferrer');  
 		} else if (activeKey === 'music-player') { const current = musicTracks[musicIndex]; statusBanner.textContent = `Music Player: ${current ? current.title : 'belum ada track'} — status ${musicPlaying ? 'memutar' : 'jeda'}.`;
 	    } else {
           statusBanner.textContent = `Modul "${menuData[activeKey].title}" siap dihubungkan ke rute atau halaman fitur Anda.`;
