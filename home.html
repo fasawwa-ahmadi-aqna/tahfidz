@@ -9,14 +9,14 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Lobster&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Lobster&display=swap" rel="stylesheet">
   <style>
     * {
       font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-story {
+      font-family: 'Lora', Georgia, serif;
     }
 
     body {
@@ -65,7 +65,7 @@
       100% { transform: translate(28px, -20px) scale(1.08); }
     }
 
-    /* Bulan purnama realistis tanpa kotak latar belakang */
+    /* ===== BULAN PURNAMA ===== */
     .moon-container {
       position: fixed;
       top: 5%;
@@ -74,34 +74,87 @@
       pointer-events: none;
     }
 
+    .moon-scene {
+      position: fixed;
+      top: 13%;
+      right: 13%;
+      width: 210px;
+      height: 210px;
+      z-index: 3;
+      pointer-events: none;
+      animation: moonFloat 12s ease-in-out infinite;
+    }
+
+    @keyframes moonFloat {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50%      { transform: translateY(-14px) translateX(-6px); }
+    }
+
     .moon-halo {
       position: absolute;
-      inset: -48px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(254, 249, 195, 0.32) 0%, rgba(186, 230, 253, 0.18) 46%, transparent 74%);
-      animation: pulseHalo 7s ease-in-out infinite;
+      inset: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 245, 220, 0.35) 0%, rgba(255, 235, 190, 0.22) 25%, rgba(200, 180, 255, 0.12) 45%, transparent 70%);
+      filter: blur(20px);
+      animation: haloBreathe 6s ease-in-out infinite;
     }
 
-    .moon-svg {
-      width: 124px;
-      height: 124px;
-      border-radius: 9999px;
-      display: block;
-      position: relative;
-      filter: drop-shadow(0 0 26px rgba(254, 249, 195, 0.42))
-              drop-shadow(0 0 68px rgba(147, 197, 253, 0.22));
+    @keyframes haloBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50%      { transform: scale(1.25); opacity: 1; }
     }
 
-    @media (min-width: 768px) {
-      .moon-svg {
-        width: 152px;
-        height: 152px;
-      }
+    .moon-halo-2 {
+      position: absolute;
+      inset: -40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 250, 230, 0.55) 0%, rgba(255, 240, 200, 0.35) 30%, rgba(255, 220, 240, 0.15) 55%, transparent 75%);
+      filter: blur(14px);
+      animation: haloBreathe 5s 0.5s ease-in-out infinite;
     }
 
-    @keyframes pulseHalo {
-      0%, 100% { transform: scale(0.96); opacity: 0.72; }
-      50% { transform: scale(1.06); opacity: 1; }
+    .moon-star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #fff, 0 0 16px rgba(200, 200, 255, 0.8);
+      animation: starTwinkle 3s ease-in-out infinite;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.7); }
+      50%      { opacity: 1; transform: scale(1.2); }
+    }
+
+    .moon-rays {
+      position: absolute;
+      inset: -100px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg, rgba(255, 245, 220, 0.08) 10deg, transparent 20deg,
+        transparent 60deg, rgba(255, 245, 220, 0.06) 70deg, transparent 80deg,
+        transparent 140deg, rgba(255, 245, 220, 0.08) 150deg, transparent 160deg,
+        transparent 220deg, rgba(255, 245, 220, 0.06) 230deg, transparent 240deg,
+        transparent 300deg, rgba(255, 245, 220, 0.07) 310deg, transparent 320deg
+      );
+      filter: blur(8px);
+      animation: raysRotate 60s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes raysRotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 720px) {
+      .moon-scene { top: 31%; right: 33%; width: 150px; height: 150px; opacity: 0.95; z-index: 1; }
+    }
+    @media (max-width: 380px) {
+      .moon-scene { width: 120px; height: 120px; right: 33%; z-index: 1; }
     }
 
     .star {
@@ -113,14 +166,8 @@
     }
 
     @keyframes twinkle {
-      0%, 100% {
-        opacity: var(--min-o, 0.2);
-        transform: scale(0.8);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.35);
-      }
+      0%, 100% { opacity: var(--min-o, 0.2); transform: scale(0.8); }
+      50%      { opacity: 1; transform: scale(1.35); }
     }
 
     /* Animasi bintang jatuh */
@@ -150,26 +197,15 @@
     }
 
     @keyframes shoot {
-      0% {
-        opacity: 0;
-        transform: rotate(-28deg) translate3d(0, 0, 0);
-      }
-      4% {
-        opacity: 0.95;
-      }
-      14% {
-        opacity: 0;
-        transform: rotate(-28deg) translate3d(-440px, 230px, 0);
-      }
-      100% {
-        opacity: 0;
-        transform: rotate(-28deg) translate3d(-440px, 230px, 0);
-      }
+      0%   { opacity: 0; transform: rotate(-28deg) translate3d(0, 0, 0); }
+      4%   { opacity: 0.95; }
+      14%  { opacity: 0; transform: rotate(-28deg) translate3d(-440px, 230px, 0); }
+      100% { opacity: 0; transform: rotate(-28deg) translate3d(-440px, 230px, 0); }
     }
 
     @keyframes orbitSpin {
       from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      to   { transform: rotate(360deg); }
     }
 
     .logo-orbit {
@@ -184,7 +220,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      /* min-height diatur via JS agar ikut ukuran orbit */
       padding: 20px 0 70px;
       overflow: hidden;
     }
@@ -198,30 +233,89 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 6px;
       text-align: center;
       pointer-events: none;
     }
 
+    .orbit-center-core {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .orbit-center-core::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        #38bdf8 90deg,
+        #a855f7 180deg,
+        transparent 240deg,
+        #38bdf8 360deg
+      );
+      animation: spin-glow 4s linear infinite reverse;
+      z-index: -2;
+    }
+
+    .orbit-center-core::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        #38bdf8 90deg,
+        #a855f7 180deg,
+        transparent 240deg,
+        #38bdf8 360deg
+      );
+      filter: blur(12px);
+      opacity: 0.75;
+      animation: spin-glow 4s linear infinite;
+      z-index: -3;
+    }
+
+    .orbit-center-core img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #0f172a;
+    }
+
+    @keyframes spin-glow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
 
     .orbit-center-title {
-	  font-family: 'Lobster', cursive;
-      margin-top: 12px;
-      font-size: clamp(1.5rem, 4.5vw, 2.175rem);
+      font-family: 'Lobster', cursive;
+      margin-top: 6px;
+      font-size: clamp(1.4rem, 4.2vw, 2.1rem);
       font-weight: 800;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.08em;
       color: #6ee7b7;
       text-shadow: 0 0 24px rgba(110, 231, 183, 0.3);
     }
 
     .orbit-center-sub {
-      margin-top: 2px;
-      font-size: clamp(0.75rem, 2.6vw, 0.85rem);
-      color: rgba(203, 213, 225, 0.7);
-      max-width: 180px;
-      line-height: 1.4;
+      font-size: clamp(0.7rem, 2.4vw, 0.82rem);
+      color: rgba(203, 213, 225, 0.75);
+      max-width: 190px;
+      line-height: 1.35;
     }
 
-    /* Cincin orbit (garis visual) — ukuran diatur via JS CSS variable */
+    /* Cincin orbit */
     .orbit-ring {
       position: absolute;
       top: 50%;
@@ -256,7 +350,12 @@
       z-index: 10;
     }
 
-    .orbit-spinner-inner {position: absolute;top: 0;left: 0;}
+    .orbit-spinner-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
     .orbit-planet {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -264,7 +363,10 @@
       animation: counterSpin 40s linear infinite;
     }
 
-    @keyframes counterSpin {from { transform: translate(-50%, -50%) rotate(0deg); }to { transform: translate(-50%, -50%) rotate(-360deg); }}
+    @keyframes counterSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(-360deg); }
+    }
 
     .orbit-system:hover .orbit-spinner,
     .orbit-system:hover .orbit-planet {
@@ -322,7 +424,10 @@
       height: clamp(13px, 3.2vw, 18px);
     }
 
-    .planet-card:hover .planet-icon {transform: scale(1.1) rotate(-4deg);}
+    .planet-card:hover .planet-icon {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
     .planet-label {
       font-size: clamp(10px, 2.2vw, 12px);
       font-weight: 700;
@@ -336,307 +441,195 @@
       -webkit-box-orient: vertical;
     }
 
+    /* Running marquee hint di bagian bawah orbit */
     .orbit-hint {
       position: absolute;
-      bottom: 6px;
       left: 50%;
+      bottom: 10px;
       transform: translateX(-50%);
-      z-index: 25;
-      font-size: clamp(10px, 2.6vw, 12px);
-      color: rgba(148, 163, 184, 0.6);
-      text-align: center;
-      pointer-events: none;
+      width: 100%;
+      max-width: 760px;
+      overflow: hidden;
+      color: #5eead4;
       white-space: nowrap;
-      padding: 0 10px;
+      z-index: 20;
+      padding: 6px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
     }
 
-    @keyframes modalPop {from { opacity: 0; transform: translateY(14px) scale(0.96); }to { opacity: 1; transform: translateY(0) scale(1); }}
-    .modal-panel {animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;}
+    .orbit-hint-track {
+      display: inline-flex;
+      width: max-content;
+      animation: orbit-marquee 28s linear infinite;
+    }
+
+    .orbit-hint:hover .orbit-hint-track {
+      animation-play-state: paused;
+    }
+
+    .orbit-hint-item {
+      display: inline-block;
+      padding-right: 36px;
+      font-size: 12.5px;
+      letter-spacing: 0.2px;
+      opacity: 0.85;
+    }
+
+    @keyframes orbit-marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-hint-track { animation: none; }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-panel {
+      animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
 
     body.modal-open .orbit-spinner,
     body.modal-open .orbit-planet {
       animation-play-state: paused;
     }
+
+    /* ================= SPLASH SCREEN ================= */
+    :root {
+      --splash-grad: linear-gradient(160deg, #0f766e 0%, #0d9488 52%, #115e59 100%);
+      --logo-splash-grad: radial-gradient(circle at 50% 35%, #115e59 0%, #0a3b37 58%, #071918 100%);
+    }
+
+    .logo-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--logo-splash-grad);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      overflow: hidden;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, visibility 0.45s ease, transform 0.45s ease;
+    }
+
+    .logo-splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(45,212,191,.34) 0%, rgba(13,148,136,.08) 55%, transparent 72%);
+      filter: blur(24px);
+      animation: glowPulse 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes glowPulse {
+      0%,100% { transform: scale(.92); opacity:.72; }
+      50% { transform: scale(1.14); opacity:1; }
+    }
+
+    .splash-bubbles { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .chat-bubble-float {
+      position:absolute; bottom:-48px;
+      display:inline-flex; align-items:center; gap:4px;
+      padding:8px 12px; border-radius:16px 16px 16px 4px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.2);
+      backdrop-filter:blur(6px);
+      animation:floatUp var(--dur,4.5s) ease-in var(--delay,0s) infinite;
+    }
+    .chat-bubble-float.alt { border-radius:16px 16px 4px 16px; background:rgba(94,234,212,.14); }
+    .chat-bubble-float span {
+      width:5px; height:5px; border-radius:999px; background:rgba(255,255,255,.85);
+      animation:dotBounce 1.2s ease-in-out infinite;
+    }
+    .chat-bubble-float span:nth-child(2){ animation-delay:.18s; }
+    .chat-bubble-float span:nth-child(3){ animation-delay:.36s; }
+    @keyframes dotBounce { 0%,100%{transform:translateY(0);opacity:.55;} 50%{transform:translateY(-3px);opacity:1;} }
+    @keyframes floatUp {
+      0% { transform:translateY(0) translateX(0) scale(.85); opacity:0; }
+      15% { opacity:.85; }
+      80% { opacity:.65; }
+      100% { transform:translateY(-105vh) translateX(var(--drift,14px)) scale(1.05); opacity:0; }
+    }
+
+    .sparkle {
+      position:absolute; top:var(--top,25%); left:var(--left,25%);
+      width:var(--size,14px); height:var(--size,14px); color:#99f6e4; pointer-events:none;
+      animation:sparkleTwinkle var(--twinkle-dur,2.2s) ease-in-out var(--twinkle-delay,0s) infinite;
+    }
+    .sparkle svg { width:100%; height:100%; display:block; }
+    @keyframes sparkleTwinkle {
+      0%,100% { transform:scale(.4) rotate(0deg); opacity:.25; }
+      50% { transform:scale(1.18) rotate(25deg); opacity:1; }
+    }
+
+    .brand-mark-wrap {
+      position:relative; z-index:2; margin-bottom:1.15rem;
+      animation:logoEntrance .85s cubic-bezier(.22,1,.36,1) both;
+    }
+    .brand-mark {
+      width:104px; height:104px; border-radius:30px;
+      background:linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+      border:1.5px solid rgba(255,255,255,.35);
+      box-shadow:0 20px 44px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.45);
+      backdrop-filter:blur(12px);
+      display:flex; align-items:center; justify-content:center; padding:5px;
+      animation:logoFloat 3s ease-in-out .85s infinite;
+    }
+    .brand-logo-img { width:100%; height:100%; object-fit:cover; display:block; border-radius:50%; }
+    @keyframes logoEntrance {
+      0% { opacity:0; transform:scale(.65) translateY(16px); }
+      100% { opacity:1; transform:scale(1) translateY(0); }
+    }
+    @keyframes logoFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+
+    .brand-name {
+      position:relative; z-index:2; font-size:1.85rem; font-weight:800;
+      color:cyan; letter-spacing:-.02em; line-height:1.2; margin-bottom:.45rem;
+      animation:textFadeUp .75s ease .2s both;
+    }
+    .brand-tagline {
+      position:relative; z-index:2; max-width:340px; font-size:.9rem;
+      color:rgba(240,253,250,.88); line-height:1.55;
+      animation:textFadeUp .75s ease .35s both;
+    }
+    @keyframes textFadeUp { 0%{opacity:0;transform:translateY(10px);} 100%{opacity:1;transform:translateY(0);} }
+
+    /* Custom Scrollbar untuk Modal Kisah */
+    .story-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .story-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 9999px;
+    }
+    .story-scroll::-webkit-scrollbar-thumb {
+      background: rgba(251, 191, 36, 0.35);
+      border-radius: 9999px;
+    }
+    .story-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(251, 191, 36, 0.6);
+    }
   </style>
-<style>
-.moon-scene {
-    position: fixed;
-    top: 13%;
-    right: 13%;
-    width: 210px;
-    height: 210px;
-    z-index: 3;
-    pointer-events: none;
-    animation: moonFloat 12s ease-in-out infinite;
-  }
-  @keyframes moonFloat {0%, 100% { transform: translateY(0) translateX(0); }50%      { transform: translateY(-14px) translateX(-6px); }}
-
-  .moon-halo {
-    position: absolute;
-    inset: -80px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 245, 220, 0.35) 0%, rgba(255, 235, 190, 0.22) 25%, rgba(200, 180, 255, 0.12) 45%, transparent 70%);
-    filter: blur(20px);
-    animation: haloBreathe 6s ease-in-out infinite;
-  }
-  @keyframes haloBreathe {0%, 100% { transform: scale(1); opacity: 0.85; }50%      { transform: scale(1.25); opacity: 1; }}
-
-  .moon-halo-2 {
-    position: absolute;
-    inset: -40px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 250, 230, 0.55) 0%, rgba(255, 240, 200, 0.35) 30%, rgba(255, 220, 240, 0.15) 55%, transparent 75%);
-    filter: blur(14px);
-    animation: haloBreathe 5s 0.5s ease-in-out infinite;
-  }
-
-  .moon-body {
-    position: absolute;
-    inset: 30px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fdf6e3 35%, #f0e5c8 65%, #d8cba0 100%);
-    box-shadow: 0 0 40px rgba(255, 245, 220, 0.9), 0 0 80px rgba(255, 235, 190, 0.55), 0 0 140px rgba(200, 180, 255, 0.35), inset -12px -12px 30px rgba(180, 160, 120, 0.35), inset 8px 8px 20px rgba(255, 255, 255, 0.5);
-    overflow: hidden;
-  }
-
-  .moon-body::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background-image:
-      radial-gradient(circle at 28% 35%, rgba(190, 175, 140, 0.4) 0%, rgba(190, 175, 140, 0.4) 4%, transparent 5%),
-      radial-gradient(circle at 62% 28%, rgba(180, 165, 130, 0.35) 0%, rgba(180, 165, 130, 0.35) 6%, transparent 7%),
-      radial-gradient(circle at 72% 60%, rgba(200, 185, 150, 0.4) 0%, rgba(200, 185, 150, 0.4) 5%, transparent 6%),
-      radial-gradient(circle at 38% 68%, rgba(180, 165, 130, 0.3) 0%, rgba(180, 165, 130, 0.3) 7%, transparent 8%),
-      radial-gradient(circle at 22% 58%, rgba(190, 175, 140, 0.28) 0%, rgba(190, 175, 140, 0.28) 3.5%, transparent 4.5%),
-      radial-gradient(circle at 55% 78%, rgba(180, 165, 130, 0.25) 0%, rgba(180, 165, 130, 0.25) 4%, transparent 5%);
-    opacity: 0.85;
-    mix-blend-mode: multiply;
-  }
-
-  .moon-body::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.7) 0%, transparent 45%);
-    animation: moonShine 8s ease-in-out infinite;
-  }
-
-  @keyframes moonShine {0%, 100% { opacity: 0.6; transform: scale(1); }50%      { opacity: 1; transform: scale(1.05); }}
-  .moon-star {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #fff, 0 0 16px rgba(200, 200, 255, 0.8);
-    animation: starTwinkle 3s ease-in-out infinite;
-  }
-
-  @keyframes starTwinkle {0%, 100% { opacity: 0.2; transform: scale(0.7); }50%      { opacity: 1; transform: scale(1.2); }}
-  .moon-rays {
-    position: absolute;
-    inset: -100px;
-    border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      transparent 0deg, rgba(255, 245, 220, 0.08) 10deg, transparent 20deg,
-      transparent 60deg, rgba(255, 245, 220, 0.06) 70deg, transparent 80deg,
-      transparent 140deg, rgba(255, 245, 220, 0.08) 150deg, transparent 160deg,
-      transparent 220deg, rgba(255, 245, 220, 0.06) 230deg, transparent 240deg,
-      transparent 300deg, rgba(255, 245, 220, 0.07) 310deg, transparent 320deg
-    );
-    filter: blur(8px);
-    animation: raysRotate 60s linear infinite;
-    opacity: 0.7;
-  }
-  @keyframes raysRotate {from { transform: rotate(0deg); }to   { transform: rotate(360deg); }}
-  @media (max-width: 720px) {.moon-scene { top: 31%; right: 33%; width: 150px; height: 150px; opacity: 0.95; z-index: 11; }}
-  @media (max-width: 380px) {.moon-scene { width: 120px; height: 120px; right: 33%; z-index: 11; }}
- </style>
-<style>
-.orbit-center {display: flex;flex-direction: column;align-items: center;gap: 10px;}
-.orbit-center-core {position: relative;width: 130px;height: 130px;border-radius: 50%;display: flex;align-items: center;justify-content: center;z-index: 1;}
-.orbit-center-core::before {
-  content: "";
-  position: absolute;
-  inset: -5px; 
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    #38bdf8 90deg,
-    #a855f7 180deg,
-    transparent 240deg,
-    #38bdf8 360deg
-  );
-  animation: spin-glow 4s linear infinite reverse;
-  z-index: -2;
-}
-
-.orbit-center-core::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    #38bdf8 90deg,
-    #a855f7 180deg,
-    transparent 240deg,
-    #38bdf8 360deg
-  );
-  filter: blur(12px);
-  opacity: 0.75;
-  animation: spin-glow 4s linear infinite;
-  z-index: -3;
-}
-.orbit-center-core img {width: 100%;height: 100%;object-fit: cover;border-radius: 50%;background: #0f172a; /* Sesuaikan dengan warna latar tema Anda */}
-@keyframes spin-glow {from {transform: rotate(0deg);}to {transform: rotate(360deg);}}
-
-</style>
-<style>
-.orbit-hint {
-  position: fixed;
-  left: 50%;
-  bottom: 20vh; /* Sekitar 30% dari margin bawah layar */
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 760px; /* Sesuaikan dengan lebar yang diinginkan */
-  overflow: hidden;
-  color: teal;
-  white-space: nowrap;
-  z-index: 20;
-  padding: 6px 0;
-  /* Efek memudar halus di sisi kiri & kanan */
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 10%,
-    #000 90%,
-    transparent
-  );
-  mask-image: linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);
-}
-.orbit-hint-track {display: inline-flex;width: max-content;animation: orbit-marquee 28s linear infinite;}
-.orbit-hint:hover .orbit-hint-track {animation-play-state: paused;}
-.orbit-hint-item {display: inline-block;padding-right: 36px;font-size: 13px;letter-spacing: 0.2px;}
-@keyframes orbit-marquee {0% {transform: translateX(0);}100% {transform: translateX(-50%);}}
-@media (prefers-reduced-motion: reduce) {.orbit-hint-track {animation: none;}}
-
-/* ================= SPLASH SCREEN ================= */
-:root {
-  --splash-grad: linear-gradient(160deg, #0f766e 0%, #0d9488 52%, #115e59 100%);
-  --logo-splash-grad: radial-gradient(circle at 50% 35%, #115e59 0%, #0a3b37 58%, #071918 100%);
-}
-
-.logo-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--logo-splash-grad);
-  color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1.5rem;
-  text-align: center;
-  overflow: hidden;
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.45s ease, visibility 0.45s ease, transform 0.45s ease;
-}
-.logo-splash.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(1.03);
-  pointer-events: none;
-}
-
-.ambient-glow {
-  position: absolute;
-  width: 340px;
-  height: 340px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(45,212,191,.34) 0%, rgba(13,148,136,.08) 55%, transparent 72%);
-  filter: blur(24px);
-  animation: glowPulse 3.2s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes glowPulse {
-  0%,100% { transform: scale(.92); opacity:.72; }
-  50% { transform: scale(1.14); opacity:1; }
-}
-
-.splash-bubbles { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
-.chat-bubble-float {
-  position:absolute; bottom:-48px;
-  display:inline-flex; align-items:center; gap:4px;
-  padding:8px 12px; border-radius:16px 16px 16px 4px;
-  background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.2);
-  backdrop-filter:blur(6px);
-  animation:floatUp var(--dur,4.5s) ease-in var(--delay,0s) infinite;
-}
-.chat-bubble-float.alt { border-radius:16px 16px 4px 16px; background:rgba(94,234,212,.14); }
-.chat-bubble-float span {
-  width:5px; height:5px; border-radius:999px; background:rgba(255,255,255,.85);
-  animation:dotBounce 1.2s ease-in-out infinite;
-}
-.chat-bubble-float span:nth-child(2){ animation-delay:.18s; }
-.chat-bubble-float span:nth-child(3){ animation-delay:.36s; }
-@keyframes dotBounce { 0%,100%{transform:translateY(0);opacity:.55;} 50%{transform:translateY(-3px);opacity:1;} }
-@keyframes floatUp {
-  0% { transform:translateY(0) translateX(0) scale(.85); opacity:0; }
-  15% { opacity:.85; }
-  80% { opacity:.65; }
-  100% { transform:translateY(-105vh) translateX(var(--drift,14px)) scale(1.05); opacity:0; }
-}
-
-.sparkle { position:absolute; top:var(--top,25%); left:var(--left,25%);
-  width:var(--size,14px); height:var(--size,14px); color:#99f6e4; pointer-events:none;
-  animation:sparkleTwinkle var(--twinkle-dur,2.2s) ease-in-out var(--twinkle-delay,0s) infinite;
-}
-.sparkle svg { width:100%; height:100%; display:block; }
-@keyframes sparkleTwinkle {
-  0%,100% { transform:scale(.4) rotate(0deg); opacity:.25; }
-  50% { transform:scale(1.18) rotate(25deg); opacity:1; }
-}
-
-.brand-mark-wrap { position:relative; z-index:2; margin-bottom:1.15rem;
-  animation:logoEntrance .85s cubic-bezier(.22,1,.36,1) both; }
-.brand-mark {
-  width:104px; height:104px; border-radius:30px;
-  background:linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
-  border:1.5px solid rgba(255,255,255,.35);
-  box-shadow:0 20px 44px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.45);
-  backdrop-filter:blur(12px);
-  display:flex; align-items:center; justify-content:center; padding:5px;
-  animation:logoFloat 3s ease-in-out .85s infinite;
-}
-.brand-logo-img { width:100%; height:100%; object-fit:cover; display:block; border-radius:50%; }
-@keyframes logoEntrance {
-  0% { opacity:0; transform:scale(.65) translateY(16px); }
-  100% { opacity:1; transform:scale(1) translateY(0); }
-}
-@keyframes logoFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
-
-.brand-name {
-  position:relative; z-index:2; font-size:1.85rem; font-weight:800;
-  color:cyan; letter-spacing:-.02em; line-height:1.2; margin-bottom:.45rem;
-  animation:textFadeUp .75s ease .2s both;
-}
-.brand-tagline {
-  position:relative; z-index:2; max-width:340px; font-size:.9rem;
-  color:rgba(240,253,250,.88); line-height:1.55;
-  animation:textFadeUp .75s ease .35s both;
-}
-@keyframes textFadeUp { 0%{opacity:0;transform:translateY(10px);} 100%{opacity:1;transform:translateY(0);} }
-</style> 
 </head>
 <body class="relative selection:bg-sky-400/30 selection:text-sky-100">
 
@@ -672,9 +665,9 @@
 
     <div class="brand-name" style="font-family: 'Lobster', cursive;letter-spacing: 0.1px;">Fazz Celestia</div>
     <p class="brand-tagline">Menyatukan cahaya wahyu langit dan kecerdasan teknologi bumi dalam satu orbit</p>
-	<p class="brand-tagline">Selamat melangkah menuju cakrawala peradaban digital.</p>
+    <p class="brand-tagline">Selamat melangkah menuju cakrawala peradaban digital.</p>
   </div>
-  
+
   <div id="sky" class="sky-layer" aria-hidden="true">
     <div class="nebula nebula-1"></div>
     <div class="nebula nebula-2"></div>
@@ -682,30 +675,37 @@
     <span class="shooting-star" style="top: 24%; left: 84%; --shoot-dur: 15s; --shoot-delay: 8s;"></span>
   </div>
 
-    <div class="moon-container" aria-hidden="true">
-    <div class="moon-halo"></div>
-    <!-- ===== BULAN PURNAMA ===== -->
-	<div class="moon-scene">
-	  <div class="moon-rays"></div>
-	  <div class="moon-halo"></div>
-	  <div class="moon-halo-2"></div>
-	  <div class=""></div>
-	  <div style="display: flex; justify-content: center; width: 100%;">
-		  <img src="bulan.png" style="width: 110px; height: auto; opacity: 0.5;" />
-	  </div>
-	  <div class="moon-star" style="top: 0; left: 40%; animation-delay: 0s;"></div>
-	  <div class="moon-star" style="top: 10%; right: -10%; animation-delay: 0.8s;"></div>
-	  <div class="moon-star" style="bottom: 5%; left: -15%; animation-delay: 1.5s;"></div>
-	  <div class="moon-star" style="top: 50%; right: -25%; animation-delay: 2.2s; width: 2px; height: 2px;"></div>
-	  <div class="moon-star" style="bottom: 15%; right: -5%; animation-delay: 1.1s; width: 2px; height: 2px;"></div>  
-	</div>
+  <div class="moon-container" aria-hidden="true">
+    <div class="moon-scene">
+      <div class="moon-rays"></div>
+      <div class="moon-halo"></div>
+      <div class="moon-halo-2"></div>
+      <div style="display: flex; justify-content: center; width: 100%;">
+        <img src="bulan.png" alt="" style="width: 110px; height: auto; opacity: 0.5;" />
+      </div>
+      <div class="moon-star" style="top: 0; left: 40%; animation-delay: 0s;"></div>
+      <div class="moon-star" style="top: 10%; right: -10%; animation-delay: 0.8s;"></div>
+      <div class="moon-star" style="bottom: 5%; left: -15%; animation-delay: 1.5s;"></div>
+      <div class="moon-star" style="top: 50%; right: -25%; animation-delay: 2.2s; width: 2px; height: 2px;"></div>
+      <div class="moon-star" style="bottom: 15%; right: -5%; animation-delay: 1.1s; width: 2px; height: 2px;"></div>
+    </div>
   </div>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-    <header class="mb-10 sm:mb-12 max-w-2xl">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/70 border border-sky-400/25 text-sky-300 text-xs font-medium mb-4 backdrop-blur-md">
-        <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-        <span>Dashboard Digital</span>
+  <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+    <header class="mb-8 sm:mb-10 max-w-3xl">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/70 border border-sky-400/25 text-sky-300 text-xs font-medium backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+          <span>Dashboard Digital</span>
+        </div>
+
+        <!-- Tombol Pembuka Kisah / Filosofi Fazz Celestia -->
+        <button id="open-story-btn"
+                type="button"
+                class="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-300/35 hover:border-amber-300/60 text-amber-200 text-xs font-semibold backdrop-blur-md transition-all cursor-pointer shadow-sm shadow-amber-500/10">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300 group-hover:rotate-12 transition-transform"></i>
+          <span>Fazz Celestia</span>
+        </button>
       </div>
 
       <div class="flex items-center gap-4">
@@ -736,20 +736,28 @@
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-emerald-300" style="font-family: 'Lobster', cursive;letter-spacing: 0.1px;">
             Fazz Celestia
           </h1>
-          <p class="mt-1 text-slate-300/85 text-sm sm:text-base">
-            <i>A modern interactive digital platform powered by orbiting planet navigation.</i>
+          <p class="mt-1 text-slate-300/90 text-xs sm:text-sm italic">
+            Where Love Transcends Time, and Memories Become Eternal Light.
           </p>
         </div>
       </div>
+
+      <!-- Cuplikan Singkat Dedikasi di Header -->
+      <div class="mt-4 pl-3.5 border-l-2 border-amber-300/40 text-xs sm:text-sm text-slate-300/80 leading-relaxed max-w-2xl">
+        Sebuah semesta digital yang lahir dari cinta, pengabdian, dan kerinduan seorang ayah kepada putra tercintanya—menyatukan cahaya wahyu dan teknologi untuk kemanfaatan bersama.
+        <button id="read-full-story-link" type="button" class="inline-flex items-center gap-1 ml-1 text-amber-300 hover:text-amber-200 font-semibold underline decoration-amber-300/40 underline-offset-4 cursor-pointer">
+          Baca kisah selengkapnya &rarr;
+        </button>
+      </div>
     </header>
 
-    <section class="orbit-system" aria-label="Daftar 8 Menu Fazz Celestia">
+    <section class="orbit-system" aria-label="Daftar 11 Menu Fazz Celestia">
       <div class="orbit-ring orbit-ring-1"></div>
       <div class="orbit-ring orbit-ring-2"></div>
 
       <div class="orbit-center">
         <div class="orbit-center-core">
-		  <img src="fazz_celestia2.png" style="width: 130px; height: auto; border-radius: 50%;opacity:0.9" />
+          <img src="fazz_celestia2.png" alt="Fazz Celestia" style="width: 120px; height: auto; border-radius: 50%; opacity: 0.9" />
         </div>
         <div class="orbit-center-title">Fazz Celestia</div>
         <div class="orbit-center-sub">Digital Platform</div>
@@ -759,19 +767,145 @@
         <div class="orbit-spinner-inner" id="orbitInner"></div>
       </div>
 
-	  <div class="orbit-hint" aria-label="Informasi platform dan navigasi menu">
-		  <div class="orbit-hint-track">
-			<span class="orbit-hint-item">
-			  Platform digital terpadu untuk tilawah, khatam, tahfidz, belajar Islam, komunikasi, agro-iklim, dan audio murottal · Hover planet untuk menghentikan orbit · Klik untuk membuka menu
-			</span>
-			<span class="orbit-hint-item" aria-hidden="true">
-			  Platform digital terpadu untuk tilawah, khatam, tahfidz, belajar Islam, komunikasi, agro-iklim, dan audio murottal · Hover planet untuk menghentikan orbit · Klik untuk membuka menu
-			</span>
-		  </div>
-	   </div>
-		
+      <div class="orbit-hint" aria-label="Informasi platform dan navigasi menu">
+        <div class="orbit-hint-track">
+          <span class="orbit-hint-item">
+            Platform digital terpadu untuk tilawah, khatam, tahfidz, belajar Islam, komunikasi, agro-iklim, dan audio murottal · Hover planet untuk menghentikan orbit · Klik untuk membuka menu
+          </span>
+          <span class="orbit-hint-item" aria-hidden="true">
+            Platform digital terpadu untuk tilawah, khatam, tahfidz, belajar Islam, komunikasi, agro-iklim, dan audio murottal · Hover planet untuk menghentikan orbit · Klik untuk membuka menu
+          </span>
+        </div>
+      </div>
     </section>
   </main>
+
+  <!-- ================= MODAL KISAH & FILOSOFI FAZZ CELESTIA ================= -->
+  <div id="story-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="story-modal-title"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md">
+    <div id="story-backdrop" class="fixed inset-0" aria-hidden="true"></div>
+
+    <div class="modal-panel relative z-10 w-full max-w-2xl rounded-3xl bg-gradient-to-b from-slate-900/95 via-slate-900/95 to-slate-950/95 border border-amber-300/30 shadow-2xl shadow-amber-950/30 flex flex-col max-h-[88vh] overflow-hidden">
+      <!-- Header Modal Kisah -->
+      <div class="px-6 sm:px-8 pt-6 pb-4 border-b border-slate-800/80 flex items-start justify-between gap-4 shrink-0 bg-slate-900/60">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-300/35 text-amber-300 flex items-center justify-center shrink-0">
+            <i data-lucide="feather" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 id="story-modal-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight" style="font-family: 'Lobster', cursive; letter-spacing: 0.4px;">
+              FAZZ CELESTIA
+            </h2>
+			<span class="text-[11px] font-semibold tracking-widest text-amber-300/85"><i>Dedicated to My Beloved Son</i></span>
+          </div>
+        </div>
+        <button id="close-story-btn"
+                type="button"
+                aria-label="Tutup kisah"
+                class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Isi Narasi -->
+      <div class="px-6 sm:px-9 py-6 overflow-y-auto story-scroll space-y-4 text-slate-200/95 text-[15px] sm:text-base leading-[1.85] font-story">
+        <p>
+          Ada kehilangan yang tak pernah benar-benar selesai, meskipun kalender terus menggugurkan lembar demi lembar waktunya. Ada kerinduan yang tak mengenal jarak, bahkan ketika semesta telah membentangkan batas antara yang masih bernapas dan mereka yang telah bersemayam dalam keabadian.
+        </p>
+
+        <p>
+          Di suatu sudut kehidupan, seorang ayah pernah memiliki seluruh dunianya dalam satu detak jantung yang begitu ia jaga. Seorang putra, anugerah terindah yang pernah dititipkan Tuhan kepadanya. Bersamanya pernah terangkai begitu banyak cerita, tawa, harapan, dan mimpi tentang masa depan yang seolah tak akan pernah kehilangan hari esok.
+        </p>
+
+        <p>
+          Namun, takdir memiliki bahasa yang terkadang tak sanggup diterjemahkan oleh akal dan tak mampu ditawar oleh cinta. Sang waktu mengambil satu jiwa dari pelukan dunia, meninggalkan ruang yang tak lagi sama, serta kesunyian yang bahkan tak selalu mampu dijelaskan oleh kata-kata.
+        </p>
+
+        <blockquote class="my-5 px-5 py-3.5 rounded-2xl bg-amber-400/10 border-l-4 border-amber-300 text-amber-100 font-semibold italic">
+          Namun, cinta seorang ayah tidaklah pernah mengenal kata usai.
+        </blockquote>
+
+        <p>
+          Ketika tangan tak lagi dapat menggenggam, ketika suara tak lagi dapat dipanggil dari kejauhan, dan ketika perjumpaan hanya mungkin berlangsung melalui lorong-lorong kenangan, ia memilih untuk tidak membiarkan cinta itu membeku menjadi sekadar kesedihan.
+        </p>
+
+        <p>
+          Dari serpihan rindu yang tak pernah benar-benar reda, dari doa-doa yang diam-diam dilangitkan, dan dari ruang batin yang menyimpan begitu banyak ceritera, lahirlah sebuah ikhtiar: <strong class="text-emerald-300 font-semibold">FAZZ CELESTIA</strong>.
+        </p>
+
+        <p>
+          Bukan sekadar aplikasi. Bukan pula sekadar barisan kode yang disusun menjadi sebuah teknologi digital.
+        </p>
+
+        <p>
+          Ia adalah sebuah semesta kecil yang dibangun dari sesuatu yang tidak dapat diukur oleh algoritma: <span class="text-amber-200">cinta, pengabdian, dan kerinduan seorang ayah kepada putra tercintanya.</span>
+        </p>
+
+        <p>
+          Setiap modul adalah serpihan pemikiran. Setiap baris kode adalah untaian ikhtiar. Setiap fitur adalah jendela menuju pengetahuan dan kemanfaatan. Di dalamnya, teknologi dipertemukan dengan nilai-nilai wahyu, kecerdasan digital dipertautkan dengan cahaya spiritualitas, dan gagasan tentang masa depan ditanamkan di atas fondasi pengabdian kepada Sang Pencipta.
+        </p>
+
+        <p>
+          Di sini, semesta bukan sekadar metafora tentang luasnya teknologi. Ia adalah perlambang bahwa cinta tidak selalu harus berhenti pada batas-batas yang dapat disentuh oleh tangan manusia.
+        </p>
+
+        <p>
+          Ada tilawah yang mengalunkan ayat-ayat suci, ada ruang untuk menjaga hafalan, ada perjalanan menimba ilmu, ada pengetahuan yang ditumbuhkan, dan ada berbagai ikhtiar kecil agar keberadaan teknologi tidak kehilangan makna sisi kemanusiaan dan spiritualnya.
+        </p>
+
+        <p>
+          Mungkin dunia hanya akan melihatnya sebagai sebuah platform digital. Namun, bagi seorang ayah yang telah melahirkan dari kedalaman kehilangannya, Fazz Celestia memiliki arti yang jauh lebih dalam.
+        </p>
+
+        <p>
+          Ia adalah cara lain untuk memeluk kenangan ketika pelukan fisik tak lagi mungkin dilakukan. Cara lain untuk menyebut sebuah nama tanpa harus mengucapkannya. Cara lain untuk mengubah air mata menjadi karya, kesunyian menjadi kreativitas, dan kerinduan menjadi sesuatu yang mungkin kelak dapat memberikan manfaat bagi banyak kehidupan.
+        </p>
+
+        <p>
+          Sebab, ada cinta yang tidak lagi dapat disampaikan melalui percakapan, tetapi masih dapat diwujudkan melalui pengabdian.<br>
+          Ada doa yang tidak selalu terdengar oleh telinga manusia, tetapi terus menemukan jalannya menuju langit.
+        </p>
+
+        <p>
+          Dan ada seorang putra yang, meskipun telah meninggalkan dunia fana, tetap memiliki tempat yang tak tergantikan dalam semesta batinnya.
+        </p>
+
+        <p>
+          Fazz Celestia adalah persembahan seorang ayah kepada kenangan tentang putranya. Sebuah monumen digital yang tidak dibangun dari batu dan prasasti, melainkan dari cinta yang menolak kehilangan makna.
+        </p>
+
+        <p>
+          Jika kelak karya ini menemukan manfaatnya bagi banyak orang, biarlah setiap manfaat itu menjadi bagian dari doa yang terus mengalir. Semoga Allah menerima setiap niat baik, melimpahkan rahmat-Nya kepada putra tercinta yang telah mendahului, dan mempertemukannya kembali dalam keabadian yang dijanjikan-Nya.
+        </p>
+
+        <!-- Penutup / Epigraf -->
+        <div class="mt-6 pt-5 border-t border-slate-800/90 text-center space-y-2">
+          <div class="text-lg font-bold tracking-widest text-emerald-300" style="font-family: 'Lobster', cursive;">
+            FAZZ CELESTIA
+          </div>
+          <p class="text-sm sm:text-base italic text-amber-200/95 font-medium">
+            “Where Love Transcends Time, and Memories Become Eternal Light.”
+          </p>
+          <p class="text-xs sm:text-sm text-slate-400 pt-1">
+            Karena pada akhirnya, tidak semua yang telah pergi harus kehilangan jejaknya.
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer Modal Kisah -->
+      <div class="px-6 sm:px-8 py-4 border-t border-slate-800/80 bg-slate-900/70 flex items-center justify-between shrink-0">
+        <span class="text-xs text-slate-400">#Al-Fatihah untuk putra tercinta <strong>Fasawwa Ahmadi Aqna</strong></span>
+        <button id="done-story-btn"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          Kembali ke Orbit
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Interaktif Menu -->
   <div id="menu-modal"
@@ -952,69 +1086,69 @@
 
         <div id="agro-recommendation" class="rounded-lg bg-teal-500/10 border border-teal-400/30 p-3.5 text-xs sm:text-sm text-teal-100 leading-relaxed"></div>
       </div>
-	  
-		<!-- 6. Antarmuka Interaktif Music Player -->
-		<div id="music-interactive" class="hidden mt-5 rounded-xl bg-slate-950/70 border border-pink-400/20 p-4 space-y-4">
-		  <div class="flex items-center gap-3">
-			<div class="w-14 h-14 rounded-full bg-gradient-to-br from-pink-500/30 to-fuchsia-500/20 border border-pink-400/40 flex items-center justify-center shrink-0">
-			  <i data-lucide="music" class="w-6 h-6 text-pink-200"></i>
-			</div>
-			<div class="min-w-0 flex-1">
-			  <p id="music-now-title" class="text-sm font-bold text-white truncate">Pilih track untuk diputar</p>
-			  <p id="music-now-sub" class="text-xs text-slate-400 truncate">Belum ada track aktif</p>
-			</div>
-			<span id="music-status" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25 shrink-0">Idle</span>
-		  </div>
 
-		  <div class="space-y-1">
-			<div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-			  <div id="music-progress-bar" class="h-full bg-gradient-to-r from-pink-400 to-fuchsia-400 rounded-full transition-all duration-200" style="width: 0%"></div>
-			</div>
-			<div class="flex items-center justify-between text-[10px] text-slate-400">
-			  <span id="music-time-current">0:00</span>
-			  <span id="music-time-duration">0:00</span>
-			</div>
-		  </div>
+      <!-- 6. Antarmuka Interaktif Music Player -->
+      <div id="music-interactive" class="hidden mt-5 rounded-xl bg-slate-950/70 border border-pink-400/20 p-4 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-pink-500/30 to-fuchsia-500/20 border border-pink-400/40 flex items-center justify-center shrink-0">
+            <i data-lucide="music" class="w-6 h-6 text-pink-200"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="music-now-title" class="text-sm font-bold text-white truncate">Pilih track untuk diputar</p>
+            <p id="music-now-sub" class="text-xs text-slate-400 truncate">Belum ada track aktif</p>
+          </div>
+          <span id="music-status" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25 shrink-0">Idle</span>
+        </div>
 
-		  <div class="flex items-center justify-center gap-3">
-			<button id="music-prev-btn" type="button" aria-label="Track sebelumnya"
-					class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">
-			  <i data-lucide="skip-back" class="w-4 h-4"></i>
-			</button>
-			<button id="music-play-btn" type="button" aria-label="Putar atau jeda"
-					class="w-12 h-12 rounded-full bg-pink-500 hover:bg-pink-400 text-slate-950 flex items-center justify-center transition-colors cursor-pointer shadow-lg shadow-pink-500/30">
-			  <i id="music-play-icon" data-lucide="play" class="w-5 h-5"></i>
-			</button>
-			<button id="music-next-btn" type="button" aria-label="Track berikutnya"
-					class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">
-			  <i data-lucide="skip-forward" class="w-4 h-4"></i>
-			</button>
-		  </div>
+        <div class="space-y-1">
+          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="music-progress-bar" class="h-full bg-gradient-to-r from-pink-400 to-fuchsia-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-slate-400">
+            <span id="music-time-current">0:00</span>
+            <span id="music-time-duration">0:00</span>
+          </div>
+        </div>
 
-		  <div class="rounded-lg bg-slate-900/70 border border-slate-800 p-3">
-			<label for="music-file-input"
-				   class="flex flex-col items-center justify-center gap-1 py-3 px-3 rounded-lg border-2 border-dashed border-pink-400/30 hover:border-pink-400/60 bg-slate-950/40 cursor-pointer transition-colors">
-			  <i data-lucide="upload" class="w-5 h-5 text-pink-300"></i>
-			  <span class="text-xs font-semibold text-pink-200">Tambah lagu dari perangkat</span>
-			  <span class="text-[10px] text-slate-400">Klik atau tarik file audio (MP3, WAV, M4A, OGG)</span>
-			</label>
-			<input id="music-file-input" type="file" accept="audio/*" multiple class="hidden" />
-			<p id="music-upload-hint" class="text-[10px] text-slate-400 text-center mt-1.5">File hanya disimpan di sesi ini (tidak diunggah).</p>
-		  </div>
+        <div class="flex items-center justify-center gap-3">
+          <button id="music-prev-btn" type="button" aria-label="Track sebelumnya"
+                  class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">
+            <i data-lucide="skip-back" class="w-4 h-4"></i>
+          </button>
+          <button id="music-play-btn" type="button" aria-label="Putar atau jeda"
+                  class="w-12 h-12 rounded-full bg-pink-500 hover:bg-pink-400 text-slate-950 flex items-center justify-center transition-colors cursor-pointer shadow-lg shadow-pink-500/30">
+            <i id="music-play-icon" data-lucide="play" class="w-5 h-5"></i>
+          </button>
+          <button id="music-next-btn" type="button" aria-label="Track berikutnya"
+                  class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">
+            <i data-lucide="skip-forward" class="w-4 h-4"></i>
+          </button>
+        </div>
 
-		  <div>
-			<div class="flex items-center justify-between mb-2">
-			  <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Playlist</h4>
-			  <button id="music-clear-local-btn" type="button"
-					  class="text-[10px] font-semibold text-slate-400 hover:text-pink-300 transition-colors cursor-pointer hidden">
-				Hapus file lokal
-			  </button>
-			</div>
-			<div id="music-playlist" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
-		  </div>
+        <div class="rounded-lg bg-slate-900/70 border border-slate-800 p-3">
+          <label for="music-file-input"
+                 class="flex flex-col items-center justify-center gap-1 py-3 px-3 rounded-lg border-2 border-dashed border-pink-400/30 hover:border-pink-400/60 bg-slate-950/40 cursor-pointer transition-colors">
+            <i data-lucide="upload" class="w-5 h-5 text-pink-300"></i>
+            <span class="text-xs font-semibold text-pink-200">Tambah lagu dari perangkat</span>
+            <span class="text-[10px] text-slate-400">Klik atau tarik file audio (MP3, WAV, M4A, OGG)</span>
+          </label>
+          <input id="music-file-input" type="file" accept="audio/*" multiple class="hidden" />
+          <p id="music-upload-hint" class="text-[10px] text-slate-400 text-center mt-1.5">File hanya disimpan di sesi ini (tidak diunggah).</p>
+        </div>
 
-		  <audio id="music-audio" preload="metadata"></audio>
-		</div>
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Playlist</h4>
+            <button id="music-clear-local-btn" type="button"
+                    class="text-[10px] font-semibold text-slate-400 hover:text-pink-300 transition-colors cursor-pointer hidden">
+              Hapus file lokal
+            </button>
+          </div>
+          <div id="music-playlist" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+        </div>
+
+        <audio id="music-audio" preload="metadata"></audio>
+      </div>
 
       <div id="standard-features-box" class="mt-5">
         <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Fitur Utama</h4>
@@ -1043,6 +1177,35 @@
   <script>
     lucide.createIcons();
 
+    /* ===== MODAL KISAH & FILOSOFI ===== */
+    const storyModal = document.getElementById('story-modal');
+    const openStoryBtn = document.getElementById('open-story-btn');
+    const readFullStoryLink = document.getElementById('read-full-story-link');
+    const closeStoryBtn = document.getElementById('close-story-btn');
+    const doneStoryBtn = document.getElementById('done-story-btn');
+    const storyBackdrop = document.getElementById('story-backdrop');
+
+    function openStoryModal() {
+      storyModal.classList.remove('hidden');
+      storyModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      document.body.classList.add('modal-open');
+      lucide.createIcons();
+    }
+
+    function closeStoryModal() {
+      storyModal.classList.add('hidden');
+      storyModal.classList.remove('flex');
+      document.body.style.overflow = '';
+      document.body.classList.remove('modal-open');
+    }
+
+    openStoryBtn.addEventListener('click', openStoryModal);
+    readFullStoryLink.addEventListener('click', openStoryModal);
+    closeStoryBtn.addEventListener('click', closeStoryModal);
+    doneStoryBtn.addEventListener('click', closeStoryModal);
+    storyBackdrop.addEventListener('click', closeStoryModal);
+
     /* ===== ORBIT MENU GENERATION (RESPONSIF) ===== */
     const orbitMenus = [
       { key: 'smartquranic', title: 'Smart Quranic', icon: 'book-open-check', bg: 'rgba(16,185,129,0.15)', border: 'rgba(52,211,153,0.35)', iconColor: '#6ee7b7', ring: 1 },
@@ -1052,32 +1215,24 @@
       { key: 'belajar-sholat', title: 'Belajar Sholat', icon: 'moon-star', bg: 'rgba(139,92,246,0.15)', border: 'rgba(167,139,250,0.35)', iconColor: '#c4b5fd', ring: 2 },
       { key: 'tahfidz-digital', title: 'Tahfidz Digital', icon: 'award', bg: 'rgba(244,63,94,0.15)', border: 'rgba(251,113,133,0.35)', iconColor: '#fda4af', ring: 2 },
       { key: 'fazz-agroclimate', title: 'Agro Climate', icon: 'sprout', bg: 'rgba(20,184,166,0.15)', border: 'rgba(45,212,191,0.35)', iconColor: '#5eead4', ring: 2 },
-	  { key: 'music-player', title: 'Music Player', icon: 'music', bg: 'rgba(236,72,153,0.15)', border: 'rgba(244,114,182,0.35)', iconColor: '#f9a8d4', ring: 2 },
-	  { key: 'kisah-nabi', title: 'Kisah Nabi', icon: 'book-open-check', bg: 'rgba(99,102,241,0.15)', border: 'rgba(129,140,248,0.35)', iconColor: '#a5b4fc', ring: 2 },
-	  { key: 'fazz-messenger', title: 'Fazz Messenger', icon: 'message-circle', bg: 'rgba(14,165,233,0.15)', border: 'rgba(56,189,248,0.35)', iconColor: '#7dd3fc', ring: 2 },
+      { key: 'music-player', title: 'Music Player', icon: 'music', bg: 'rgba(236,72,153,0.15)', border: 'rgba(244,114,182,0.35)', iconColor: '#f9a8d4', ring: 2 },
+      { key: 'raport-tk', title: 'Raport TK/PAUD', icon: 'graduation-cap', bg: 'rgba(56,189,248,0.15)', border: 'rgba(56,189,248,0.35)', iconColor: '#7dd3fc', ring: 2 },
+      { key: 'kisah-nabi', title: 'Kisah Nabi', icon: 'book-open-check', bg: 'rgba(99,102,241,0.15)', border: 'rgba(129,140,248,0.35)', iconColor: '#a5b4fc', ring: 2 },
+      { key: 'fazz-messenger', title: 'Fazz Messenger', icon: 'message-circle', bg: 'rgba(14,165,233,0.15)', border: 'rgba(56,189,248,0.35)', iconColor: '#7dd3fc', ring: 2 },
     ];
 
     const orbitSystem = document.querySelector('.orbit-system');
     const orbitInner = document.getElementById('orbitInner');
 
-    // Menghitung radius orbit berdasarkan lebar container & ukuran planet
     function computeOrbitRadii() {
       const containerW = orbitSystem.clientWidth;
       const isMobile = containerW < 640;
       const isTablet = containerW >= 640 && containerW < 1024;
-
-      // Ukuran planet maksimum (sesuai clamp CSS)
       const planetSize = isMobile ? 70 : (isTablet ? 88 : 112);
-
-      // Ruang yang tersedia: setengah lebar container, dikurangi setengah planet + margin
       const halfW = containerW / 2;
       const padding = planetSize / 2 + 12;
-
-      // Ring 2 = orbit terluar, isi sisa ruang
       const ring2Radius = Math.max(200, halfW - padding);
-      // Ring 1 = sekitar 60% dari ring 2, tapi tetap lebih besar dari pusat
       const ring1Radius = Math.max(70, ring2Radius * 0.58);
-
       return { ring1Radius, ring2Radius, planetSize, isMobile };
     }
 
@@ -1136,7 +1291,6 @@
 
       card.appendChild(iconWrap);
       card.appendChild(label);
-
       card.addEventListener('click', () => openModal(menu.key));
 
       wrapper.appendChild(card);
@@ -1403,263 +1557,265 @@
         recBox.innerHTML = `<strong class="text-teal-300">Rekomendasi (${cropNames[crop]} — ${statusText}):</strong> ${advice}`;
       }
     }
-	
-	/* --- State & Render Music Player --- */
-	const musicTracksBuiltin = [
-	  { title: 'Surah Ar-Rahman', sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/55.mp3', isLocal: false },
-	  { title: 'Surah Yasin',     sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/36.mp3', isLocal: false },
-	  { title: 'Surah Al-Mulk',   sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/67.mp3', isLocal: false },
-	  { title: 'Surah Al-Ikhlas', sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/112.mp3', isLocal: false }
-	];
 
-	let musicLocalTracks = [];
-	let musicIndex = 0;
-	let musicPlaying = false;
+    /* --- State & Render Music Player --- */
+    const musicTracksBuiltin = [
+      { title: 'Surah Ar-Rahman', sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/55.mp3', isLocal: false },
+      { title: 'Surah Yasin',     sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/36.mp3', isLocal: false },
+      { title: 'Surah Al-Mulk',   sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/67.mp3', isLocal: false },
+      { title: 'Surah Al-Ikhlas', sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/112.mp3', isLocal: false }
+    ];
 
-	const musicAudio = document.getElementById('music-audio');
-	const musicFileInput = document.getElementById('music-file-input');
-	const musicClearLocalBtn = document.getElementById('music-clear-local-btn');
+    let musicLocalTracks = [];
+    let musicIndex = 0;
+    let musicPlaying = false;
 
-	function getMusicTracks() {
-	  return [...musicTracksBuiltin, ...musicLocalTracks];
-	}
+    const musicAudio = document.getElementById('music-audio');
+    const musicFileInput = document.getElementById('music-file-input');
+    const musicClearLocalBtn = document.getElementById('music-clear-local-btn');
 
-	function formatTime(sec) {
-	  if (!Number.isFinite(sec) || sec < 0) return '0:00';
-	  const m = Math.floor(sec / 60);
-	  const s = Math.floor(sec % 60);
-	  return `${m}:${String(s).padStart(2, '0')}`;
-	}
+    function getMusicTracks() {
+      return [...musicTracksBuiltin, ...musicLocalTracks];
+    }
 
-	function formatFileSize(bytes) {
-	  if (!Number.isFinite(bytes) || bytes <= 0) return '';
-	  const kb = bytes / 1024;
-	  if (kb < 1024) return `${kb.toFixed(0)} KB`;
-	  return `${(kb / 1024).toFixed(1)} MB`;
-	}
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
 
-	function renderMusicUI() {
-	  const playlistEl = document.getElementById('music-playlist');
-	  const nowTitle = document.getElementById('music-now-title');
-	  const nowSub = document.getElementById('music-now-sub');
-	  const statusEl = document.getElementById('music-status');
-	  const playIcon = document.getElementById('music-play-icon');
-	  const clearBtn = document.getElementById('music-clear-local-btn');
-	  const hintEl = document.getElementById('music-upload-hint');
+    function formatFileSize(bytes) {
+      if (!Number.isFinite(bytes) || bytes <= 0) return '';
+      const kb = bytes / 1024;
+      if (kb < 1024) return `${kb.toFixed(0)} KB`;
+      return `${(kb / 1024).toFixed(1)} MB`;
+    }
 
-	  if (!playlistEl) return;
-	  const tracks = getMusicTracks();
-	  playlistEl.innerHTML = '';
+    function renderMusicUI() {
+      const playlistEl = document.getElementById('music-playlist');
+      const nowTitle = document.getElementById('music-now-title');
+      const nowSub = document.getElementById('music-now-sub');
+      const statusEl = document.getElementById('music-status');
+      const playIcon = document.getElementById('music-play-icon');
+      const clearBtn = document.getElementById('music-clear-local-btn');
+      const hintEl = document.getElementById('music-upload-hint');
 
-	  if (clearBtn) {
-		if (musicLocalTracks.length > 0) clearBtn.classList.remove('hidden');
-		else clearBtn.classList.add('hidden');
-	  }
-	  if (hintEl) {
-		hintEl.textContent = musicLocalTracks.length > 0
-		  ? `${musicLocalTracks.length} file lokal ditambahkan (sesi ini saja).`
-		  : 'File hanya disimpan di sesi ini (tidak diunggah).';
-	  }
+      if (!playlistEl) return;
+      const tracks = getMusicTracks();
+      playlistEl.innerHTML = '';
 
-	  tracks.forEach((track, i) => {
-		const active = i === musicIndex;
-		const isLocal = track.isLocal;
+      if (clearBtn) {
+        if (musicLocalTracks.length > 0) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
+      if (hintEl) {
+        hintEl.textContent = musicLocalTracks.length > 0
+          ? `${musicLocalTracks.length} file lokal ditambahkan (sesi ini saja).`
+          : 'File hanya disimpan di sesi ini (tidak diunggah).';
+      }
 
-		const btn = document.createElement('button');
-		btn.type = 'button';
-		btn.className = active
-		  ? 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-pink-500/15 border border-pink-400/40 text-left transition-colors cursor-pointer'
-		  : 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-pink-400/35 text-left transition-colors cursor-pointer';
+      tracks.forEach((track, i) => {
+        const active = i === musicIndex;
+        const isLocal = track.isLocal;
 
-		const sizeLabel = isLocal && track.size ? formatFileSize(track.size) : '';
-		const badge = isLocal
-		  ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 shrink-0">LOKAL</span>`
-		  : `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30 shrink-0">MUROTTAL</span>`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-pink-500/15 border border-pink-400/40 text-left transition-colors cursor-pointer'
+          : 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-pink-400/35 text-left transition-colors cursor-pointer';
 
-		btn.innerHTML = `
-		  <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${active ? 'bg-pink-500/30 text-pink-200' : 'bg-slate-800 text-slate-400'}">
-			<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-		  </span>
-		  <span class="min-w-0 flex-1">
-			<span class="block text-xs font-bold text-white truncate">${track.title}</span>
-			<span class="block text-[10px] text-slate-400 truncate">${track.sub}${sizeLabel ? ' · ' + sizeLabel : ''}</span>
-		  </span>
-		  ${badge}
-		`;
-		btn.addEventListener('click', () => {
-		  musicIndex = i;
-		  loadMusicTrack(true);
-		});
-		playlistEl.appendChild(btn);
-	  });
-	  const current = tracks[musicIndex];
-	  if (nowTitle) nowTitle.textContent = current ? current.title : 'Pilih track untuk diputar';
-	  if (nowSub) nowSub.textContent = current ? current.sub : 'Belum ada track aktif';
-	  if (statusEl) {
-		if (musicPlaying) {
-		  statusEl.textContent = 'Playing';
-		  statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 shrink-0';
-		} else {
-		  statusEl.textContent = current ? 'Paused' : 'Idle';
-		  statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25 shrink-0';
-		}
-	  }
-	  if (playIcon) {
-		playIcon.setAttribute('data-lucide', musicPlaying ? 'pause' : 'play');
-	  }
-	  lucide.createIcons();
-	}
+        const sizeLabel = isLocal && track.size ? formatFileSize(track.size) : '';
+        const badge = isLocal
+          ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 shrink-0">LOKAL</span>`
+          : `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30 shrink-0">MUROTTAL</span>`;
 
-	function loadMusicTrack(autoPlay) {
-	  const tracks = getMusicTracks();
-	  const track = tracks[musicIndex];
-	  if (!track || !musicAudio) return;
-	  if (musicAudio.dataset.objectUrl === '1' && musicAudio.src) {
-		URL.revokeObjectURL(musicAudio.src);
-	  }
-	  musicAudio.src = track.src;
-	  musicAudio.dataset.objectUrl = track.isLocal ? '1' : '0';
-	  musicAudio.load();
-	  if (autoPlay) {
-		musicAudio.play().then(() => {
-		  musicPlaying = true;
-		  renderMusicUI();
-		}).catch(() => {
-		  musicPlaying = false;
-		  renderMusicUI();
-		});
-	  } else {
-		musicPlaying = false;
-		renderMusicUI();
-	  }
-	}
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${active ? 'bg-pink-500/30 text-pink-200' : 'bg-slate-800 text-slate-400'}">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-xs font-bold text-white truncate">${track.title}</span>
+            <span class="block text-[10px] text-slate-400 truncate">${track.sub}${sizeLabel ? ' · ' + sizeLabel : ''}</span>
+          </span>
+          ${badge}
+        `;
+        btn.addEventListener('click', () => {
+          musicIndex = i;
+          loadMusicTrack(true);
+        });
+        playlistEl.appendChild(btn);
+      });
 
-	function toggleMusicPlay() {
-	  if (!musicAudio) return;
-	  const tracks = getMusicTracks();
-	  if (!tracks.length) return;
+      const current = tracks[musicIndex];
+      if (nowTitle) nowTitle.textContent = current ? current.title : 'Pilih track untuk diputar';
+      if (nowSub) nowSub.textContent = current ? current.sub : 'Belum ada track aktif';
+      if (statusEl) {
+        if (musicPlaying) {
+          statusEl.textContent = 'Playing';
+          statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 shrink-0';
+        } else {
+          statusEl.textContent = current ? 'Paused' : 'Idle';
+          statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25 shrink-0';
+        }
+      }
+      if (playIcon) {
+        playIcon.setAttribute('data-lucide', musicPlaying ? 'pause' : 'play');
+      }
+      lucide.createIcons();
+    }
 
-	  if (!musicAudio.src) {
-		loadMusicTrack(true);
-		return;
-	  }
-	  if (musicAudio.paused) {
-		musicAudio.play().then(() => {
-		  musicPlaying = true;
-		  renderMusicUI();
-		}).catch(() => {});
-	  } else {
-		musicAudio.pause();
-		musicPlaying = false;
-		renderMusicUI();
-	  }
-	}
+    function loadMusicTrack(autoPlay) {
+      const tracks = getMusicTracks();
+      const track = tracks[musicIndex];
+      if (!track || !musicAudio) return;
+      if (musicAudio.dataset.objectUrl === '1' && musicAudio.src) {
+        URL.revokeObjectURL(musicAudio.src);
+      }
+      musicAudio.src = track.src;
+      musicAudio.dataset.objectUrl = track.isLocal ? '1' : '0';
+      musicAudio.load();
+      if (autoPlay) {
+        musicAudio.play().then(() => {
+          musicPlaying = true;
+          renderMusicUI();
+        }).catch(() => {
+          musicPlaying = false;
+          renderMusicUI();
+        });
+      } else {
+        musicPlaying = false;
+        renderMusicUI();
+      }
+    }
 
-	function handleMusicFiles(fileList) {
-	  if (!fileList || fileList.length === 0) return;
-	  const added = [];
+    function toggleMusicPlay() {
+      if (!musicAudio) return;
+      const tracks = getMusicTracks();
+      if (!tracks.length) return;
 
-	  Array.from(fileList).forEach((file) => {
-		if (!file.type.startsWith('audio/')) return;
-		if (file.size > 50 * 1024 * 1024) return;
-		const url = URL.createObjectURL(file);
-		const baseName = file.name.replace(/\.[^.]+$/, '');
-		added.push({
-		  title: baseName,
-		  sub: file.type.replace('audio/', '').toUpperCase(),
-		  src: url,
-		  isLocal: true,
-		  size: file.size
-		});
-	  });
+      if (!musicAudio.src) {
+        loadMusicTrack(true);
+        return;
+      }
+      if (musicAudio.paused) {
+        musicAudio.play().then(() => {
+          musicPlaying = true;
+          renderMusicUI();
+        }).catch(() => {});
+      } else {
+        musicAudio.pause();
+        musicPlaying = false;
+        renderMusicUI();
+      }
+    }
 
-	  if (added.length === 0) return;
+    function handleMusicFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const added = [];
 
-	  musicLocalTracks = [...musicLocalTracks, ...added];
-	  musicIndex = musicTracksBuiltin.length + musicLocalTracks.length - added.length;
-	  loadMusicTrack(true);
-	}
-	if (musicFileInput) {
-	  musicFileInput.addEventListener('change', (e) => {
-		handleMusicFiles(e.target.files);
-		e.target.value = ''; 
-	  });
-	}
+      Array.from(fileList).forEach((file) => {
+        if (!file.type.startsWith('audio/')) return;
+        if (file.size > 50 * 1024 * 1024) return;
+        const url = URL.createObjectURL(file);
+        const baseName = file.name.replace(/\.[^.]+$/, '');
+        added.push({
+          title: baseName,
+          sub: file.type.replace('audio/', '').toUpperCase(),
+          src: url,
+          isLocal: true,
+          size: file.size
+        });
+      });
 
-	const uploadLabel = document.querySelector('label[for="music-file-input"]');
-	if (uploadLabel) {
-	  ['dragenter', 'dragover'].forEach(evt => {
-		uploadLabel.addEventListener(evt, (e) => {
-		  e.preventDefault();
-		  uploadLabel.classList.add('border-pink-400/80', 'bg-pink-500/10');
-		});
-	  });
-	  ['dragleave', 'drop'].forEach(evt => {
-		uploadLabel.addEventListener(evt, (e) => {
-		  e.preventDefault();
-		  uploadLabel.classList.remove('border-pink-400/80', 'bg-pink-500/10');
-		});
-	  });
-	  uploadLabel.addEventListener('drop', (e) => {
-		e.preventDefault();
-		handleMusicFiles(e.dataTransfer.files);
-	  });
-	}
+      if (added.length === 0) return;
 
-	if (musicClearLocalBtn) {
-	  musicClearLocalBtn.addEventListener('click', () => {
-		musicLocalTracks.forEach(t => { if (t.src) URL.revokeObjectURL(t.src); });
-		musicLocalTracks = [];
-		const total = getMusicTracks().length;
-		if (musicIndex >= total) musicIndex = 0;
-		if (musicAudio && musicAudio.dataset.objectUrl === '1') {
-		  musicAudio.pause();
-		  musicAudio.removeAttribute('src');
-		  musicAudio.load();
-		  musicPlaying = false;
-		}
-		renderMusicUI();
-	  });
-	}
+      musicLocalTracks = [...musicLocalTracks, ...added];
+      musicIndex = musicTracksBuiltin.length + musicLocalTracks.length - added.length;
+      loadMusicTrack(true);
+    }
 
-	if (musicAudio) {
-	  musicAudio.addEventListener('timeupdate', () => {
-		const cur = document.getElementById('music-time-current');
-		const dur = document.getElementById('music-time-duration');
-		const bar = document.getElementById('music-progress-bar');
-		if (cur) cur.textContent = formatTime(musicAudio.currentTime);
-		if (dur) dur.textContent = formatTime(musicAudio.duration);
-		if (bar) {
-		  const pct = musicAudio.duration > 0 ? (musicAudio.currentTime / musicAudio.duration) * 100 : 0;
-		  bar.style.width = pct + '%';
-		}
-	  });
-	  musicAudio.addEventListener('loadedmetadata', () => {
-		const dur = document.getElementById('music-time-duration');
-		if (dur) dur.textContent = formatTime(musicAudio.duration);
-	  });
-	  musicAudio.addEventListener('ended', () => {
-		const tracks = getMusicTracks();
-		musicIndex = (musicIndex + 1) % tracks.length;
-		loadMusicTrack(true);
-	  });
-	  musicAudio.addEventListener('play', () => { musicPlaying = true; renderMusicUI(); });
-	  musicAudio.addEventListener('pause', () => { musicPlaying = false; renderMusicUI(); });
-	}
+    if (musicFileInput) {
+      musicFileInput.addEventListener('change', (e) => {
+        handleMusicFiles(e.target.files);
+        e.target.value = '';
+      });
+    }
 
-	document.getElementById('music-play-btn').addEventListener('click', toggleMusicPlay);
-	document.getElementById('music-prev-btn').addEventListener('click', () => {
-	  const tracks = getMusicTracks();
-	  musicIndex = (musicIndex - 1 + tracks.length) % tracks.length;
-	  loadMusicTrack(musicPlaying);
-	});
-	document.getElementById('music-next-btn').addEventListener('click', () => {
-	  const tracks = getMusicTracks();
-	  musicIndex = (musicIndex + 1) % tracks.length;
-	  loadMusicTrack(musicPlaying);
-	});
+    const uploadLabel = document.querySelector('label[for="music-file-input"]');
+    if (uploadLabel) {
+      ['dragenter', 'dragover'].forEach(evt => {
+        uploadLabel.addEventListener(evt, (e) => {
+          e.preventDefault();
+          uploadLabel.classList.add('border-pink-400/80', 'bg-pink-500/10');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        uploadLabel.addEventListener(evt, (e) => {
+          e.preventDefault();
+          uploadLabel.classList.remove('border-pink-400/80', 'bg-pink-500/10');
+        });
+      });
+      uploadLabel.addEventListener('drop', (e) => {
+        e.preventDefault();
+        handleMusicFiles(e.dataTransfer.files);
+      });
+    }
 
-	renderMusicUI();
+    if (musicClearLocalBtn) {
+      musicClearLocalBtn.addEventListener('click', () => {
+        musicLocalTracks.forEach(t => { if (t.src) URL.revokeObjectURL(t.src); });
+        musicLocalTracks = [];
+        const total = getMusicTracks().length;
+        if (musicIndex >= total) musicIndex = 0;
+        if (musicAudio && musicAudio.dataset.objectUrl === '1') {
+          musicAudio.pause();
+          musicAudio.removeAttribute('src');
+          musicAudio.load();
+          musicPlaying = false;
+        }
+        renderMusicUI();
+      });
+    }
+
+    if (musicAudio) {
+      musicAudio.addEventListener('timeupdate', () => {
+        const cur = document.getElementById('music-time-current');
+        const dur = document.getElementById('music-time-duration');
+        const bar = document.getElementById('music-progress-bar');
+        if (cur) cur.textContent = formatTime(musicAudio.currentTime);
+        if (dur) dur.textContent = formatTime(musicAudio.duration);
+        if (bar) {
+          const pct = musicAudio.duration > 0 ? (musicAudio.currentTime / musicAudio.duration) * 100 : 0;
+          bar.style.width = pct + '%';
+        }
+      });
+      musicAudio.addEventListener('loadedmetadata', () => {
+        const dur = document.getElementById('music-time-duration');
+        if (dur) dur.textContent = formatTime(musicAudio.duration);
+      });
+      musicAudio.addEventListener('ended', () => {
+        const tracks = getMusicTracks();
+        musicIndex = (musicIndex + 1) % tracks.length;
+        loadMusicTrack(true);
+      });
+      musicAudio.addEventListener('play', () => { musicPlaying = true; renderMusicUI(); });
+      musicAudio.addEventListener('pause', () => { musicPlaying = false; renderMusicUI(); });
+    }
+
+    document.getElementById('music-play-btn').addEventListener('click', toggleMusicPlay);
+    document.getElementById('music-prev-btn').addEventListener('click', () => {
+      const tracks = getMusicTracks();
+      musicIndex = (musicIndex - 1 + tracks.length) % tracks.length;
+      loadMusicTrack(musicPlaying);
+    });
+    document.getElementById('music-next-btn').addEventListener('click', () => {
+      const tracks = getMusicTracks();
+      musicIndex = (musicIndex + 1) % tracks.length;
+      loadMusicTrack(musicPlaying);
+    });
+
+    renderMusicUI();
 
     const menuData = {
       'smartquranic': { code: 'Menu 01', title: 'Fazz Smart Quranic', icon: 'book-open-check', desc: 'Baca Al-Qur\'an dengan tampilan nyaman, terjemahan, telaah sastratika, serta pencarian ayat berdasarkan topik atau kata kunci.', features: ['Pencarian ayat dan surat secara instan','Tampilan terjemahan dan catatan tafsir ringkas','Penanda ayat terakhir dibaca (bookmark)'] },
@@ -1670,8 +1826,9 @@
       'tahfidz-digital': { code: 'Menu 06', title: 'Tahfidz Digital', icon: 'award', desc: 'Catat setoran hafalan baru, jadwal muraja\'ah rutin, dan pantau perkembangan hafalan per surat atau per ayat.', features: ['Log setoran hafalan dan jadwal muraja\'ah','Rekap capaian per juz dan surat','Catatan evaluasi kualitas hafalan'] },
       'fazz-messenger': { code: 'Menu 07', title: 'Fazz Messenger', icon: 'message-circle', desc: 'Ruang percakapan untuk koordinasi cepat, diskusi kelompok dan berbagi pembaruan dalam komunitas Fazz Celestia.', features: ['Ruang obrolan langsung dan grup diskusi','Penanda pesan penting dan pengumuman', 'Ngobrol dengan Fazz AI Assistant','Tampilan ringkas dan responsif'] },
       'fazz-agroclimate': { code: 'Menu 08', title: 'Fazz AgroClimate', icon: 'sprout', desc: 'Pantau informasi cuaca, suhu, curah hujan, dan rekomendasi agrikultur berbasis kondisi iklim sekitar.', features: ['Ringkasan kondisi cuaca dan kelembapan','Prakiraan jangka pendek untuk aktivitas tanam','Cek penyakit tanaman dengan Dokter AI'] },
-	  'music-player': { code: 'Menu 09', title: 'Music Player', icon: 'music', desc: 'Putar murottal Al-Qur\'an pilihan atau nada relaksasi untuk menemani tilawah dan muhasabah.', features: []},
-	  'kisah-nabi': { code: 'Menu 10', title: 'Kisah Para Nabi', icon: 'users', desc: 'Jelajahi perjalanan penuh makna para nabi—dari kesabaran, keberanian, hingga rasa syukur—dalam cerita yang mudah dipahami segala usia.', features: []}
+      'music-player': { code: 'Menu 09', title: 'Music Player', icon: 'music', desc: 'Putar murottal Al-Qur\'an pilihan atau nada relaksasi untuk menemani tilawah dan muhasabah.', features: []},
+      'kisah-nabi': { code: 'Menu 10', title: 'Kisah Para Nabi', icon: 'users', desc: 'Jelajahi perjalanan penuh makna para nabi—dari kesabaran, keberanian, hingga rasa syukur—dalam cerita yang mudah dipahami segala usia.', features: []},
+      'raport-tk': { code: 'Menu 11', title: 'Raport TK/PAUD', icon: 'graduation-cap', desc: 'Raport TK/PAUD adalah fitur smart report yang dirancang untuk membantu pendidik menyusun narasi capaian perkembangan peserta didik secara lebih cepat, rapi, dan personal dengan dukungan Gemini AI. Melalui fitur ini, guru dapat mengolah catatan observasi harian, kegiatan belajar, maupun poin perkembangan anak menjadi narasi laporan yang terstruktur, hangat, dan mudah dipahami oleh orang tua.', features: []}
     };
 
     const modal = document.getElementById('menu-modal');
@@ -1686,8 +1843,7 @@
     const tahfidzBox = document.getElementById('tahfidz-interactive');
     const agroBox = document.getElementById('agro-interactive');
     const musicBox = document.getElementById('music-interactive');
-	const standardBox = document.getElementById('standard-features-box');
-	
+    const standardBox = document.getElementById('standard-features-box');
 
     let activeKey = null;
 
@@ -1706,7 +1862,7 @@
       sholatBox.classList.add('hidden');
       tahfidzBox.classList.add('hidden');
       agroBox.classList.add('hidden');
-	  musicBox.classList.add('hidden'); 
+      musicBox.classList.add('hidden');
       standardBox.classList.add('hidden');
 
       if (key === 'smartquranic') { quranBox.classList.remove('hidden'); renderQuranUI(); }
@@ -1714,8 +1870,8 @@
       else if (key === 'belajar-sholat') { sholatBox.classList.remove('hidden'); renderSholatUI(); }
       else if (key === 'tahfidz-digital') { tahfidzBox.classList.remove('hidden'); renderTahfidzUI(); }
       else if (key === 'fazz-agroclimate') { agroBox.classList.remove('hidden'); renderAgroUI(); }
-	  else if (key === 'music-player') { musicBox.classList.remove('hidden'); renderMusicUI();}
-      else {
+      else if (key === 'music-player') { musicBox.classList.remove('hidden'); renderMusicUI(); }
+      else if (item.features && item.features.length > 0) {
         standardBox.classList.remove('hidden');
         const featuresList = document.getElementById('modal-features');
         featuresList.innerHTML = '';
@@ -1813,42 +1969,39 @@
     launchModuleBtn.addEventListener('click', () => {
       if (!activeKey || !menuData[activeKey]) return;
       if (activeKey === 'smartquranic') {
-		  const targetUrl = `https://fazz-smartquranic-4ff03.web.app/`;
-		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
-		} else if (activeKey === 'belajar-sholat') {
-		  const targetUrl = `https://fazz-smartquranic-4ff03.web.app/sholat.html`;
-		  window.open(targetUrl, '_blank', 'noopener,noreferrer');      
-		} else if (activeKey === 'khatam-bareng') {
-          const targetUrl = `https://fazz-smartquranic-4ff03.web.app/khatam.html`;
-		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
-        } else if (activeKey === 'tahfidz-digital') {
-          const targetUrl = `https://fasawwa-ahmadi-aqna.github.io/tahfidz/`;
-		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
-        } else if (activeKey === 'fazz-agroclimate') {
-		  const targetUrl = `https://fazz-smartquranic-4ff03.web.app/iklim.html`;
-		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
-		} else if (activeKey === 'belajar-faroid') {
-		  const targetUrl = `https://fasawwa-ahmadi-aqna.github.io/faroid/`;
-		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
-		} else if (activeKey === 'belajar-huruf-hijaiyah') {
-		  const targetUrl = `https://fazz-smartquranic-4ff03.web.app/read.html`;
-		  window.open(targetUrl, '_blank', 'noopener,noreferrer');  
-        } else if (activeKey === 'fazz-messenger') {
-		  const targetUrl = `https://fasawwa-ahmadi-aqna.github.io/messenger/`;
-		  window.open(targetUrl, '_blank', 'noopener,noreferrer');
-		} else if (activeKey === 'kisah-nabi') {
-		  const targetUrl = `https://fasawwa-ahmadi-aqna.github.io/nabi/`;
-		  window.open(targetUrl, '_blank', 'noopener,noreferrer');  
-		} else if (activeKey === 'music-player') { const current = musicTracks[musicIndex]; statusBanner.textContent = `Music Player: ${current ? current.title : 'belum ada track'} — status ${musicPlaying ? 'memutar' : 'jeda'}.`;
-	    } else {
-          statusBanner.textContent = `Modul "${menuData[activeKey].title}" siap dihubungkan ke rute atau halaman fitur Anda.`;
-		}
-		  statusBanner.classList.remove('hidden');
+        window.open('https://fazz-smartquranic-4ff03.web.app/', '_blank', 'noopener,noreferrer');
+      } else if (activeKey === 'belajar-sholat') {
+        window.open('https://fazz-smartquranic-4ff03.web.app/sholat.html', '_blank', 'noopener,noreferrer');
+      } else if (activeKey === 'khatam-bareng') {
+        window.open('https://fazz-smartquranic-4ff03.web.app/khatam.html', '_blank', 'noopener,noreferrer');
+      } else if (activeKey === 'tahfidz-digital') {
+        window.open('https://fasawwa-ahmadi-aqna.github.io/tahfidz/', '_blank', 'noopener,noreferrer');
+      } else if (activeKey === 'fazz-agroclimate') {
+        window.open('https://fazz-smartquranic-4ff03.web.app/iklim.html', '_blank', 'noopener,noreferrer');
+      } else if (activeKey === 'belajar-faroid') {
+        window.open('https://fasawwa-ahmadi-aqna.github.io/faroid/', '_blank', 'noopener,noreferrer');
+      } else if (activeKey === 'belajar-huruf-hijaiyah') {
+        window.open('https://fazz-smartquranic-4ff03.web.app/read.html', '_blank', 'noopener,noreferrer');
+      } else if (activeKey === 'fazz-messenger') {
+        window.open('https://fasawwa-ahmadi-aqna.github.io/messenger/', '_blank', 'noopener,noreferrer');
+      } else if (activeKey === 'kisah-nabi') {
+        window.open('https://fasawwa-ahmadi-aqna.github.io/nabi/', '_blank', 'noopener,noreferrer');
+      } else if (activeKey === 'raport-tk') {
+        window.open('https://fasawwa-ahmadi-aqna.github.io/raport/', '_blank', 'noopener,noreferrer');
+      } else if (activeKey === 'music-player') {
+        const tracks = getMusicTracks();
+        const current = tracks[musicIndex];
+        statusBanner.textContent = `Music Player: ${current ? current.title : 'belum ada track'} — status ${musicPlaying ? 'memutar' : 'jeda'}.`;
+      } else {
+        statusBanner.textContent = `Modul "${menuData[activeKey].title}" siap dihubungkan ke rute atau halaman fitur Anda.`;
+      }
+      statusBanner.classList.remove('hidden');
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-        closeModal();
+      if (e.key === 'Escape') {
+        if (!modal.classList.contains('hidden')) closeModal();
+        if (!storyModal.classList.contains('hidden')) closeStoryModal();
       }
     });
 
@@ -1882,8 +2035,8 @@
 
       sky.appendChild(star);
     }
-	
-	/* ================= LOGO SPLASH LOGIC ================= */
+
+    /* ================= LOGO SPLASH LOGIC ================= */
     const logoSplash = document.getElementById('logoSplash');
     let logoSplashTimer = null;
 
@@ -1893,12 +2046,14 @@
       logoSplashTimer = setTimeout(() => {
         logoSplash.classList.add('is-hidden');
         if (typeof onComplete === 'function') setTimeout(onComplete, 250);
-      }, 3000); 
+      }, 3000);
     }
+
     logoSplash.addEventListener('click', () => {
       clearTimeout(logoSplashTimer);
       logoSplash.classList.add('is-hidden');
     });
+
     document.addEventListener('DOMContentLoaded', () => {
       playLogoSplash();
     });
