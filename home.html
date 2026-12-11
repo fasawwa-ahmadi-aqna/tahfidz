@@ -1527,7 +1527,7 @@
 			<button class="mp-btn mp-btn-accentt" id="mpAddFilesBtnAll">
 				<span>+ Pilih Lewat File</span>
 			</button>
-			<input id="mpFileInputAll" type="file" accept="*/*" multiple />
+			<input id="mpFileInputAll" type="file" accept="*/*" multiple hidden />
           </div>
 
           <div class="flex items-center gap-3.5">
@@ -3016,10 +3016,10 @@
       mpFileInput.value = "";
     });
 	
-	mpAddFilesBtnAll.addEventListener("click", () => mpFileInput.click());
-    mpFileInput.addEventListener("change", (e) => {
+	mpAddFilesBtnAll.addEventListener("click", () => mpFileInputAll.click());
+    mpFileInputAll.addEventListener("change", (e) => {
       if (e.target.files.length) mpHandleFiles(e.target.files);
-      mpFileInput.value = "";
+      mpFileInputAll.value = "";
     });
 
     mpDropZone.addEventListener("dragover", (e) => {
