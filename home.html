@@ -730,6 +730,12 @@
       border-color: transparent;
       color: #ffffff;
     }
+	
+	.mp-btn-accentt {
+      background: linear-gradient(135deg, rgb(238, 130, 238), rgb(75, 0, 130));
+      border-color: transparent;
+      color: #ffffff;
+    }
 
     .mp-cover {
       width: 60px;
@@ -1518,6 +1524,10 @@
             </div>
             <button type="button" class="mp-btn mp-btn-accent" id="mpAddFilesBtn">+ Tambah Musik</button>
             <input type="file" id="mpFileInput" accept="audio/*" multiple hidden />
+			<button class="mp-btn mp-btn-accentt" id="mpAddFilesBtnAll">
+				<span>+ Pilih Lewat File</span>
+			</button>
+			<input id="mpFileInputAll" type="file" accept="*/*" multiple />
           </div>
 
           <div class="flex items-center gap-3.5">
@@ -2185,6 +2195,7 @@
     const mpAudio = document.getElementById("mpAudioEl");
     const mpFileInput = document.getElementById("mpFileInput");
     const mpAddFilesBtn = document.getElementById("mpAddFilesBtn");
+	const mpAddFilesBtnAll = document.getElementById("mpAddFilesBtnAll");
     const mpDropZone = document.getElementById("mpDropZone");
     const mpPlaylistList = document.getElementById("mpPlaylistList");
     const mpTrackCount = document.getElementById("mpTrackCount");
@@ -3000,6 +3011,12 @@
 
     // File Upload & Drag-Drop
     mpAddFilesBtn.addEventListener("click", () => mpFileInput.click());
+    mpFileInput.addEventListener("change", (e) => {
+      if (e.target.files.length) mpHandleFiles(e.target.files);
+      mpFileInput.value = "";
+    });
+	
+	mpAddFilesBtnAll.addEventListener("click", () => mpFileInput.click());
     mpFileInput.addEventListener("change", (e) => {
       if (e.target.files.length) mpHandleFiles(e.target.files);
       mpFileInput.value = "";
