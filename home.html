@@ -170,7 +170,6 @@
       50%      { opacity: 1; transform: scale(1.35); }
     }
 
-    /* Animasi bintang jatuh */
     .shooting-star {
       position: absolute;
       width: 125px;
@@ -315,7 +314,6 @@
       line-height: 1.35;
     }
 
-    /* Cincin orbit */
     .orbit-ring {
       position: absolute;
       top: 50%;
@@ -357,16 +355,17 @@
     }
 
     .orbit-planet {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      z-index: 15;
-      animation: counterSpin 40s linear infinite;
-    }
+	  position: absolute;
+	  transform-origin: center center;
+	  transform: translate(-50%, -50%);
+	  z-index: 15;
+	  animation: counterSpin 40s linear infinite;
+	}
 
-    @keyframes counterSpin {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to   { transform: translate(-50%, -50%) rotate(-360deg); }
-    }
+	@keyframes counterSpin {
+	  from { transform: translate(-50%, -50%) rotate(0deg); }
+	  to   { transform: translate(-50%, -50%) rotate(-360deg); }
+	}
 
     .orbit-system:hover .orbit-spinner,
     .orbit-system:hover .orbit-planet {
@@ -441,7 +440,6 @@
       -webkit-box-orient: vertical;
     }
 
-    /* Running marquee hint di bagian bawah orbit */
     .orbit-hint {
       position: absolute;
       left: 50%;
@@ -614,7 +612,6 @@
     }
     @keyframes textFadeUp { 0%{opacity:0;transform:translateY(10px);} 100%{opacity:1;transform:translateY(0);} }
 
-    /* Custom Scrollbar untuk Modal Kisah */
     .story-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -628,6 +625,434 @@
     }
     .story-scroll::-webkit-scrollbar-thumb:hover {
       background: rgba(251, 191, 36, 0.6);
+    }
+
+    /* ================= PRO MUSIC PLAYER STYLES (SCOPED) ================= */
+    .mp-shell {
+      --mp-accent: #ec4899;
+      --mp-accent-2: #a855f7;
+      --mp-accent-soft: rgba(236, 72, 153, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mp-shell[data-mp-theme="aurora"] {
+      --mp-accent: #10b981;
+      --mp-accent-2: #2dd4bf;
+      --mp-accent-soft: rgba(16, 185, 129, 0.18);
+    }
+
+    .mp-shell[data-mp-theme="vinyl"] {
+      --mp-accent: #f59e0b;
+      --mp-accent-2: #f97316;
+      --mp-accent-soft: rgba(245, 158, 11, 0.18);
+    }
+
+    .mp-shell[data-mp-theme="sky"] {
+      --mp-accent: #38bdf8;
+      --mp-accent-2: #818cf8;
+      --mp-accent-soft: rgba(56, 189, 248, 0.18);
+    }
+
+    .mp-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .mp-pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .mp-pill-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mp-pill-btn.active {
+      background: linear-gradient(135deg, var(--mp-accent), var(--mp-accent-2));
+      color: #ffffff;
+    }
+
+    .mp-btn {
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .mp-btn:hover:not(:disabled) {
+      background: rgba(30, 41, 59, 0.95);
+      border-color: var(--mp-accent);
+    }
+
+    .mp-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .mp-btn.active {
+      border-color: var(--mp-accent);
+      background: var(--mp-accent-soft);
+      color: #fff;
+    }
+
+    .mp-btn-accent {
+      background: linear-gradient(135deg, var(--mp-accent), var(--mp-accent-2));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .mp-cover {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--mp-accent), var(--mp-accent-2));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.5rem;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .mp-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mp-cover.playing::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255,255,255,0.24), transparent 72%);
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    canvas#mpVisualizer {
+      width: 100%;
+      height: 88px;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: block;
+    }
+
+    .mp-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .mp-seek {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(51, 65, 85, 0.85);
+    }
+
+    .mp-seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--mp-accent);
+    }
+
+    .mp-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.85);
+      color: #f1f5f9;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .mp-icon-btn:hover {
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .mp-icon-btn.active {
+      border-color: var(--mp-accent);
+      background: var(--mp-accent-soft);
+      color: var(--mp-accent);
+    }
+
+    .mp-play-btn {
+      width: 46px;
+      height: 46px;
+      font-size: 1.05rem;
+      background: linear-gradient(135deg, var(--mp-accent), var(--mp-accent-2));
+      border: none;
+      color: #ffffff;
+    }
+
+    .mp-vol {
+      width: 78px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(51, 65, 85, 0.85);
+    }
+
+    .mp-vol::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--mp-accent);
+    }
+
+    .mp-sleep-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .mp-sleep-box.active {
+      border-color: var(--mp-accent);
+      background: var(--mp-accent-soft);
+      color: #fff;
+    }
+
+    .mp-sleep-select {
+      background: transparent;
+      color: inherit;
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .mp-sleep-select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .mp-lyrics-box {
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 10px 12px;
+      max-height: 128px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      scroll-behavior: smooth;
+    }
+
+    .mp-lyric-line {
+      font-size: 12px;
+      line-height: 1.4;
+      color: #94a3b8;
+      padding: 3px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mp-lyric-line:hover {
+      background: rgba(30, 41, 59, 0.7);
+      color: #f8fafc;
+    }
+
+    .mp-lyric-line.active {
+      color: #fff;
+      background: var(--mp-accent-soft);
+      font-weight: 700;
+    }
+
+    .mp-eq-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .mp-eq-band {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mp-eq-wrap {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    input.mp-eq-slider {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      width: 5px;
+      height: 76px;
+      border-radius: 999px;
+      background: rgba(51, 65, 85, 0.85);
+      cursor: pointer;
+    }
+
+    input.mp-eq-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--mp-accent);
+    }
+
+    .mp-drop-zone {
+      border: 1.5px dashed rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      background: rgba(2, 6, 23, 0.55);
+      transition: all 0.18s ease;
+    }
+
+    .mp-drop-zone.drag-over {
+      border-color: var(--mp-accent);
+      background: var(--mp-accent-soft);
+      color: #ffffff;
+    }
+
+    .mp-playlist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .mp-track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mp-track-item:hover {
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    .mp-track-item.active {
+      border-color: var(--mp-accent);
+      background: var(--mp-accent-soft);
+    }
+
+    .mp-mini-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      padding: 4px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mp-mini-btn:hover:not(:disabled) {
+      color: #fff;
+      background: rgba(51, 65, 85, 0.7);
+    }
+
+    .mp-mini-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .mp-submodal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .mp-submodal.open {
+      display: flex;
+    }
+
+    .mp-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      border: 1px solid #ec4899;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .mp-toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
@@ -699,7 +1124,6 @@
           <span>Dashboard Digital</span>
         </div>
 
-        <!-- Tombol Pembuka Kisah / Filosofi Fazz Celestia -->
         <button id="open-story-btn"
                 type="button"
                 class="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-300/35 hover:border-amber-300/60 text-amber-200 text-xs font-semibold backdrop-blur-md transition-all cursor-pointer shadow-sm shadow-amber-500/10">
@@ -742,7 +1166,6 @@
         </div>
       </div>
 
-      <!-- Cuplikan Singkat Dedikasi di Header -->
       <div class="mt-4 pl-3.5 border-l-2 border-amber-300/40 text-xs sm:text-sm text-slate-300/80 leading-relaxed max-w-2xl">
         Sebuah semesta digital yang lahir dari cinta, dan kerinduan seorang ayah kepada putra tercinta—menyatukan cahaya wahyu dan teknologi untuk kemanfaatan bersama.
         <button id="read-full-story-link" type="button" class="inline-flex items-center gap-1 ml-1 text-amber-300 hover:text-amber-200 font-semibold underline decoration-amber-300/40 underline-offset-4 cursor-pointer">
@@ -789,7 +1212,6 @@
     <div id="story-backdrop" class="fixed inset-0" aria-hidden="true"></div>
 
     <div class="modal-panel relative z-10 w-full max-w-2xl rounded-3xl bg-gradient-to-b from-slate-900/95 via-slate-900/95 to-slate-950/95 border border-amber-300/30 shadow-2xl shadow-amber-950/30 flex flex-col max-h-[88vh] overflow-hidden">
-      <!-- Header Modal Kisah -->
       <div class="px-6 sm:px-8 pt-6 pb-4 border-b border-slate-800/80 flex items-start justify-between gap-4 shrink-0 bg-slate-900/60">
         <div class="flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-300/35 text-amber-300 flex items-center justify-center shrink-0">
@@ -799,7 +1221,7 @@
             <h2 id="story-modal-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight" style="font-family: 'Lobster', cursive; letter-spacing: 0.4px;">
               FAZZ CELESTIA
             </h2>
-			<span class="text-[11px] font-semibold tracking-widest text-amber-300/85"><i>Dedicated to My Beloved Son</i></span>
+            <span class="text-[11px] font-semibold tracking-widest text-amber-300/85"><i>Dedicated to My Beloved Son</i></span>
           </div>
         </div>
         <button id="close-story-btn"
@@ -810,7 +1232,6 @@
         </button>
       </div>
 
-      <!-- Isi Narasi -->
       <div class="px-6 sm:px-9 py-6 overflow-y-auto story-scroll space-y-4 text-slate-200/95 text-[15px] sm:text-base leading-[1.85] font-story">
         <p>
           Ada kehilangan yang tak pernah benar-benar selesai, meskipun kalender terus menggugurkan lembar demi lembar waktunya. Ada kerinduan yang tak mengenal jarak, bahkan ketika semesta telah membentangkan batas antara yang masih bernapas dan mereka yang telah bersemayam dalam keabadian.
@@ -841,7 +1262,7 @@
         </p>
 
         <p>
-          Ia adalah sebuah semesta kecil yang dibangun dari sesuatu yang tidak dapat diukur oleh algoritma: <span class="text-amber-200">cinta, pengabdian, dan kerinduan seorang ayah kepada putra tercintanya.</span>
+          Ia adalah sebuah semesta kecil yang dibangun dari sesuatu yang tidak dapat diukur oleh algoritma: <span class="text-amber-200">cinta, ketulusan, dan kerinduan seorang ayah kepada putra tercintanya.</span>
         </p>
 
         <p>
@@ -870,7 +1291,7 @@
         </p>
 
         <p>
-          Dan ada seorang putra yang, meskipun telah meninggalkan dunia fana, tetap memiliki tempat yang tak tergantikan dalam semesta batinnya.
+          Dan ada seorang putra yang, meskipun telah meninggalkan dunia fana, tetap memiliki tempat yang tak tergantikan di dalam semesta batinnya.
         </p>
 
         <p>
@@ -881,7 +1302,6 @@
           Jika kelak karya ini menemukan manfaatnya bagi banyak orang, biarlah setiap manfaat itu menjadi bagian dari doa yang terus mengalir. Semoga Allah menerima setiap niat baik, melimpahkan rahmat-Nya kepada putra tercinta yang telah mendahului, dan mempertemukannya kembali dalam keabadian yang dijanjikan-Nya.
         </p>
 
-        <!-- Penutup / Epigraf -->
         <div class="mt-6 pt-5 border-t border-slate-800/90 text-center space-y-2">
           <div class="text-lg font-bold tracking-widest text-emerald-300" style="font-family: 'Lobster', cursive;">
             FAZZ CELESTIA
@@ -895,7 +1315,6 @@
         </div>
       </div>
 
-      <!-- Footer Modal Kisah -->
       <div class="px-6 sm:px-8 py-4 border-t border-slate-800/80 bg-slate-900/70 flex items-center justify-between shrink-0">
         <span class="text-xs text-slate-400">#Al-Fatihah untuk putra tercinta <strong>Fasawwa Ahmadi Aqna</strong></span>
         <button id="done-story-btn"
@@ -915,7 +1334,7 @@
        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
     <div id="modal-backdrop" class="fixed inset-0" aria-hidden="true"></div>
 
-    <div class="modal-panel relative z-10 w-full max-w-xl rounded-2xl bg-slate-900/95 border border-sky-400/25 p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div class="modal-panel relative z-10 w-full max-w-2xl rounded-2xl bg-slate-900/95 border border-sky-400/25 p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-4">
         <div class="flex items-center gap-3.5">
           <div id="modal-icon-box" class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
@@ -1087,67 +1506,142 @@
         <div id="agro-recommendation" class="rounded-lg bg-teal-500/10 border border-teal-400/30 p-3.5 text-xs sm:text-sm text-teal-100 leading-relaxed"></div>
       </div>
 
-      <!-- 6. Antarmuka Interaktif Music Player -->
-      <div id="music-interactive" class="hidden mt-5 rounded-xl bg-slate-950/70 border border-pink-400/20 p-4 space-y-4">
-        <div class="flex items-center gap-3">
-          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-pink-500/30 to-fuchsia-500/20 border border-pink-400/40 flex items-center justify-center shrink-0">
-            <i data-lucide="music" class="w-6 h-6 text-pink-200"></i>
+      <!-- ================= 6. PRO MUSIC PLAYER (DARI MUSICS.HTML) ================= -->
+      <div id="music-interactive" class="hidden mt-5 rounded-xl bg-slate-950/75 border border-pink-400/25 p-4">
+        <div class="mp-shell" id="mpShell" data-mp-theme="midnight">
+          <div class="mp-top-bar">
+            <div class="mp-pill-group" role="group" aria-label="Tema Aksen Player">
+              <button type="button" class="mp-pill-btn active" data-mp-theme-val="midnight">Pink</button>
+              <button type="button" class="mp-pill-btn" data-mp-theme-val="aurora">Aurora</button>
+              <button type="button" class="mp-pill-btn" data-mp-theme-val="vinyl">Vinyl</button>
+              <button type="button" class="mp-pill-btn" data-mp-theme-val="sky">Sky</button>
+            </div>
+            <button type="button" class="mp-btn mp-btn-accent" id="mpAddFilesBtn">+ Tambah Musik</button>
+            <input type="file" id="mpFileInput" accept="audio/*" multiple hidden />
           </div>
-          <div class="min-w-0 flex-1">
-            <p id="music-now-title" class="text-sm font-bold text-white truncate">Pilih track untuk diputar</p>
-            <p id="music-now-sub" class="text-xs text-slate-400 truncate">Belum ada track aktif</p>
+
+          <div class="flex items-center gap-3.5">
+            <div class="mp-cover" id="mpCoverArt">♫</div>
+            <div class="min-w-0 flex-1">
+              <span id="mpStatusBadge" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200 border border-pink-400/30 mb-1">
+                Siap Memutar
+              </span>
+              <h4 id="mpTrackTitle" class="text-sm sm:text-base font-bold text-white truncate">Belum ada lagu dipilih</h4>
+              <p id="mpTrackArtist" class="text-xs text-slate-400 truncate">Muat file audio lokal atau pilih murottal</p>
+              <p id="mpTrackAlbum" class="text-[11px] text-slate-400/90 truncate"></p>
+            </div>
           </div>
-          <span id="music-status" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25 shrink-0">Idle</span>
-        </div>
 
-        <div class="space-y-1">
-          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-            <div id="music-progress-bar" class="h-full bg-gradient-to-r from-pink-400 to-fuchsia-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Visualizer</span>
+              <div class="mp-pill-group" role="group" aria-label="Mode Visualizer">
+                <button type="button" class="mp-pill-btn active" data-mp-viz="bars">Bars</button>
+                <button type="button" class="mp-pill-btn" data-mp-viz="waveform">Wave</button>
+                <button type="button" class="mp-pill-btn" data-mp-viz="circular">Circle</button>
+              </div>
+            </div>
+            <canvas id="mpVisualizer" width="600" height="88"></canvas>
           </div>
-          <div class="flex items-center justify-between text-[10px] text-slate-400">
-            <span id="music-time-current">0:00</span>
-            <span id="music-time-duration">0:00</span>
+
+          <div class="space-y-1">
+            <input type="range" id="mpSeekBar" class="mp-range mp-seek" min="0" max="100" value="0" step="0.1" />
+            <div class="flex justify-between text-[11px] text-slate-400 tabular-nums">
+              <span id="mpCurrentTime">00:00</span>
+              <span id="mpTotalTime">00:00</span>
+            </div>
           </div>
-        </div>
 
-        <div class="flex items-center justify-center gap-3">
-          <button id="music-prev-btn" type="button" aria-label="Track sebelumnya"
-                  class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">
-            <i data-lucide="skip-back" class="w-4 h-4"></i>
-          </button>
-          <button id="music-play-btn" type="button" aria-label="Putar atau jeda"
-                  class="w-12 h-12 rounded-full bg-pink-500 hover:bg-pink-400 text-slate-950 flex items-center justify-center transition-colors cursor-pointer shadow-lg shadow-pink-500/30">
-            <i id="music-play-icon" data-lucide="play" class="w-5 h-5"></i>
-          </button>
-          <button id="music-next-btn" type="button" aria-label="Track berikutnya"
-                  class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">
-            <i data-lucide="skip-forward" class="w-4 h-4"></i>
-          </button>
-        </div>
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="mp-icon-btn" id="mpShuffleBtn" title="Acak (Shuffle)">⇄</button>
+              <button type="button" class="mp-icon-btn" id="mpPrevBtn" title="Sebelumnya">⏮</button>
+              <button type="button" class="mp-icon-btn mp-play-btn" id="mpPlayBtn" title="Putar / Jeda">▶</button>
+              <button type="button" class="mp-icon-btn" id="mpNextBtn" title="Berikutnya">⏭</button>
+              <button type="button" class="mp-icon-btn" id="mpRepeatBtn" title="Ulangi (Repeat)">🔁</button>
+            </div>
 
-        <div class="rounded-lg bg-slate-900/70 border border-slate-800 p-3">
-          <label for="music-file-input"
-                 class="flex flex-col items-center justify-center gap-1 py-3 px-3 rounded-lg border-2 border-dashed border-pink-400/30 hover:border-pink-400/60 bg-slate-950/40 cursor-pointer transition-colors">
-            <i data-lucide="upload" class="w-5 h-5 text-pink-300"></i>
-            <span class="text-xs font-semibold text-pink-200">Tambah lagu dari perangkat</span>
-            <span class="text-[10px] text-slate-400">Klik atau tarik file audio (MP3, WAV, M4A, OGG)</span>
-          </label>
-          <input id="music-file-input" type="file" accept="audio/*" multiple class="hidden" />
-          <p id="music-upload-hint" class="text-[10px] text-slate-400 text-center mt-1.5">File hanya disimpan di sesi ini (tidak diunggah).</p>
-        </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="mp-sleep-box" id="mpSleepBox" title="Sleep Timer">
+                <span>🌙</span>
+                <select id="mpSleepSelect" class="mp-sleep-select" aria-label="Sleep Timer">
+                  <option value="off">Sleep: Off</option>
+                  <option value="15">15 Menit</option>
+                  <option value="30">30 Menit</option>
+                  <option value="60">60 Menit</option>
+                  <option value="end">Akhir Lagu</option>
+                </select>
+                <span id="mpSleepCountdown" class="font-bold tabular-nums"></span>
+                <button type="button" id="mpSleepCancelBtn" class="hidden text-[11px] font-bold px-1 cursor-pointer" title="Batalkan Sleep Timer">✕</button>
+              </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Playlist</h4>
-            <button id="music-clear-local-btn" type="button"
-                    class="text-[10px] font-semibold text-slate-400 hover:text-pink-300 transition-colors cursor-pointer hidden">
-              Hapus file lokal
-            </button>
+              <div class="flex items-center gap-1.5 text-xs text-slate-300">
+                <span>🔊</span>
+                <input type="range" id="mpVolumeBar" class="mp-range mp-vol" min="0" max="1" step="0.01" value="0.85" />
+              </div>
+            </div>
           </div>
-          <div id="music-playlist" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
-        </div>
 
-        <audio id="music-audio" preload="metadata"></audio>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Lirik Tersinkronisasi (LRC)</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="mp-btn" id="mpLoadLrcBtn" disabled>Muat .LRC</button>
+                <button type="button" class="mp-btn" id="mpEditLrcBtn" disabled>Edit LRC</button>
+                <input type="file" id="mpLrcFileInput" accept=".lrc,text/plain" hidden />
+              </div>
+            </div>
+            <div class="mp-lyrics-box" id="mpLyricsBox">
+              <div class="text-center text-xs text-slate-400 py-3">
+                Pilih lagu lalu muat file <strong>.lrc</strong> atau klik <strong>Edit LRC</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Equalizer (5-Band)</span>
+              <div class="flex items-center gap-1.5">
+                <select id="mpPresetSelect" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-semibold text-slate-200 cursor-pointer">
+                  <option value="flat">Preset: Flat</option>
+                  <option value="bass">Bass Boost</option>
+                  <option value="vocal">Vocal Clarity</option>
+                  <option value="treble">Treble Crisp</option>
+                  <option value="electronic">Electronic</option>
+                </select>
+                <button type="button" class="mp-btn" id="mpResetEqBtn">Reset</button>
+              </div>
+            </div>
+            <div class="mp-eq-grid" id="mpEqGrid"></div>
+          </div>
+
+          <div class="space-y-2 pt-1 border-t border-slate-800/90">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-200">Playlist (<span id="mpTrackCount">0</span> lagu)</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" class="mp-btn" id="mpExportJsonBtn">⬇ Ekspor JSON</button>
+                <button type="button" class="mp-btn" id="mpImportJsonBtn">⬆ Impor JSON</button>
+                <button type="button" class="mp-btn" id="mpClearListBtn">Bersihkan</button>
+                <input type="file" id="mpJsonFileInput" accept=".json,application/json" hidden />
+              </div>
+            </div>
+
+            <div class="relative flex items-center">
+              <input type="search" id="mpSearchInput"
+                     placeholder="Cari judul, artis, atau album..."
+                     class="w-full px-3 py-1.5 pr-8 rounded-lg bg-slate-900 border border-slate-700/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-400" />
+              <button type="button" id="mpSearchClearBtn" class="hidden absolute right-2 text-xs text-slate-400 hover:text-white cursor-pointer">✕</button>
+            </div>
+
+            <div class="mp-drop-zone" id="mpDropZone">
+              Seret &amp; lepas file audio (MP3, WAV, OGG, FLAC) — otomatis tersimpan di IndexedDB browser
+            </div>
+
+            <ul class="mp-playlist" id="mpPlaylistList"></ul>
+          </div>
+
+          <audio id="mpAudioEl" crossorigin="anonymous"></audio>
+        </div>
       </div>
 
       <div id="standard-features-box" class="mt-5">
@@ -1173,6 +1667,59 @@
       </div>
     </div>
   </div>
+
+  <!-- Sub-Modal Edit Metadata Lagu -->
+  <div class="mp-submodal" id="mpEditModal" role="dialog" aria-modal="true" aria-labelledby="mpEditModalTitle">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="mpEditModalTitle" class="text-base font-bold text-white">Edit Metadata Lagu</h3>
+        <button type="button" id="mpCloseEditBtn" class="mp-mini-btn">✕</button>
+      </div>
+      <form id="mpEditMetaForm" class="space-y-3">
+        <div>
+          <label for="mpEditTitleInput" class="block text-xs font-semibold text-slate-400 mb-1">Judul Lagu</label>
+          <input type="text" id="mpEditTitleInput" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white" />
+        </div>
+        <div>
+          <label for="mpEditArtistInput" class="block text-xs font-semibold text-slate-400 mb-1">Artis</label>
+          <input type="text" id="mpEditArtistInput" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white" />
+        </div>
+        <div>
+          <label for="mpEditAlbumInput" class="block text-xs font-semibold text-slate-400 mb-1">Album</label>
+          <input type="text" id="mpEditAlbumInput" placeholder="Opsional" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="mpCancelEditBtn" class="mp-btn">Batal</button>
+          <button type="submit" class="mp-btn mp-btn-accent">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sub-Modal Edit Lirik LRC -->
+  <div class="mp-submodal" id="mpLrcModal" role="dialog" aria-modal="true" aria-labelledby="mpLrcModalTitle">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="mpLrcModalTitle" class="text-base font-bold text-white">Edit Lirik LRC</h3>
+        <button type="button" id="mpCloseLrcBtn" class="mp-mini-btn">✕</button>
+      </div>
+      <form id="mpEditLrcForm" class="space-y-3">
+        <div>
+          <label for="mpLrcTextarea" class="block text-xs font-semibold text-slate-400 mb-1">Format LRC ([mm:ss.xx] Lirik)</label>
+          <textarea id="mpLrcTextarea"
+                    rows="7"
+                    placeholder="[00:05.00] Baris pertama lirik&#10;[00:11.25] Baris kedua lirik"
+                    class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-white"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="mpCancelLrcBtn" class="mp-btn">Batal</button>
+          <button type="submit" class="mp-btn mp-btn-accent">Simpan Lirik</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="mp-toast" id="mpToast"></div>
 
   <script>
     lucide.createIcons();
@@ -1237,31 +1784,40 @@
     }
 
     function buildOrbitPlanets() {
-      const { ring1Radius, ring2Radius, isMobile } = computeOrbitRadii();
-      orbitSystem.style.setProperty('--ring-1-diameter', (ring1Radius * 2) + 'px');
-      orbitSystem.style.setProperty('--ring-2-diameter', (ring2Radius * 2) + 'px');
-      const neededHeight = ring2Radius * 2 + (isMobile ? 40 : 100);
-      orbitSystem.style.minHeight = neededHeight + 'px';
-      orbitInner.innerHTML = '';
-      const ring1Menus = orbitMenus.filter(m => m.ring === 1);
-      const ring2Menus = orbitMenus.filter(m => m.ring === 2);
+	  const { ring1Radius, ring2Radius, isMobile } = computeOrbitRadii();
+	  orbitSystem.style.setProperty('--ring-1-diameter', (ring1Radius * 2) + 'px');
+	  orbitSystem.style.setProperty('--ring-2-diameter', (ring2Radius * 2) + 'px');
+	  const neededHeight = ring2Radius * 2 + (isMobile ? 40 : 100);
+	  orbitSystem.style.minHeight = neededHeight + 'px';
 
-      ring1Menus.forEach((menu, i) => {
-        const angle = (i / ring1Menus.length) * 2 * Math.PI - Math.PI / 2;
-        const x = ring1Radius * Math.cos(angle);
-        const y = ring1Radius * Math.sin(angle);
-        createPlanet(menu, x, y);
-      });
+	  // Reset animasi spinner agar fase 0deg sinkron dengan planet baru
+	  const spinner = document.getElementById('orbitSpinner');
+	  if (spinner) {
+		spinner.style.animation = 'none';
+		void spinner.offsetWidth;
+		spinner.style.animation = '';
+	  }
 
-      ring2Menus.forEach((menu, i) => {
-        const angle = (i / ring2Menus.length) * 2 * Math.PI - Math.PI / 2 + (Math.PI / ring2Menus.length);
-        const x = ring2Radius * Math.cos(angle);
-        const y = ring2Radius * Math.sin(angle);
-        createPlanet(menu, x, y);
-      });
+	  orbitInner.innerHTML = '';
+	  const ring1Menus = orbitMenus.filter(m => m.ring === 1);
+	  const ring2Menus = orbitMenus.filter(m => m.ring === 2);
 
-      lucide.createIcons();
-    }
+	  ring1Menus.forEach((menu, i) => {
+		const angle = (i / ring1Menus.length) * 2 * Math.PI - Math.PI / 2;
+		const x = ring1Radius * Math.cos(angle);
+		const y = ring1Radius * Math.sin(angle);
+		createPlanet(menu, x, y);
+	  });
+
+	  ring2Menus.forEach((menu, i) => {
+		const angle = (i / ring2Menus.length) * 2 * Math.PI - Math.PI / 2 + (Math.PI / ring2Menus.length);
+		const x = ring2Radius * Math.cos(angle);
+		const y = ring2Radius * Math.sin(angle);
+		createPlanet(menu, x, y);
+	  });
+
+	  lucide.createIcons();
+	}
 
     function createPlanet(menu, x, y) {
       const wrapper = document.createElement('div');
@@ -1558,279 +2114,7 @@
       }
     }
 
-    /* --- State & Render Music Player --- */
-    const musicTracksBuiltin = [
-      { title: 'Surah Ar-Rahman', sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/55.mp3', isLocal: false },
-      { title: 'Surah Yasin',     sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/36.mp3', isLocal: false },
-      { title: 'Surah Al-Mulk',   sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/67.mp3', isLocal: false },
-      { title: 'Surah Al-Ikhlas', sub: 'Murottal · Mishary Alafasy', src: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/112.mp3', isLocal: false }
-    ];
-
-    let musicLocalTracks = [];
-    let musicIndex = 0;
-    let musicPlaying = false;
-
-    const musicAudio = document.getElementById('music-audio');
-    const musicFileInput = document.getElementById('music-file-input');
-    const musicClearLocalBtn = document.getElementById('music-clear-local-btn');
-
-    function getMusicTracks() {
-      return [...musicTracksBuiltin, ...musicLocalTracks];
-    }
-
-    function formatTime(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return '0:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${String(s).padStart(2, '0')}`;
-    }
-
-    function formatFileSize(bytes) {
-      if (!Number.isFinite(bytes) || bytes <= 0) return '';
-      const kb = bytes / 1024;
-      if (kb < 1024) return `${kb.toFixed(0)} KB`;
-      return `${(kb / 1024).toFixed(1)} MB`;
-    }
-
-    function renderMusicUI() {
-      const playlistEl = document.getElementById('music-playlist');
-      const nowTitle = document.getElementById('music-now-title');
-      const nowSub = document.getElementById('music-now-sub');
-      const statusEl = document.getElementById('music-status');
-      const playIcon = document.getElementById('music-play-icon');
-      const clearBtn = document.getElementById('music-clear-local-btn');
-      const hintEl = document.getElementById('music-upload-hint');
-
-      if (!playlistEl) return;
-      const tracks = getMusicTracks();
-      playlistEl.innerHTML = '';
-
-      if (clearBtn) {
-        if (musicLocalTracks.length > 0) clearBtn.classList.remove('hidden');
-        else clearBtn.classList.add('hidden');
-      }
-      if (hintEl) {
-        hintEl.textContent = musicLocalTracks.length > 0
-          ? `${musicLocalTracks.length} file lokal ditambahkan (sesi ini saja).`
-          : 'File hanya disimpan di sesi ini (tidak diunggah).';
-      }
-
-      tracks.forEach((track, i) => {
-        const active = i === musicIndex;
-        const isLocal = track.isLocal;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = active
-          ? 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-pink-500/15 border border-pink-400/40 text-left transition-colors cursor-pointer'
-          : 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-pink-400/35 text-left transition-colors cursor-pointer';
-
-        const sizeLabel = isLocal && track.size ? formatFileSize(track.size) : '';
-        const badge = isLocal
-          ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 shrink-0">LOKAL</span>`
-          : `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30 shrink-0">MUROTTAL</span>`;
-
-        btn.innerHTML = `
-          <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${active ? 'bg-pink-500/30 text-pink-200' : 'bg-slate-800 text-slate-400'}">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block text-xs font-bold text-white truncate">${track.title}</span>
-            <span class="block text-[10px] text-slate-400 truncate">${track.sub}${sizeLabel ? ' · ' + sizeLabel : ''}</span>
-          </span>
-          ${badge}
-        `;
-        btn.addEventListener('click', () => {
-          musicIndex = i;
-          loadMusicTrack(true);
-        });
-        playlistEl.appendChild(btn);
-      });
-
-      const current = tracks[musicIndex];
-      if (nowTitle) nowTitle.textContent = current ? current.title : 'Pilih track untuk diputar';
-      if (nowSub) nowSub.textContent = current ? current.sub : 'Belum ada track aktif';
-      if (statusEl) {
-        if (musicPlaying) {
-          statusEl.textContent = 'Playing';
-          statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 shrink-0';
-        } else {
-          statusEl.textContent = current ? 'Paused' : 'Idle';
-          statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25 shrink-0';
-        }
-      }
-      if (playIcon) {
-        playIcon.setAttribute('data-lucide', musicPlaying ? 'pause' : 'play');
-      }
-      lucide.createIcons();
-    }
-
-    function loadMusicTrack(autoPlay) {
-      const tracks = getMusicTracks();
-      const track = tracks[musicIndex];
-      if (!track || !musicAudio) return;
-      if (musicAudio.dataset.objectUrl === '1' && musicAudio.src) {
-        URL.revokeObjectURL(musicAudio.src);
-      }
-      musicAudio.src = track.src;
-      musicAudio.dataset.objectUrl = track.isLocal ? '1' : '0';
-      musicAudio.load();
-      if (autoPlay) {
-        musicAudio.play().then(() => {
-          musicPlaying = true;
-          renderMusicUI();
-        }).catch(() => {
-          musicPlaying = false;
-          renderMusicUI();
-        });
-      } else {
-        musicPlaying = false;
-        renderMusicUI();
-      }
-    }
-
-    function toggleMusicPlay() {
-      if (!musicAudio) return;
-      const tracks = getMusicTracks();
-      if (!tracks.length) return;
-
-      if (!musicAudio.src) {
-        loadMusicTrack(true);
-        return;
-      }
-      if (musicAudio.paused) {
-        musicAudio.play().then(() => {
-          musicPlaying = true;
-          renderMusicUI();
-        }).catch(() => {});
-      } else {
-        musicAudio.pause();
-        musicPlaying = false;
-        renderMusicUI();
-      }
-    }
-
-    function handleMusicFiles(fileList) {
-      if (!fileList || fileList.length === 0) return;
-      const added = [];
-
-      Array.from(fileList).forEach((file) => {
-        if (!file.type.startsWith('audio/')) return;
-        if (file.size > 50 * 1024 * 1024) return;
-        const url = URL.createObjectURL(file);
-        const baseName = file.name.replace(/\.[^.]+$/, '');
-        added.push({
-          title: baseName,
-          sub: file.type.replace('audio/', '').toUpperCase(),
-          src: url,
-          isLocal: true,
-          size: file.size
-        });
-      });
-
-      if (added.length === 0) return;
-
-      musicLocalTracks = [...musicLocalTracks, ...added];
-      musicIndex = musicTracksBuiltin.length + musicLocalTracks.length - added.length;
-      loadMusicTrack(true);
-    }
-
-    if (musicFileInput) {
-      musicFileInput.addEventListener('change', (e) => {
-        handleMusicFiles(e.target.files);
-        e.target.value = '';
-      });
-    }
-
-    const uploadLabel = document.querySelector('label[for="music-file-input"]');
-    if (uploadLabel) {
-      ['dragenter', 'dragover'].forEach(evt => {
-        uploadLabel.addEventListener(evt, (e) => {
-          e.preventDefault();
-          uploadLabel.classList.add('border-pink-400/80', 'bg-pink-500/10');
-        });
-      });
-      ['dragleave', 'drop'].forEach(evt => {
-        uploadLabel.addEventListener(evt, (e) => {
-          e.preventDefault();
-          uploadLabel.classList.remove('border-pink-400/80', 'bg-pink-500/10');
-        });
-      });
-      uploadLabel.addEventListener('drop', (e) => {
-        e.preventDefault();
-        handleMusicFiles(e.dataTransfer.files);
-      });
-    }
-
-    if (musicClearLocalBtn) {
-      musicClearLocalBtn.addEventListener('click', () => {
-        musicLocalTracks.forEach(t => { if (t.src) URL.revokeObjectURL(t.src); });
-        musicLocalTracks = [];
-        const total = getMusicTracks().length;
-        if (musicIndex >= total) musicIndex = 0;
-        if (musicAudio && musicAudio.dataset.objectUrl === '1') {
-          musicAudio.pause();
-          musicAudio.removeAttribute('src');
-          musicAudio.load();
-          musicPlaying = false;
-        }
-        renderMusicUI();
-      });
-    }
-
-    if (musicAudio) {
-      musicAudio.addEventListener('timeupdate', () => {
-        const cur = document.getElementById('music-time-current');
-        const dur = document.getElementById('music-time-duration');
-        const bar = document.getElementById('music-progress-bar');
-        if (cur) cur.textContent = formatTime(musicAudio.currentTime);
-        if (dur) dur.textContent = formatTime(musicAudio.duration);
-        if (bar) {
-          const pct = musicAudio.duration > 0 ? (musicAudio.currentTime / musicAudio.duration) * 100 : 0;
-          bar.style.width = pct + '%';
-        }
-      });
-      musicAudio.addEventListener('loadedmetadata', () => {
-        const dur = document.getElementById('music-time-duration');
-        if (dur) dur.textContent = formatTime(musicAudio.duration);
-      });
-      musicAudio.addEventListener('ended', () => {
-        const tracks = getMusicTracks();
-        musicIndex = (musicIndex + 1) % tracks.length;
-        loadMusicTrack(true);
-      });
-      musicAudio.addEventListener('play', () => { musicPlaying = true; renderMusicUI(); });
-      musicAudio.addEventListener('pause', () => { musicPlaying = false; renderMusicUI(); });
-    }
-
-    document.getElementById('music-play-btn').addEventListener('click', toggleMusicPlay);
-    document.getElementById('music-prev-btn').addEventListener('click', () => {
-      const tracks = getMusicTracks();
-      musicIndex = (musicIndex - 1 + tracks.length) % tracks.length;
-      loadMusicTrack(musicPlaying);
-    });
-    document.getElementById('music-next-btn').addEventListener('click', () => {
-      const tracks = getMusicTracks();
-      musicIndex = (musicIndex + 1) % tracks.length;
-      loadMusicTrack(musicPlaying);
-    });
-
-    renderMusicUI();
-
-    const menuData = {
-      'smartquranic': { code: 'Menu 01', title: 'Fazz Smart Quranic', icon: 'book-open-check', desc: 'Baca Al-Qur\'an dengan tampilan nyaman, terjemahan, telaah sastratika, serta pencarian ayat berdasarkan topik atau kata kunci.', features: ['Pencarian ayat dan surat secara instan','Tampilan terjemahan dan catatan tafsir ringkas','Penanda ayat terakhir dibaca (bookmark)'] },
-      'khatam-bareng': { code: 'Menu 02', title: 'Khatam Bareng', icon: 'users', desc: 'Kelola target khatam bersama kelompok atau keluarga dengan pembagian juz dan pemantauan progres harian.', features: ['Pembagian juz otomatis untuk peserta','Indikator persentase penyelesaian khatam','Pengingat giliran tilawah harian'] },
-      'belajar-faroid': { code: 'Menu 03', title: 'Belajar Faroid', icon: 'scale', desc: 'Pelajari dasar-dasar ilmu waris Islam beserta contoh kasus dan simulasi pembagian porsi ahli waris.', features: ['Materi pengenalan ahli waris dan ashobah','Simulasi pembagian harta waris terstruktur','Ringkasan aturan dan pengecualian umum'] },
-      'belajar-huruf-hijaiyah': { code: 'Menu 04', title: 'Belajar Huruf Hijaiyah', icon: 'languages', desc: 'Kenali huruf hijaiyah dari awal, perubahan bentuk di awal/tengah/akhir kata, harakat, hingga latihan makhraj.', features: ['Kartu huruf hijaiyah lengkap dengan harakat','Contoh bentuk sambung huruf dalam kata','Kuis pengenalan huruf interaktif'] },
-      'belajar-sholat': { code: 'Menu 05', title: 'Belajar Sholat', icon: 'moon-star', desc: 'Panduan langkah demi langkah gerakan, bacaan sholat, syarat sah, dan rukun sholat wajib maupun sunnah.', features: ['Urutan gerakan dan bacaan tiap rakaat','Panduan doa setelah sholat dan dzikir','Catatan sunnah dan hal yang membatalkan'] },
-      'tahfidz-digital': { code: 'Menu 06', title: 'Tahfidz Digital', icon: 'award', desc: 'Catat setoran hafalan baru, jadwal muraja\'ah rutin, dan pantau perkembangan hafalan per surat atau per ayat.', features: ['Log setoran hafalan dan jadwal muraja\'ah','Rekap capaian per juz dan surat','Catatan evaluasi kualitas hafalan'] },
-      'fazz-messenger': { code: 'Menu 07', title: 'Fazz Messenger', icon: 'message-circle', desc: 'Ruang percakapan untuk koordinasi cepat, diskusi kelompok dan berbagi pembaruan dalam komunitas Fazz Celestia.', features: ['Ruang obrolan langsung dan grup diskusi','Penanda pesan penting dan pengumuman', 'Ngobrol dengan Fazz AI Assistant','Tampilan ringkas dan responsif'] },
-      'fazz-agroclimate': { code: 'Menu 08', title: 'Fazz AgroClimate', icon: 'sprout', desc: 'Pantau informasi cuaca, suhu, curah hujan, dan rekomendasi agrikultur berbasis kondisi iklim sekitar.', features: ['Ringkasan kondisi cuaca dan kelembapan','Prakiraan jangka pendek untuk aktivitas tanam','Cek penyakit tanaman dengan Dokter AI'] },
-      'music-player': { code: 'Menu 09', title: 'Music Player', icon: 'music', desc: 'Putar murottal Al-Qur\'an pilihan atau nada relaksasi untuk menemani tilawah dan muhasabah.', features: []},
-      'kisah-nabi': { code: 'Menu 10', title: 'Kisah Para Nabi', icon: 'users', desc: 'Jelajahi perjalanan penuh makna para nabi—dari kesabaran, keberanian, hingga rasa syukur—dalam cerita yang mudah dipahami segala usia.', features: []},
-      'raport-tk': { code: 'Menu 11', title: 'Raport TK/PAUD', icon: 'graduation-cap', desc: 'Raport TK/PAUD adalah fitur smart report yang dirancang untuk membantu pendidik menyusun narasi capaian perkembangan peserta didik secara lebih cepat, rapi, dan personal dengan dukungan Gemini AI. Melalui fitur ini, guru dapat mengolah catatan observasi harian, kegiatan belajar, maupun poin perkembangan anak menjadi narasi laporan yang terstruktur, hangat, dan mudah dipahami oleh orang tua.', features: []}
-    };
-
+    /* ================= ELEMEN MODAL UTAMA (DIDEKLARASIKAN DI AWAL) ================= */
     const modal = document.getElementById('menu-modal');
     const modalBackdrop = document.getElementById('modal-backdrop');
     const closeModalBtn = document.getElementById('close-modal-btn');
@@ -1846,6 +2130,1426 @@
     const standardBox = document.getElementById('standard-features-box');
 
     let activeKey = null;
+
+    /* ================= PRO MUSIC PLAYER LOGIC (DARI MUSICS.HTML) ================= */
+    const MP_DB_NAME = "FazzCelestiaMusicDB";
+    const MP_DB_VERSION = 1;
+    const MP_STORE_TRACKS = "tracks";
+    const MP_ORDER_KEY = "fc_music_playlist_order_v1";
+    const MP_EQ_KEY = "fc_music_eq_v1";
+    const MP_VOL_KEY = "fc_music_volume_v1";
+    const MP_THEME_KEY = "fc_music_theme_v1";
+    const MP_VIZ_KEY = "fc_music_viz_mode_v1";
+
+    const MP_EQ_BANDS = [
+      { freq: 60, label: "60Hz" },
+      { freq: 230, label: "230Hz" },
+      { freq: 910, label: "910Hz" },
+      { freq: 3600, label: "3.6kHz" },
+      { freq: 14000, label: "14kHz" }
+    ];
+
+    const MP_PRESETS = {
+      flat: [0, 0, 0, 0, 0],
+      bass: [8, 5.5, 1.5, -1, -1.5],
+      vocal: [-2, 1.5, 5, 4, 1],
+      treble: [-2, -1, 1, 5, 8],
+      electronic: [6.5, 4, 0, 4.5, 6.5]
+    };
+
+    const MP_THEME_COLORS = {
+      midnight: { c1: "#ec4899", c2: "#a855f7" },
+      aurora:   { c1: "#10b981", c2: "#2dd4bf" },
+      vinyl:    { c1: "#f59e0b", c2: "#f97316" },
+      sky:      { c1: "#38bdf8", c2: "#818cf8" }
+    };
+
+    const mpState = {
+      playlist: [],
+      currentIndex: -1,
+      isPlaying: false,
+      isShuffle: false,
+      repeatMode: "off",
+      eqGains: [0, 0, 0, 0, 0],
+      searchQuery: "",
+      editingTrackId: null,
+      parsedLyrics: [],
+      activeLyricIdx: -1,
+      vizMode: "bars",
+      theme: "midnight",
+      sleepMode: "off",
+      sleepRemainingSec: 0
+    };
+
+    const mpShell = document.getElementById("mpShell");
+    const mpAudio = document.getElementById("mpAudioEl");
+    const mpFileInput = document.getElementById("mpFileInput");
+    const mpAddFilesBtn = document.getElementById("mpAddFilesBtn");
+    const mpDropZone = document.getElementById("mpDropZone");
+    const mpPlaylistList = document.getElementById("mpPlaylistList");
+    const mpTrackCount = document.getElementById("mpTrackCount");
+    const mpClearListBtn = document.getElementById("mpClearListBtn");
+    const mpSearchInput = document.getElementById("mpSearchInput");
+    const mpSearchClearBtn = document.getElementById("mpSearchClearBtn");
+
+    const mpExportJsonBtn = document.getElementById("mpExportJsonBtn");
+    const mpImportJsonBtn = document.getElementById("mpImportJsonBtn");
+    const mpJsonFileInput = document.getElementById("mpJsonFileInput");
+
+    const mpLoadLrcBtn = document.getElementById("mpLoadLrcBtn");
+    const mpEditLrcBtn = document.getElementById("mpEditLrcBtn");
+    const mpLrcFileInput = document.getElementById("mpLrcFileInput");
+    const mpLyricsBox = document.getElementById("mpLyricsBox");
+
+    const mpSleepBox = document.getElementById("mpSleepBox");
+    const mpSleepSelect = document.getElementById("mpSleepSelect");
+    const mpSleepCountdown = document.getElementById("mpSleepCountdown");
+    const mpSleepCancelBtn = document.getElementById("mpSleepCancelBtn");
+
+    const mpCoverArt = document.getElementById("mpCoverArt");
+    const mpStatusBadge = document.getElementById("mpStatusBadge");
+    const mpTrackTitle = document.getElementById("mpTrackTitle");
+    const mpTrackArtist = document.getElementById("mpTrackArtist");
+    const mpTrackAlbum = document.getElementById("mpTrackAlbum");
+
+    const mpPlayBtn = document.getElementById("mpPlayBtn");
+    const mpPrevBtn = document.getElementById("mpPrevBtn");
+    const mpNextBtn = document.getElementById("mpNextBtn");
+    const mpShuffleBtn = document.getElementById("mpShuffleBtn");
+    const mpRepeatBtn = document.getElementById("mpRepeatBtn");
+    const mpSeekBar = document.getElementById("mpSeekBar");
+    const mpVolumeBar = document.getElementById("mpVolumeBar");
+    const mpCurrentTimeEl = document.getElementById("mpCurrentTime");
+    const mpTotalTimeEl = document.getElementById("mpTotalTime");
+
+    const mpEqGrid = document.getElementById("mpEqGrid");
+    const mpPresetSelect = document.getElementById("mpPresetSelect");
+    const mpResetEqBtn = document.getElementById("mpResetEqBtn");
+    const mpCanvas = document.getElementById("mpVisualizer");
+    const mpCtx2d = mpCanvas.getContext("2d");
+
+    const mpEditModal = document.getElementById("mpEditModal");
+    const mpEditMetaForm = document.getElementById("mpEditMetaForm");
+    const mpEditTitleInput = document.getElementById("mpEditTitleInput");
+    const mpEditArtistInput = document.getElementById("mpEditArtistInput");
+    const mpEditAlbumInput = document.getElementById("mpEditAlbumInput");
+    const mpCloseEditBtn = document.getElementById("mpCloseEditBtn");
+    const mpCancelEditBtn = document.getElementById("mpCancelEditBtn");
+
+    const mpLrcModal = document.getElementById("mpLrcModal");
+    const mpEditLrcForm = document.getElementById("mpEditLrcForm");
+    const mpLrcTextarea = document.getElementById("mpLrcTextarea");
+    const mpCloseLrcBtn = document.getElementById("mpCloseLrcBtn");
+    const mpCancelLrcBtn = document.getElementById("mpCancelLrcBtn");
+
+    const mpToastEl = document.getElementById("mpToast");
+
+    let mpAudioCtx, mpAnalyser, mpFilters = [], mpSourceNode, mpFreqData, mpTimeData;
+    let mpDbInstance = null;
+    let mpToastTimer = null;
+    let mpSleepIntervalId = null;
+    let mpVizRafId = null;
+
+    function mpShowToast(msg) {
+      if (!mpToastEl) return;
+      mpToastEl.textContent = msg;
+      mpToastEl.classList.add("show");
+      clearTimeout(mpToastTimer);
+      mpToastTimer = setTimeout(() => mpToastEl.classList.remove("show"), 2600);
+    }
+
+    function mpFormatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function mpEscapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function mpFormatDb(val) {
+      return `${val > 0 ? "+" : ""}${val.toFixed(1)}dB`;
+    }
+
+    // Sleep Timer
+    function mpClearSleepInterval() {
+      if (mpSleepIntervalId !== null) {
+        clearInterval(mpSleepIntervalId);
+        mpSleepIntervalId = null;
+      }
+    }
+
+    function mpUpdateSleepUI() {
+      const isActive = mpState.sleepMode !== "off";
+      mpSleepBox.classList.toggle("active", isActive);
+      mpSleepCancelBtn.classList.toggle("hidden", !isActive);
+
+      if (!isActive) {
+        mpSleepSelect.value = "off";
+        mpSleepCountdown.textContent = "";
+        return;
+      }
+
+      if (mpState.sleepMode === "end") {
+        mpSleepSelect.value = "end";
+        mpSleepCountdown.textContent = "Akhir lagu";
+      } else {
+        const mins = Math.floor(mpState.sleepRemainingSec / 60);
+        const secs = mpState.sleepRemainingSec % 60;
+        mpSleepCountdown.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+    }
+
+    function mpCancelSleepTimer(silent = false) {
+      mpClearSleepInterval();
+      mpState.sleepMode = "off";
+      mpState.sleepRemainingSec = 0;
+      mpUpdateSleepUI();
+      if (!silent) mpShowToast("Sleep Timer dibatalkan");
+    }
+
+    function mpSetSleepTimer(optionVal) {
+      mpClearSleepInterval();
+      if (optionVal === "off") {
+        mpState.sleepMode = "off";
+        mpState.sleepRemainingSec = 0;
+        mpUpdateSleepUI();
+        return;
+      }
+      if (optionVal === "end") {
+        mpState.sleepMode = "end";
+        mpState.sleepRemainingSec = 0;
+        mpUpdateSleepUI();
+        mpShowToast("Sleep Timer aktif: berhenti setelah lagu selesai");
+        return;
+      }
+      const minutes = parseInt(optionVal, 10);
+      if (!Number.isFinite(minutes) || minutes <= 0) {
+        mpCancelSleepTimer(true);
+        return;
+      }
+      mpState.sleepMode = "timed";
+      mpState.sleepRemainingSec = minutes * 60;
+      mpUpdateSleepUI();
+      mpShowToast(`Sleep Timer aktif: ${minutes} menit`);
+
+      mpSleepIntervalId = setInterval(() => {
+        if (mpState.sleepMode !== "timed") {
+          mpClearSleepInterval();
+          return;
+        }
+        mpState.sleepRemainingSec -= 1;
+        if (mpState.sleepRemainingSec <= 0) {
+          mpState.sleepRemainingSec = 0;
+          mpState.sleepMode = "off";
+          mpClearSleepInterval();
+          mpUpdateSleepUI();
+          mpPauseAudio();
+          mpStatusBadge.textContent = "Sleep Timer Selesai";
+          mpShowToast("Pemutaran dihentikan oleh Sleep Timer");
+          return;
+        }
+        mpUpdateSleepUI();
+      }, 1000);
+    }
+
+    mpSleepSelect.addEventListener("change", () => mpSetSleepTimer(mpSleepSelect.value));
+    mpSleepCancelBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      mpCancelSleepTimer(false);
+    });
+
+    // Theme & Visualizer Mode
+    function mpSetTheme(themeName) {
+      if (!MP_THEME_COLORS[themeName]) return;
+      mpState.theme = themeName;
+      mpShell.setAttribute("data-mp-theme", themeName);
+      try { localStorage.setItem(MP_THEME_KEY, themeName); } catch (_) {}
+      document.querySelectorAll("[data-mp-theme-val]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mpThemeVal === themeName);
+      });
+    }
+
+    function mpSyncVizButtons() {
+      document.querySelectorAll("[data-mp-viz]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mpViz === mpState.vizMode);
+      });
+    }
+
+    document.querySelectorAll("[data-mp-theme-val]").forEach((btn) => {
+      btn.addEventListener("click", () => mpSetTheme(btn.dataset.mpThemeVal));
+    });
+
+    document.querySelectorAll("[data-mp-viz]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mpState.vizMode = btn.dataset.mpViz;
+        try { localStorage.setItem(MP_VIZ_KEY, mpState.vizMode); } catch (_) {}
+        mpSyncVizButtons();
+      });
+    });
+
+    function mpResizeCanvas() {
+      const rect = mpCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(240, Math.floor(rect.width * dpr));
+      const h = Math.max(64, Math.floor(rect.height * dpr));
+      if (mpCanvas.width !== w || mpCanvas.height !== h) {
+        mpCanvas.width = w;
+        mpCanvas.height = h;
+      }
+    }
+
+    // IndexedDB
+    function mpOpenDb() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          reject(new Error("IndexedDB tidak didukung"));
+          return;
+        }
+        const req = indexedDB.open(MP_DB_NAME, MP_DB_VERSION);
+        req.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(MP_STORE_TRACKS)) {
+            db.createObjectStore(MP_STORE_TRACKS, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => {
+          mpDbInstance = req.result;
+          resolve(mpDbInstance);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function mpDbPutTrack(record) {
+      const db = mpDbInstance || (await mpOpenDb());
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(MP_STORE_TRACKS, "readwrite");
+        tx.objectStore(MP_STORE_TRACKS).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function mpDbDeleteTrack(id) {
+      const db = mpDbInstance || (await mpOpenDb());
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(MP_STORE_TRACKS, "readwrite");
+        tx.objectStore(MP_STORE_TRACKS).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function mpDbClearTracks() {
+      const db = mpDbInstance || (await mpOpenDb());
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(MP_STORE_TRACKS, "readwrite");
+        tx.objectStore(MP_STORE_TRACKS).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function mpDbLoadAllTracks() {
+      const db = mpDbInstance || (await mpOpenDb());
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(MP_STORE_TRACKS, "readonly");
+        const req = tx.objectStore(MP_STORE_TRACKS).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function mpPersistTrack(track) {
+      if (!track.audioBlob) return;
+      await mpDbPutTrack({
+        id: track.id,
+        title: track.title,
+        artist: track.artist,
+        album: track.album || "",
+        lrcText: track.lrcText || "",
+        sizeMb: track.sizeMb || "0.0",
+        createdAt: track.createdAt || Date.now(),
+        audioBlob: track.audioBlob,
+        coverBlob: track.coverBlob || null
+      });
+    }
+
+    function mpSaveOrder() {
+      try {
+        const ids = mpState.playlist.filter((t) => !t.isStreamOnly).map((t) => t.id);
+        localStorage.setItem(MP_ORDER_KEY, JSON.stringify(ids));
+      } catch (_) {}
+    }
+
+    function mpSaveEq() {
+      try {
+        localStorage.setItem(MP_EQ_KEY, JSON.stringify({
+          gains: mpState.eqGains,
+          preset: mpPresetSelect.value
+        }));
+      } catch (_) {}
+    }
+
+    function mpLoadEq() {
+      try {
+        const raw = localStorage.getItem(MP_EQ_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.preset && MP_PRESETS[parsed.preset]) mpPresetSelect.value = parsed.preset;
+        if (Array.isArray(parsed.gains) && parsed.gains.length === MP_EQ_BANDS.length) {
+          mpState.eqGains = parsed.gains.map((n) => Number(n) || 0);
+        }
+      } catch (_) {}
+    }
+
+    // LRC Parser & Sync
+    function mpParseLrc(lrcText) {
+      if (!lrcText || !lrcText.trim()) return [];
+      const lines = lrcText.split(/\r?\n/);
+      const entries = [];
+      const timeTagRegex = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
+
+      for (const rawLine of lines) {
+        const tags = [...rawLine.matchAll(timeTagRegex)];
+        if (tags.length === 0) continue;
+        const text = rawLine.replace(timeTagRegex, "").trim();
+        if (!text) continue;
+        for (const match of tags) {
+          const mins = parseInt(match[1], 10) || 0;
+          const secs = parseInt(match[2], 10) || 0;
+          const fracStr = match[3] || "0";
+          const frac = parseInt(fracStr.padEnd(3, "0"), 10) / 1000;
+          entries.push({ time: mins * 60 + secs + frac, text });
+        }
+      }
+      return entries.sort((a, b) => a.time - b.time);
+    }
+
+    function mpRenderLyrics(track) {
+      mpState.activeLyricIdx = -1;
+      const hasTrack = Boolean(track);
+      mpLoadLrcBtn.disabled = !hasTrack;
+      mpEditLrcBtn.disabled = !hasTrack;
+
+      if (!hasTrack) {
+        mpState.parsedLyrics = [];
+        mpLyricsBox.innerHTML = `<div class="text-center text-xs text-slate-400 py-3">Pilih lagu lalu muat file <strong>.lrc</strong> atau klik <strong>Edit LRC</strong>.</div>`;
+        return;
+      }
+
+      const parsed = mpParseLrc(track.lrcText || "");
+      mpState.parsedLyrics = parsed;
+
+      if (parsed.length === 0) {
+        if (track.lrcText && track.lrcText.trim()) {
+          const plainLines = track.lrcText.split(/\r?\n/).filter((l) => l.trim());
+          mpLyricsBox.innerHTML = plainLines.map((line) => `<div class="mp-lyric-line">${mpEscapeHtml(line)}</div>`).join("");
+        } else {
+          mpLyricsBox.innerHTML = `<div class="text-center text-xs text-slate-400 py-3">Belum ada lirik untuk lagu ini. Klik <strong>Muat .LRC</strong> atau <strong>Edit LRC</strong>.</div>`;
+        }
+        return;
+      }
+
+      mpLyricsBox.innerHTML = parsed
+        .map((item, idx) => `<div class="mp-lyric-line" data-mp-lyric="${idx}" data-time="${item.time}">${mpEscapeHtml(item.text)}</div>`)
+        .join("");
+
+      mpLyricsBox.querySelectorAll(".mp-lyric-line").forEach((el) => {
+        el.addEventListener("click", () => {
+          const t = parseFloat(el.dataset.time);
+          if (Number.isFinite(t) && mpAudio.src) {
+            mpAudio.currentTime = t;
+            mpSyncLyrics(t, true);
+          }
+        });
+      });
+
+      mpSyncLyrics(mpAudio.currentTime || 0, false);
+    }
+
+    function mpSyncLyrics(currentSec, forceScroll = false) {
+      if (!mpState.parsedLyrics.length) return;
+      let idx = -1;
+      for (let i = 0; i < mpState.parsedLyrics.length; i++) {
+        if (currentSec + 0.12 >= mpState.parsedLyrics[i].time) idx = i;
+        else break;
+      }
+      if (idx === mpState.activeLyricIdx && !forceScroll) return;
+      mpState.activeLyricIdx = idx;
+
+      const lineEls = mpLyricsBox.querySelectorAll(".mp-lyric-line");
+      lineEls.forEach((el, i) => el.classList.toggle("active", i === idx));
+
+      if (idx >= 0 && lineEls[idx]) {
+        const activeEl = lineEls[idx];
+        const target = activeEl.offsetTop - mpLyricsBox.offsetTop - mpLyricsBox.clientHeight / 2 + activeEl.clientHeight / 2;
+        mpLyricsBox.scrollTop = Math.max(0, target);
+      }
+    }
+
+    mpLoadLrcBtn.addEventListener("click", () => {
+      if (mpState.currentIndex !== -1) mpLrcFileInput.click();
+    });
+
+    mpLrcFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      mpLrcFileInput.value = "";
+      if (!file || mpState.currentIndex === -1) return;
+      const text = await file.text();
+      const track = mpState.playlist[mpState.currentIndex];
+      track.lrcText = text;
+      try { await mpPersistTrack(track); } catch (_) {}
+      mpRenderLyrics(track);
+      mpShowToast(`Lirik dimuat dari ${file.name}`);
+    });
+
+    mpEditLrcBtn.addEventListener("click", () => {
+      if (mpState.currentIndex === -1) return;
+      const track = mpState.playlist[mpState.currentIndex];
+      mpLrcTextarea.value = track.lrcText || "";
+      mpLrcModal.classList.add("open");
+      mpLrcTextarea.focus();
+    });
+
+    function mpCloseLrcModal() { mpLrcModal.classList.remove("open"); }
+    mpCloseLrcBtn.addEventListener("click", mpCloseLrcModal);
+    mpCancelLrcBtn.addEventListener("click", mpCloseLrcModal);
+    mpLrcModal.addEventListener("click", (e) => { if (e.target === mpLrcModal) mpCloseLrcModal(); });
+
+    mpEditLrcForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (mpState.currentIndex === -1) return;
+      const track = mpState.playlist[mpState.currentIndex];
+      track.lrcText = mpLrcTextarea.value;
+      try { await mpPersistTrack(track); } catch (_) {}
+      mpRenderLyrics(track);
+      mpCloseLrcModal();
+      mpShowToast("Lirik tersimpan");
+    });
+
+    // Export / Import JSON
+    mpExportJsonBtn.addEventListener("click", () => {
+      const payload = {
+        app: "Fazz Celestia Music Player",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        tracks: mpState.playlist.map((t, order) => ({
+          id: t.id,
+          order,
+          title: t.title,
+          artist: t.artist,
+          album: t.album || "",
+          sizeMb: t.sizeMb || "",
+          lrcText: t.lrcText || ""
+        }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `fazz-music-playlist-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      mpShowToast("Metadata playlist diekspor ke JSON");
+    });
+
+    mpImportJsonBtn.addEventListener("click", () => mpJsonFileInput.click());
+
+    mpJsonFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      mpJsonFileInput.value = "";
+      if (!file) return;
+      try {
+        const raw = await file.text();
+        const data = JSON.parse(raw);
+        const importedTracks = Array.isArray(data) ? data : data.tracks;
+        if (!Array.isArray(importedTracks)) {
+          mpShowToast("Format JSON tidak valid");
+          return;
+        }
+        let updatedCount = 0;
+        const idMap = new Map(mpState.playlist.map((t) => [t.id, t]));
+        const fallbackMap = new Map(
+          mpState.playlist.map((t) => [`${(t.title || "").toLowerCase()}||${(t.artist || "").toLowerCase()}`, t])
+        );
+        const orderedMatches = [];
+
+        for (const item of importedTracks) {
+          if (!item || typeof item !== "object") continue;
+          const match =
+            (item.id && idMap.get(item.id)) ||
+            fallbackMap.get(`${String(item.title || "").toLowerCase()}||${String(item.artist || "").toLowerCase()}`);
+          if (match) {
+            if (typeof item.title === "string" && item.title.trim()) match.title = item.title.trim();
+            if (typeof item.artist === "string" && item.artist.trim()) match.artist = item.artist.trim();
+            if (typeof item.album === "string") match.album = item.album.trim();
+            if (typeof item.lrcText === "string" && item.lrcText.trim()) match.lrcText = item.lrcText;
+            try { await mpPersistTrack(match); } catch (_) {}
+            if (!orderedMatches.includes(match)) orderedMatches.push(match);
+            updatedCount++;
+          }
+        }
+
+        if (orderedMatches.length > 0) {
+          const matchedSet = new Set(orderedMatches.map((m) => m.id));
+          const remaining = mpState.playlist.filter((t) => !matchedSet.has(t.id));
+          const curId = mpState.currentIndex !== -1 ? mpState.playlist[mpState.currentIndex]?.id : null;
+          mpState.playlist = [...orderedMatches, ...remaining];
+          if (curId) mpState.currentIndex = mpState.playlist.findIndex((t) => t.id === curId);
+          mpSaveOrder();
+          mpRenderPlaylist();
+          if (mpState.currentIndex !== -1) {
+            mpUpdateNowPlaying(mpState.playlist[mpState.currentIndex]);
+            mpRenderLyrics(mpState.playlist[mpState.currentIndex]);
+          }
+        }
+        mpShowToast(updatedCount > 0 ? `${updatedCount} lagu diperbarui dari JSON` : "Tidak ada lagu cocok");
+      } catch (_) {
+        mpShowToast("Gagal membaca file JSON");
+      }
+    });
+
+    // Web Audio API & 5-Band EQ
+    function mpInitAudioGraph() {
+      if (mpAudioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      mpAudioCtx = new AudioContextClass();
+
+      try {
+        mpSourceNode = mpAudioCtx.createMediaElementSource(mpAudio);
+        mpAnalyser = mpAudioCtx.createAnalyser();
+        mpAnalyser.fftSize = 256;
+        mpFreqData = new Uint8Array(mpAnalyser.frequencyBinCount);
+        mpTimeData = new Uint8Array(mpAnalyser.fftSize);
+
+        mpFilters = MP_EQ_BANDS.map((band, idx) => {
+          const filter = mpAudioCtx.createBiquadFilter();
+          filter.type = "peaking";
+          filter.frequency.value = band.freq;
+          filter.Q.value = 1.2;
+          filter.gain.value = mpState.eqGains[idx];
+          return filter;
+        });
+
+        let chain = mpSourceNode;
+        mpFilters.forEach((f) => {
+          chain.connect(f);
+          chain = f;
+        });
+        chain.connect(mpAnalyser);
+        mpAnalyser.connect(mpAudioCtx.destination);
+      } catch (err) {
+        console.warn("Web Audio graph fallback:", err);
+      }
+    }
+
+    function mpBuildEqUI() {
+      mpEqGrid.innerHTML = "";
+      MP_EQ_BANDS.forEach((band, idx) => {
+        const col = document.createElement("div");
+        col.className = "mp-eq-band";
+
+        const dbLabel = document.createElement("div");
+        dbLabel.className = "text-[10px] text-slate-400 tabular-nums";
+        dbLabel.id = `mpEqDb-${idx}`;
+        dbLabel.textContent = mpFormatDb(mpState.eqGains[idx]);
+
+        const wrap = document.createElement("div");
+        wrap.className = "mp-eq-wrap";
+
+        const slider = document.createElement("input");
+        slider.type = "range";
+        slider.className = "mp-eq-slider";
+        slider.min = "-12";
+        slider.max = "12";
+        slider.step = "0.5";
+        slider.value = mpState.eqGains[idx];
+        slider.setAttribute("aria-label", `Frekuensi ${band.label}`);
+
+        slider.addEventListener("input", () => {
+          const val = parseFloat(slider.value);
+          mpState.eqGains[idx] = val;
+          dbLabel.textContent = mpFormatDb(val);
+          if (mpFilters[idx]) mpFilters[idx].gain.value = val;
+          mpSaveEq();
+        });
+
+        const freqLabel = document.createElement("div");
+        freqLabel.className = "text-[10px] font-bold text-slate-200";
+        freqLabel.textContent = band.label;
+
+        wrap.appendChild(slider);
+        col.appendChild(dbLabel);
+        col.appendChild(wrap);
+        col.appendChild(freqLabel);
+        mpEqGrid.appendChild(col);
+      });
+    }
+
+    function mpApplyEqValues(values) {
+      mpState.eqGains = [...values];
+      values.forEach((val, idx) => {
+        const slider = mpEqGrid.querySelectorAll("input.mp-eq-slider")[idx];
+        const dbEl = document.getElementById(`mpEqDb-${idx}`);
+        if (slider) slider.value = val;
+        if (dbEl) dbEl.textContent = mpFormatDb(val);
+        if (mpFilters[idx]) mpFilters[idx].gain.value = val;
+      });
+      mpSaveEq();
+    }
+
+    mpPresetSelect.addEventListener("change", () => {
+      const chosen = MP_PRESETS[mpPresetSelect.value];
+      if (chosen) mpApplyEqValues(chosen);
+      else mpSaveEq();
+    });
+
+    mpResetEqBtn.addEventListener("click", () => {
+      mpPresetSelect.value = "flat";
+      mpApplyEqValues(MP_PRESETS.flat);
+    });
+
+    // ID3v2 Metadata & Cover Extraction
+    function mpDecodeSynchsafe(bytes, offset) {
+      return (
+        ((bytes[offset] & 0x7f) << 21) |
+        ((bytes[offset + 1] & 0x7f) << 14) |
+        ((bytes[offset + 2] & 0x7f) << 7) |
+        (bytes[offset + 3] & 0x7f)
+      );
+    }
+
+    function mpDecodeTextFrame(bytes, start, end) {
+      if (end <= start) return "";
+      const encoding = bytes[start];
+      const data = bytes.subarray(start + 1, end);
+      if (encoding === 0) return new TextDecoder("latin1").decode(data).replace(/\0+$/g, "").trim();
+      if (encoding === 1) {
+        if (data.length >= 2 && data[0] === 0xff && data[1] === 0xfe) {
+          return new TextDecoder("utf-16le").decode(data.subarray(2)).replace(/\0+$/g, "").trim();
+        }
+        if (data.length >= 2 && data[0] === 0xfe && data[1] === 0xff) {
+          return new TextDecoder("utf-16be").decode(data.subarray(2)).replace(/\0+$/g, "").trim();
+        }
+        return new TextDecoder("utf-16le").decode(data).replace(/\0+$/g, "").trim();
+      }
+      if (encoding === 2) return new TextDecoder("utf-16be").decode(data).replace(/\0+$/g, "").trim();
+      return new TextDecoder("utf-8").decode(data).replace(/\0+$/g, "").trim();
+    }
+
+    function mpParseApicBlob(bytes, start, end) {
+      if (end - start < 5) return null;
+      const encoding = bytes[start];
+      let pos = start + 1;
+      let mimeEnd = pos;
+      while (mimeEnd < end && bytes[mimeEnd] !== 0) mimeEnd++;
+      const mimeType = new TextDecoder("latin1").decode(bytes.subarray(pos, mimeEnd)) || "image/jpeg";
+      pos = mimeEnd + 1;
+      if (pos >= end) return null;
+      pos += 1;
+      if (encoding === 1 || encoding === 2) {
+        while (pos + 1 < end) {
+          if (bytes[pos] === 0 && bytes[pos + 1] === 0) { pos += 2; break; }
+          pos += 2;
+        }
+      } else {
+        while (pos < end && bytes[pos] !== 0) pos++;
+        pos += 1;
+      }
+      if (pos >= end) return null;
+      return new Blob([bytes.subarray(pos, end)], { type: mimeType });
+    }
+
+    function mpParseTitleArtist(fileName) {
+      const clean = fileName.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
+      const parts = clean.split(" - ");
+      if (parts.length >= 2) return { artist: parts[0].trim(), title: parts.slice(1).join(" - ").trim() };
+      return { artist: "File Lokal", title: clean || "Audio Tanpa Judul" };
+    }
+
+    async function mpExtractMetadata(file) {
+      const fallback = mpParseTitleArtist(file.name);
+      const result = { title: fallback.title, artist: fallback.artist, album: "", coverBlob: null };
+      try {
+        const header = new Uint8Array(await file.slice(0, 10).arrayBuffer());
+        if (header.length < 10 || header[0] !== 0x49 || header[1] !== 0x44 || header[2] !== 0x33) return result;
+        const versionMajor = header[3];
+        const tagSize = mpDecodeSynchsafe(header, 6);
+        const readLimit = Math.min(10 + tagSize, file.size, 4 * 1024 * 1024);
+        const bytes = new Uint8Array(await file.slice(0, readLimit).arrayBuffer());
+        let offset = 10;
+        const tagEnd = Math.min(10 + tagSize, bytes.length);
+
+        while (offset + 10 <= tagEnd) {
+          const frameId = new TextDecoder("latin1").decode(bytes.subarray(offset, offset + 4));
+          if (!/^[A-Z0-9]{4}$/.test(frameId)) break;
+          const frameSize = versionMajor === 4
+            ? mpDecodeSynchsafe(bytes, offset + 4)
+            : ((bytes[offset + 4] << 24) | (bytes[offset + 5] << 16) | (bytes[offset + 6] << 8) | bytes[offset + 7]) >>> 0;
+          if (frameSize <= 0 || offset + 10 + frameSize > tagEnd) break;
+          const frameStart = offset + 10;
+          const frameEnd = frameStart + frameSize;
+
+          if (frameId === "TIT2") { const val = mpDecodeTextFrame(bytes, frameStart, frameEnd); if (val) result.title = val; }
+          else if (frameId === "TPE1") { const val = mpDecodeTextFrame(bytes, frameStart, frameEnd); if (val) result.artist = val; }
+          else if (frameId === "TALB") { const val = mpDecodeTextFrame(bytes, frameStart, frameEnd); if (val) result.album = val; }
+          else if (frameId === "APIC" && !result.coverBlob) { result.coverBlob = mpParseApicBlob(bytes, frameStart, frameEnd); }
+          offset = frameEnd;
+        }
+      } catch (_) {}
+      return result;
+    }
+
+    function mpHydrateRecord(record) {
+      const audioBlob = record.audioBlob;
+      const coverBlob = record.coverBlob || null;
+      return {
+        id: record.id,
+        title: record.title,
+        artist: record.artist,
+        album: record.album || "",
+        lrcText: record.lrcText || "",
+        sizeMb: record.sizeMb,
+        createdAt: record.createdAt || Date.now(),
+        audioBlob,
+        coverBlob,
+        url: audioBlob ? URL.createObjectURL(audioBlob) : "",
+        coverUrl: coverBlob ? URL.createObjectURL(coverBlob) : null,
+        isStreamOnly: false
+      };
+    }
+
+    function mpRenderCover(container, coverUrl, fallback = "♫") {
+      container.innerHTML = "";
+      if (coverUrl) {
+        const img = document.createElement("img");
+        img.src = coverUrl;
+        img.alt = "Cover";
+        container.appendChild(img);
+      } else {
+        container.textContent = fallback;
+      }
+    }
+
+    function mpUpdateNowPlaying(track) {
+      mpTrackTitle.textContent = track.title;
+      mpTrackArtist.textContent = track.artist;
+      mpTrackAlbum.textContent = track.album ? `Album: ${track.album}` : "";
+      mpRenderCover(mpCoverArt, track.coverUrl, "♫");
+    }
+
+    // Search & Edit Modal
+    mpSearchInput.addEventListener("input", () => {
+      mpState.searchQuery = mpSearchInput.value.trim().toLowerCase();
+      mpSearchClearBtn.classList.toggle("hidden", mpState.searchQuery.length === 0);
+      mpRenderPlaylist();
+    });
+
+    mpSearchClearBtn.addEventListener("click", () => {
+      mpSearchInput.value = "";
+      mpState.searchQuery = "";
+      mpSearchClearBtn.classList.add("hidden");
+      mpRenderPlaylist();
+    });
+
+    function mpOpenEditModal(track) {
+      mpState.editingTrackId = track.id;
+      mpEditTitleInput.value = track.title || "";
+      mpEditArtistInput.value = track.artist || "";
+      mpEditAlbumInput.value = track.album || "";
+      mpEditModal.classList.add("open");
+      mpEditTitleInput.focus();
+    }
+
+    function mpCloseEditModal() {
+      mpEditModal.classList.remove("open");
+      mpState.editingTrackId = null;
+    }
+
+    mpCloseEditBtn.addEventListener("click", mpCloseEditModal);
+    mpCancelEditBtn.addEventListener("click", mpCloseEditModal);
+    mpEditModal.addEventListener("click", (e) => { if (e.target === mpEditModal) mpCloseEditModal(); });
+
+    mpEditMetaForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const idx = mpState.playlist.findIndex((t) => t.id === mpState.editingTrackId);
+      if (idx === -1) return;
+      const track = mpState.playlist[idx];
+      track.title = mpEditTitleInput.value.trim() || "Audio Tanpa Judul";
+      track.artist = mpEditArtistInput.value.trim() || "Artis Tidak Diketahui";
+      track.album = mpEditAlbumInput.value.trim();
+      try { await mpPersistTrack(track); } catch (_) {}
+      if (idx === mpState.currentIndex) mpUpdateNowPlaying(track);
+      mpRenderPlaylist();
+      mpCloseEditModal();
+      mpShowToast("Metadata lagu tersimpan");
+    });
+
+    // File Upload & Drag-Drop
+    mpAddFilesBtn.addEventListener("click", () => mpFileInput.click());
+    mpFileInput.addEventListener("change", (e) => {
+      if (e.target.files.length) mpHandleFiles(e.target.files);
+      mpFileInput.value = "";
+    });
+
+    mpDropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      mpDropZone.classList.add("drag-over");
+    });
+    mpDropZone.addEventListener("dragleave", () => mpDropZone.classList.remove("drag-over"));
+    mpDropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      mpDropZone.classList.remove("drag-over");
+      const audioFiles = [...e.dataTransfer.files].filter(
+        (f) => f.type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(f.name)
+      );
+      if (audioFiles.length) mpHandleFiles(audioFiles);
+    });
+
+    async function mpHandleFiles(fileList) {
+      const wasEmpty = mpState.playlist.length === 0;
+      const filesArr = [...fileList];
+      const newTracks = await Promise.all(
+        filesArr.map(async (file) => {
+          const meta = await mpExtractMetadata(file);
+          const id = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
+          const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+          const createdAt = Date.now();
+          const record = {
+            id,
+            title: meta.title,
+            artist: meta.artist,
+            album: meta.album,
+            lrcText: "",
+            sizeMb,
+            audioBlob: file,
+            coverBlob: meta.coverBlob,
+            createdAt
+          };
+          try { await mpDbPutTrack(record); } catch (_) {}
+          return mpHydrateRecord(record);
+        })
+      );
+
+      mpState.playlist.push(...newTracks);
+      mpSaveOrder();
+      mpRenderPlaylist();
+      mpShowToast(`${newTracks.length} lagu ditambahkan`);
+
+      if (wasEmpty && mpState.playlist.length > 0) {
+        mpLoadTrack(0, false);
+      } else if (mpState.currentIndex !== -1) {
+        mpUpdateNowPlaying(mpState.playlist[mpState.currentIndex]);
+      }
+    }
+
+    function mpMoveTrack(fromIdx, toIdx) {
+      if (toIdx < 0 || toIdx >= mpState.playlist.length || fromIdx === toIdx) return;
+      const [moved] = mpState.playlist.splice(fromIdx, 1);
+      mpState.playlist.splice(toIdx, 0, moved);
+      if (mpState.currentIndex === fromIdx) mpState.currentIndex = toIdx;
+      else if (fromIdx < mpState.currentIndex && toIdx >= mpState.currentIndex) mpState.currentIndex -= 1;
+      else if (fromIdx > mpState.currentIndex && toIdx <= mpState.currentIndex) mpState.currentIndex += 1;
+      mpSaveOrder();
+      mpRenderPlaylist();
+    }
+
+    function mpRenderPlaylist() {
+      mpTrackCount.textContent = mpState.playlist.length;
+      if (mpState.playlist.length === 0) {
+        mpPlaylistList.innerHTML = `<div class="text-center text-xs text-slate-400 py-5">Playlist kosong. Klik <strong>+ Tambah Musik</strong> atau seret file audio ke atas.</div>`;
+        return;
+      }
+
+      const query = mpState.searchQuery;
+      const filtered = mpState.playlist
+        .map((track, index) => ({ track, index }))
+        .filter(({ track }) => {
+          if (!query) return true;
+          return `${track.title} ${track.artist} ${track.album || ""}`.toLowerCase().includes(query);
+        });
+
+      mpPlaylistList.innerHTML = "";
+      if (filtered.length === 0) {
+        mpPlaylistList.innerHTML = `<div class="text-center text-xs text-slate-400 py-4">Tidak ada lagu cocok dengan "<strong>${mpEscapeHtml(mpSearchInput.value.trim())}</strong>".</div>`;
+        return;
+      }
+
+      filtered.forEach(({ track, index }) => {
+        const li = document.createElement("li");
+        li.className = `mp-track-item ${index === mpState.currentIndex ? "active" : ""}`;
+
+        const thumb = document.createElement("div");
+        thumb.className = "w-9 h-9 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600 grid place-items-center text-white text-xs font-bold shrink-0 overflow-hidden";
+        mpRenderCover(thumb, track.coverUrl, "♪");
+
+        const info = document.createElement("div");
+        info.className = "min-w-0 flex-1";
+        const albumPart = track.album ? ` • ${mpEscapeHtml(track.album)}` : "";
+        const lrcBadge = track.lrcText && track.lrcText.trim() ? " • LRC" : "";
+        const sizePart = track.sizeMb ? ` • ${track.sizeMb} MB` : " • Stream";
+        info.innerHTML = `
+          <div class="text-xs font-bold text-white truncate">${mpEscapeHtml(track.title)}</div>
+          <div class="text-[10px] text-slate-400 truncate">${mpEscapeHtml(track.artist)}${albumPart}${lrcBadge}${sizePart}</div>
+        `;
+        info.addEventListener("click", () => mpLoadTrack(index, true));
+
+        const actions = document.createElement("div");
+        actions.className = "flex items-center gap-0.5";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "mp-mini-btn";
+        editBtn.title = "Edit metadata";
+        editBtn.textContent = "✎";
+        editBtn.addEventListener("click", (e) => { e.stopPropagation(); mpOpenEditModal(track); });
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "mp-mini-btn";
+        upBtn.title = "Naikkan urutan";
+        upBtn.textContent = "↑";
+        upBtn.disabled = Boolean(query) || index === 0;
+        upBtn.addEventListener("click", (e) => { e.stopPropagation(); mpMoveTrack(index, index - 1); });
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "mp-mini-btn";
+        downBtn.title = "Turunkan urutan";
+        downBtn.textContent = "↓";
+        downBtn.disabled = Boolean(query) || index === mpState.playlist.length - 1;
+        downBtn.addEventListener("click", (e) => { e.stopPropagation(); mpMoveTrack(index, index + 1); });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mp-mini-btn";
+        delBtn.title = "Hapus dari playlist";
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", (e) => { e.stopPropagation(); mpRemoveTrack(index); });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(upBtn);
+        actions.appendChild(downBtn);
+        actions.appendChild(delBtn);
+        li.appendChild(thumb);
+        li.appendChild(info);
+        li.appendChild(actions);
+        mpPlaylistList.appendChild(li);
+      });
+    }
+
+    function mpRevokeUrls(track) {
+      if (!track?.isStreamOnly) {
+        if (track?.url) URL.revokeObjectURL(track.url);
+        if (track?.coverUrl) URL.revokeObjectURL(track.coverUrl);
+      }
+    }
+
+    function mpResetNowPlaying() {
+      mpState.currentIndex = -1;
+      mpState.isPlaying = false;
+      mpAudio.pause();
+      mpAudio.removeAttribute("src");
+      mpAudio.load();
+      mpTrackTitle.textContent = "Belum ada lagu dipilih";
+      mpTrackArtist.textContent = "Muat file audio lokal atau pilih murottal";
+      mpTrackAlbum.textContent = "";
+      mpRenderCover(mpCoverArt, null, "♫");
+      mpRenderLyrics(null);
+      mpStatusBadge.textContent = "Siap Memutar";
+      mpPlayBtn.textContent = "▶";
+      mpCoverArt.classList.remove("playing");
+      mpSeekBar.value = 0;
+      mpCurrentTimeEl.textContent = "00:00";
+      mpTotalTimeEl.textContent = "00:00";
+    }
+
+    async function mpRemoveTrack(index) {
+      const removed = mpState.playlist[index];
+      mpRevokeUrls(removed);
+      mpState.playlist.splice(index, 1);
+
+      if (removed?.id && !removed.isStreamOnly) {
+        try { await mpDbDeleteTrack(removed.id); } catch (_) {}
+      }
+      mpSaveOrder();
+
+      if (mpState.playlist.length === 0) mpResetNowPlaying();
+      else if (index === mpState.currentIndex) mpLoadTrack(Math.min(index, mpState.playlist.length - 1), mpState.isPlaying);
+      else if (index < mpState.currentIndex) mpState.currentIndex -= 1;
+
+      mpRenderPlaylist();
+    }
+
+    mpClearListBtn.addEventListener("click", async () => {
+      mpState.playlist.forEach(mpRevokeUrls);
+      mpState.playlist = [];
+      mpResetNowPlaying();
+      mpRenderPlaylist();
+      mpSaveOrder();
+      try { await mpDbClearTracks(); } catch (_) {}
+      mpShowToast("Playlist dibersihkan");
+    });
+
+    function mpLoadTrack(index, autoPlay = false) {
+      if (index < 0 || index >= mpState.playlist.length) return;
+      mpState.currentIndex = index;
+      const track = mpState.playlist[index];
+      mpAudio.src = track.url;
+      mpUpdateNowPlaying(track);
+      mpRenderLyrics(track);
+      mpRenderPlaylist();
+      if (autoPlay) mpPlayAudio();
+      else mpPauseAudio();
+    }
+
+    async function mpPlayAudio() {
+      if (!mpAudio.src && mpState.playlist.length > 0) {
+        mpLoadTrack(0, true);
+        return;
+      }
+      if (!mpAudio.src) return;
+      mpInitAudioGraph();
+      if (mpAudioCtx && mpAudioCtx.state === "suspended") {
+        try { await mpAudioCtx.resume(); } catch (_) {}
+      }
+      try {
+        await mpAudio.play();
+        mpState.isPlaying = true;
+        mpPlayBtn.textContent = "⏸";
+        mpStatusBadge.textContent = "Sedang Diputar";
+        mpCoverArt.classList.add("playing");
+      } catch (err) {
+        console.warn("Gagal memutar audio:", err);
+      }
+    }
+
+    function mpPauseAudio() {
+      mpAudio.pause();
+      mpState.isPlaying = false;
+      mpPlayBtn.textContent = "▶";
+      mpStatusBadge.textContent = "Dijeda";
+      mpCoverArt.classList.remove("playing");
+    }
+
+    mpPlayBtn.addEventListener("click", () => {
+      if (mpState.isPlaying) mpPauseAudio();
+      else mpPlayAudio();
+    });
+
+    function mpGetNextIndex() {
+      if (!mpState.playlist.length) return -1;
+      if (mpState.isShuffle) {
+        if (mpState.playlist.length === 1) return 0;
+        let next = Math.floor(Math.random() * mpState.playlist.length);
+        if (next === mpState.currentIndex) next = (next + 1) % mpState.playlist.length;
+        return next;
+      }
+      if (mpState.currentIndex + 1 < mpState.playlist.length) return mpState.currentIndex + 1;
+      return mpState.repeatMode === "all" ? 0 : -1;
+    }
+
+    function mpGetPrevIndex() {
+      if (!mpState.playlist.length) return -1;
+      if (mpAudio.currentTime > 3) {
+        mpAudio.currentTime = 0;
+        return mpState.currentIndex;
+      }
+      if (mpState.currentIndex - 1 >= 0) return mpState.currentIndex - 1;
+      return mpState.repeatMode === "all" ? mpState.playlist.length - 1 : 0;
+    }
+
+    mpNextBtn.addEventListener("click", () => {
+      const idx = mpGetNextIndex();
+      if (idx !== -1) mpLoadTrack(idx, true);
+    });
+
+    mpPrevBtn.addEventListener("click", () => {
+      const idx = mpGetPrevIndex();
+      if (idx !== -1) mpLoadTrack(idx, mpState.isPlaying);
+    });
+
+    mpShuffleBtn.addEventListener("click", () => {
+      mpState.isShuffle = !mpState.isShuffle;
+      mpShuffleBtn.classList.toggle("active", mpState.isShuffle);
+    });
+
+    mpRepeatBtn.addEventListener("click", () => {
+      const order = ["off", "all", "one"];
+      const nextMode = order[(order.indexOf(mpState.repeatMode) + 1) % order.length];
+      mpState.repeatMode = nextMode;
+      mpRepeatBtn.classList.toggle("active", nextMode !== "off");
+      mpRepeatBtn.textContent = nextMode === "one" ? "🔂" : "🔁";
+      mpRepeatBtn.title = `Repeat: ${nextMode.toUpperCase()}`;
+    });
+
+    mpVolumeBar.addEventListener("input", () => {
+      const vol = parseFloat(mpVolumeBar.value);
+      mpAudio.volume = vol;
+      try { localStorage.setItem(MP_VOL_KEY, String(vol)); } catch (_) {}
+    });
+
+    mpAudio.addEventListener("loadedmetadata", () => {
+      mpTotalTimeEl.textContent = mpFormatTime(mpAudio.duration);
+      mpSeekBar.max = mpAudio.duration || 100;
+    });
+
+    mpAudio.addEventListener("timeupdate", () => {
+      mpCurrentTimeEl.textContent = mpFormatTime(mpAudio.currentTime);
+      if (!mpSeekBar.dragging && mpAudio.duration) mpSeekBar.value = mpAudio.currentTime;
+      mpSyncLyrics(mpAudio.currentTime, false);
+    });
+
+    mpSeekBar.addEventListener("mousedown", () => (mpSeekBar.dragging = true));
+    mpSeekBar.addEventListener("touchstart", () => (mpSeekBar.dragging = true), { passive: true });
+    mpSeekBar.addEventListener("change", () => {
+      mpAudio.currentTime = parseFloat(mpSeekBar.value);
+      mpSeekBar.dragging = false;
+      mpSyncLyrics(mpAudio.currentTime, true);
+    });
+    mpSeekBar.addEventListener("mouseup", () => (mpSeekBar.dragging = false));
+
+    mpAudio.addEventListener("ended", () => {
+      if (mpState.sleepMode === "end") {
+        mpCancelSleepTimer(true);
+        mpPauseAudio();
+        mpStatusBadge.textContent = "Sleep Timer Selesai";
+        mpShowToast("Pemutaran dihentikan setelah lagu selesai");
+        return;
+      }
+      if (mpState.repeatMode === "one") {
+        mpAudio.currentTime = 0;
+        mpPlayAudio();
+        return;
+      }
+      const nextIdx = mpGetNextIndex();
+      if (nextIdx !== -1) mpLoadTrack(nextIdx, true);
+      else {
+        mpPauseAudio();
+        mpStatusBadge.textContent = "Selesai";
+      }
+    });
+
+    // Multi-Mode Visualizer (aktif saat modal Music Player dibuka)
+    function mpDrawBars(w, h, c1, c2) {
+      const barCount = 44;
+      const gap = Math.max(2, Math.floor(w * 0.006));
+      const barWidth = Math.max(2, (w - gap * (barCount - 1)) / barCount);
+      const grad = mpCtx2d.createLinearGradient(0, h, 0, 0);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      mpCtx2d.fillStyle = grad;
+
+      for (let i = 0; i < barCount; i++) {
+        let norm = 0.06;
+        if (mpAnalyser && mpState.isPlaying && mpFreqData) {
+          const sampleIdx = Math.floor((i / barCount) * mpFreqData.length);
+          norm = Math.max(0.06, mpFreqData[sampleIdx] / 255);
+        } else {
+          norm = 0.07 + 0.04 * Math.sin(Date.now() * 0.003 + i * 0.45);
+        }
+        const barHeight = norm * (h - 10);
+        const x = i * (barWidth + gap);
+        const y = h - barHeight - 4;
+        mpCtx2d.beginPath();
+        mpCtx2d.roundRect(x, y, barWidth, barHeight, 3);
+        mpCtx2d.fill();
+      }
+    }
+
+    function mpDrawWaveform(w, h, c1, c2) {
+      const grad = mpCtx2d.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      mpCtx2d.lineWidth = Math.max(2, Math.round(h * 0.025));
+      mpCtx2d.strokeStyle = grad;
+      mpCtx2d.beginPath();
+
+      const samples = mpAnalyser && mpState.isPlaying && mpTimeData ? mpTimeData.length : 128;
+      for (let i = 0; i < samples; i++) {
+        let v = 0;
+        if (mpAnalyser && mpState.isPlaying && mpTimeData) v = (mpTimeData[i] - 128) / 128;
+        else v = 0.08 * Math.sin(Date.now() * 0.004 + i * 0.14);
+        const x = (i / (samples - 1)) * w;
+        const y = h / 2 + v * (h * 0.4);
+        if (i === 0) mpCtx2d.moveTo(x, y);
+        else mpCtx2d.lineTo(x, y);
+      }
+      mpCtx2d.stroke();
+    }
+
+    function mpDrawCircular(w, h, c1, c2) {
+      const cx = w / 2;
+      const cy = h / 2;
+      const maxRadius = Math.max(16, Math.min(w, h) * 0.43);
+      const baseRadius = maxRadius * 0.45;
+      const points = 56;
+
+      let avgEnergy = 0.08;
+      if (mpAnalyser && mpState.isPlaying && mpFreqData) {
+        let sum = 0;
+        for (let i = 0; i < mpFreqData.length; i++) sum += mpFreqData[i];
+        avgEnergy = sum / (mpFreqData.length * 255);
+      }
+
+      const ringGrad = mpCtx2d.createLinearGradient(cx - maxRadius, cy - maxRadius, cx + maxRadius, cy + maxRadius);
+      ringGrad.addColorStop(0, c1);
+      ringGrad.addColorStop(1, c2);
+
+      mpCtx2d.strokeStyle = ringGrad;
+      mpCtx2d.lineWidth = 2;
+      mpCtx2d.beginPath();
+      mpCtx2d.arc(cx, cy, baseRadius * (1 + avgEnergy * 0.18), 0, Math.PI * 2);
+      mpCtx2d.stroke();
+
+      const rot = mpState.isPlaying ? Date.now() * 0.0008 : 0;
+      for (let i = 0; i < points; i++) {
+        let norm = 0.08;
+        if (mpAnalyser && mpState.isPlaying && mpFreqData) {
+          const idx = Math.floor((i / points) * mpFreqData.length);
+          norm = Math.max(0.06, mpFreqData[idx] / 255);
+        } else {
+          norm = 0.08 + 0.05 * Math.sin(Date.now() * 0.003 + i * 0.5);
+        }
+        const angle = (i / points) * Math.PI * 2 + rot;
+        const rInner = baseRadius * (1 + avgEnergy * 0.18) + 2;
+        const rOuter = rInner + norm * (maxRadius - rInner);
+        mpCtx2d.beginPath();
+        mpCtx2d.moveTo(cx + Math.cos(angle) * rInner, cy + Math.sin(angle) * rInner);
+        mpCtx2d.lineTo(cx + Math.cos(angle) * rOuter, cy + Math.sin(angle) * rOuter);
+        mpCtx2d.stroke();
+      }
+    }
+
+    function mpRenderVisualizerFrame() {
+      if (!musicBox || !modal || musicBox.classList.contains("hidden") || modal.classList.contains("hidden")) {
+        mpVizRafId = null;
+        return;
+      }
+      mpResizeCanvas();
+      const w = mpCanvas.width;
+      const h = mpCanvas.height;
+      mpCtx2d.clearRect(0, 0, w, h);
+
+      const palette = MP_THEME_COLORS[mpState.theme] || MP_THEME_COLORS.midnight;
+      if (mpAnalyser && mpState.isPlaying) {
+        if (mpState.vizMode === "waveform" && mpTimeData) mpAnalyser.getByteTimeDomainData(mpTimeData);
+        else if (mpFreqData) mpAnalyser.getByteFrequencyData(mpFreqData);
+      }
+
+      if (mpState.vizMode === "waveform") mpDrawWaveform(w, h, palette.c1, palette.c2);
+      else if (mpState.vizMode === "circular") mpDrawCircular(w, h, palette.c1, palette.c2);
+      else mpDrawBars(w, h, palette.c1, palette.c2);
+
+      mpVizRafId = requestAnimationFrame(mpRenderVisualizerFrame);
+    }
+
+    function mpStartVisualizerLoop() {
+      if (mpVizRafId !== null) cancelAnimationFrame(mpVizRafId);
+      mpVizRafId = requestAnimationFrame(mpRenderVisualizerFrame);
+    }
+
+    function mpStopVisualizerLoop() {
+      if (mpVizRafId !== null) {
+        cancelAnimationFrame(mpVizRafId);
+        mpVizRafId = null;
+      }
+    }
+
+    const MP_BUILTIN_STREAM_TRACKS = [
+      { id: "stream-55", title: "Surah Ar-Rahman", artist: "Murottal · Mishary Alafasy", album: "Fazz Celestia Stream", url: "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/55.mp3", lrcText: "", sizeMb: "", isStreamOnly: true },
+      { id: "stream-36", title: "Surah Yasin",     artist: "Murottal · Mishary Alafasy", album: "Fazz Celestia Stream", url: "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/36.mp3", lrcText: "", sizeMb: "", isStreamOnly: true },
+      { id: "stream-67", title: "Surah Al-Mulk",   artist: "Murottal · Mishary Alafasy", album: "Fazz Celestia Stream", url: "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/67.mp3", lrcText: "", sizeMb: "", isStreamOnly: true },
+      { id: "stream-112", title: "Surah Al-Ikhlas", artist: "Murottal · Mishary Alafasy", album: "Fazz Celestia Stream", url: "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/112.mp3", lrcText: "", sizeMb: "", isStreamOnly: true }
+    ];
+
+    async function mpRestoreLibrary() {
+      try {
+        const records = await mpDbLoadAllTracks();
+        const recordMap = new Map(records.map((r) => [r.id, r]));
+        let orderedIds = [];
+        try { orderedIds = JSON.parse(localStorage.getItem(MP_ORDER_KEY) || "[]"); } catch (_) {}
+
+        const orderedRecords = [];
+        const usedIds = new Set();
+
+        if (Array.isArray(orderedIds)) {
+          orderedIds.forEach((id) => {
+            if (recordMap.has(id) && !usedIds.has(id)) {
+              orderedRecords.push(recordMap.get(id));
+              usedIds.add(id);
+            }
+          });
+        }
+
+        records
+          .filter((r) => !usedIds.has(r.id))
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
+          .forEach((r) => orderedRecords.push(r));
+
+        const hydratedLocal = orderedRecords.map(mpHydrateRecord);
+        mpState.playlist = hydratedLocal.length > 0 ? hydratedLocal : [...MP_BUILTIN_STREAM_TRACKS];
+        mpRenderPlaylist();
+
+        if (mpState.playlist.length > 0) {
+          mpLoadTrack(0, false);
+        }
+      } catch (_) {
+        mpState.playlist = [...MP_BUILTIN_STREAM_TRACKS];
+        mpRenderPlaylist();
+        if (mpState.playlist.length > 0) mpLoadTrack(0, false);
+      }
+    }
+
+    try {
+      const savedTheme = localStorage.getItem(MP_THEME_KEY);
+      if (savedTheme && MP_THEME_COLORS[savedTheme]) mpSetTheme(savedTheme);
+      const savedViz = localStorage.getItem(MP_VIZ_KEY);
+      if (savedViz && ["bars", "waveform", "circular"].includes(savedViz)) mpState.vizMode = savedViz;
+      const savedVol = parseFloat(localStorage.getItem(MP_VOL_KEY));
+      if (Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1) {
+        mpVolumeBar.value = savedVol;
+        mpAudio.volume = savedVol;
+      } else {
+        mpAudio.volume = 0.85;
+      }
+    } catch (_) {
+      mpAudio.volume = 0.85;
+    }
+
+    mpSyncVizButtons();
+    mpUpdateSleepUI();
+    mpLoadEq();
+    mpBuildEqUI();
+    mpRestoreLibrary();
+
+    /* ================= MENU DATA & MODAL ================= */
+    const menuData = {
+      'smartquranic': { code: 'Menu 01', title: 'Fazz Smart Quranic', icon: 'book-open-check', desc: 'Baca Al-Qur\'an dengan tampilan nyaman, terjemahan, telaah sastratika, serta pencarian ayat berdasarkan topik atau kata kunci.', features: ['Pencarian ayat dan surat secara instan','Tampilan terjemahan dan catatan tafsir ringkas','Penanda ayat terakhir dibaca (bookmark)'] },
+      'khatam-bareng': { code: 'Menu 02', title: 'Khatam Bareng', icon: 'users', desc: 'Kelola target khatam bersama kelompok atau keluarga dengan pembagian juz dan pemantauan progres harian.', features: ['Pembagian juz otomatis untuk peserta','Indikator persentase penyelesaian khatam','Pengingat giliran tilawah harian'] },
+      'belajar-faroid': { code: 'Menu 03', title: 'Belajar Faroid', icon: 'scale', desc: 'Pelajari dasar-dasar ilmu waris Islam beserta contoh kasus dan simulasi pembagian porsi ahli waris.', features: ['Materi pengenalan ahli waris dan ashobah','Simulasi pembagian harta waris terstruktur','Ringkasan aturan dan pengecualian umum'] },
+      'belajar-huruf-hijaiyah': { code: 'Menu 04', title: 'Belajar Huruf Hijaiyah', icon: 'languages', desc: 'Kenali huruf hijaiyah dari awal, perubahan bentuk di awal/tengah/akhir kata, harakat, hingga latihan makhraj.', features: ['Kartu huruf hijaiyah lengkap dengan harakat','Contoh bentuk sambung huruf dalam kata','Kuis pengenalan huruf interaktif'] },
+      'belajar-sholat': { code: 'Menu 05', title: 'Belajar Sholat', icon: 'moon-star', desc: 'Panduan langkah demi langkah gerakan, bacaan sholat, syarat sah, dan rukun sholat wajib maupun sunnah.', features: ['Urutan gerakan dan bacaan tiap rakaat','Panduan doa setelah sholat dan dzikir','Catatan sunnah dan hal yang membatalkan'] },
+      'tahfidz-digital': { code: 'Menu 06', title: 'Tahfidz Digital', icon: 'award', desc: 'Catat setoran hafalan baru, jadwal muraja\'ah rutin, dan pantau perkembangan hafalan per surat atau per ayat.', features: ['Log setoran hafalan dan jadwal muraja\'ah','Rekap capaian per juz dan surat','Catatan evaluasi kualitas hafalan'] },
+      'fazz-messenger': { code: 'Menu 07', title: 'Fazz Messenger', icon: 'message-circle', desc: 'Ruang percakapan untuk koordinasi cepat, diskusi kelompok dan berbagi pembaruan dalam komunitas Fazz Celestia.', features: ['Ruang obrolan langsung dan grup diskusi','Penanda pesan penting dan pengumuman', 'Ngobrol dengan Fazz AI Assistant','Tampilan ringkas dan responsif'] },
+      'fazz-agroclimate': { code: 'Menu 08', title: 'Fazz AgroClimate', icon: 'sprout', desc: 'Pantau informasi cuaca, suhu, curah hujan, dan rekomendasi agrikultur berbasis kondisi iklim sekitar.', features: ['Ringkasan kondisi cuaca dan kelembapan','Prakiraan jangka pendek untuk aktivitas tanam','Cek penyakit tanaman dengan Dokter AI'] },
+      'music-player': { code: 'Menu 09', title: 'Music Player', icon: 'music', desc: 'Putar murottal atau audio lokal dengan visualizer multi-mode, 5-band equalizer, lirik LRC tersinkronisasi, dan sleep timer.', features: []},
+      'kisah-nabi': { code: 'Menu 10', title: 'Kisah Para Nabi', icon: 'users', desc: 'Jelajahi perjalanan penuh makna para nabi—dari kesabaran, keberanian, hingga rasa syukur—dalam cerita yang mudah dipahami segala usia.', features: []},
+      'raport-tk': { code: 'Menu 11', title: 'Raport TK/PAUD', icon: 'graduation-cap', desc: 'Raport TK/PAUD adalah fitur smart report yang dirancang untuk membantu pendidik menyusun narasi capaian perkembangan peserta didik secara lebih cepat, rapi, dan personal dengan dukungan Gemini AI. Melalui fitur ini, guru dapat mengolah catatan observasi harian, kegiatan belajar, maupun poin perkembangan anak menjadi narasi laporan yang terstruktur, hangat, dan mudah dipahami oleh orang tua.', features: []}
+    };
 
     function openModal(key) {
       const item = menuData[key];
@@ -1864,13 +3568,22 @@
       agroBox.classList.add('hidden');
       musicBox.classList.add('hidden');
       standardBox.classList.add('hidden');
+      mpStopVisualizerLoop();
 
       if (key === 'smartquranic') { quranBox.classList.remove('hidden'); renderQuranUI(); }
       else if (key === 'khatam-bareng') { khatamBox.classList.remove('hidden'); renderKhatamUI(); }
       else if (key === 'belajar-sholat') { sholatBox.classList.remove('hidden'); renderSholatUI(); }
       else if (key === 'tahfidz-digital') { tahfidzBox.classList.remove('hidden'); renderTahfidzUI(); }
       else if (key === 'fazz-agroclimate') { agroBox.classList.remove('hidden'); renderAgroUI(); }
-      else if (key === 'music-player') { musicBox.classList.remove('hidden'); renderMusicUI(); }
+      else if (key === 'music-player') {
+        musicBox.classList.remove('hidden');
+        mpRenderPlaylist();
+        if (mpState.currentIndex !== -1 && mpState.playlist[mpState.currentIndex]) {
+          mpUpdateNowPlaying(mpState.playlist[mpState.currentIndex]);
+          mpRenderLyrics(mpState.playlist[mpState.currentIndex]);
+        }
+        mpStartVisualizerLoop();
+      }
       else if (item.features && item.features.length > 0) {
         standardBox.classList.remove('hidden');
         const featuresList = document.getElementById('modal-features');
@@ -1894,6 +3607,7 @@
     }
 
     function closeModal() {
+      mpStopVisualizerLoop();
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
@@ -1989,17 +3703,19 @@
       } else if (activeKey === 'raport-tk') {
         window.open('https://fasawwa-ahmadi-aqna.github.io/raport/', '_blank', 'noopener,noreferrer');
       } else if (activeKey === 'music-player') {
-        const tracks = getMusicTracks();
-        const current = tracks[musicIndex];
-        statusBanner.textContent = `Music Player: ${current ? current.title : 'belum ada track'} — status ${musicPlaying ? 'memutar' : 'jeda'}.`;
+        const current = mpState.currentIndex !== -1 ? mpState.playlist[mpState.currentIndex] : null;
+        statusBanner.textContent = `Music Player: ${current ? current.title : 'belum ada track'} — status ${mpState.isPlaying ? 'memutar' : 'jeda'} (${mpState.playlist.length} lagu).`;
+        statusBanner.classList.remove('hidden');
       } else {
         statusBanner.textContent = `Modul "${menuData[activeKey].title}" siap dihubungkan ke rute atau halaman fitur Anda.`;
+        statusBanner.classList.remove('hidden');
       }
-      statusBanner.classList.remove('hidden');
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (mpLrcModal.classList.contains('open')) { mpCloseLrcModal(); return; }
+        if (mpEditModal.classList.contains('open')) { mpCloseEditModal(); return; }
         if (!modal.classList.contains('hidden')) closeModal();
         if (!storyModal.classList.contains('hidden')) closeStoryModal();
       }
