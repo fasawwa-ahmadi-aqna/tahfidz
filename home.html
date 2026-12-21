@@ -1769,6 +1769,7 @@
       { key: 'khatam-bareng', title: 'Khatam Bareng', icon: 'users', bg: 'rgba(245,158,11,0.15)', border: 'rgba(251,191,36,0.35)', iconColor: '#fcd34d', ring: 1 },
       { key: 'belajar-faroid', title: 'Belajar Faroid', icon: 'scale', bg: 'rgba(99,102,241,0.15)', border: 'rgba(129,140,248,0.35)', iconColor: '#a5b4fc', ring: 1 },
       { key: 'belajar-huruf-hijaiyah', title: 'Huruf Hijaiyah', icon: 'languages', bg: 'rgba(6,182,212,0.15)', border: 'rgba(34,211,238,0.35)', iconColor: '#67e8f9', ring: 1 },
+		{ key: 'jadwal-shalat', title: 'Jadwal Shalat', icon: 'clock', bg: 'rgba(99,102,241,0.15)', border: 'rgba(129,140,248,0.35)', iconColor: '#a5b4fc', ring: 1 },
       { key: 'belajar-sholat', title: 'Belajar Sholat', icon: 'moon-star', bg: 'rgba(139,92,246,0.15)', border: 'rgba(167,139,250,0.35)', iconColor: '#c4b5fd', ring: 2 },
       { key: 'tahfidz-digital', title: 'Tahfidz Digital', icon: 'award', bg: 'rgba(244,63,94,0.15)', border: 'rgba(251,113,133,0.35)', iconColor: '#fda4af', ring: 2 },
       { key: 'fazz-agroclimate', title: 'Agro Climate', icon: 'sprout', bg: 'rgba(20,184,166,0.15)', border: 'rgba(45,212,191,0.35)', iconColor: '#5eead4', ring: 2 },
@@ -3565,6 +3566,7 @@
       'fazz-agroclimate': { code: 'Menu 08', title: 'Fazz AgroClimate', icon: 'sprout', desc: 'Pantau informasi cuaca, suhu, curah hujan, dan rekomendasi agrikultur berbasis kondisi iklim sekitar.', features: ['Ringkasan kondisi cuaca dan kelembapan','Prakiraan jangka pendek untuk aktivitas tanam','Cek penyakit tanaman dengan Dokter AI'] },
       'music-player': { code: 'Menu 09', title: 'Music Player', icon: 'music', desc: 'Putar murottal atau audio lokal dengan visualizer multi-mode, 5-band equalizer, lirik LRC tersinkronisasi, dan sleep timer.', features: []},
       'kisah-nabi': { code: 'Menu 10', title: 'Kisah Para Nabi', icon: 'users', desc: 'Jelajahi perjalanan penuh makna para nabi—dari kesabaran, keberanian, hingga rasa syukur—dalam cerita yang mudah dipahami segala usia.', features: []},
+	  'jadwal-shalat': { code: 'Menu 12', title: 'Jadwal Shalat', icon: 'clock', desc: 'Aplikasi jadwal shalat digital yang memudahkanmu mengecek waktu shalat harian baik dengan memilih kota tertentu maupun mendeteksi lokasi GPS secara otomatis saat bepergian.', features: []},	
       'raport-tk': { code: 'Menu 11', title: 'Raport TK/PAUD', icon: 'graduation-cap', desc: 'Raport TK/PAUD adalah fitur smart report yang dirancang untuk membantu pendidik menyusun narasi capaian perkembangan peserta didik secara lebih cepat, rapi, dan personal dengan dukungan Gemini AI. Melalui fitur ini, guru dapat mengolah catatan observasi harian, kegiatan belajar, maupun poin perkembangan anak menjadi narasi laporan yang terstruktur, hangat, dan mudah dipahami oleh orang tua.', features: []}
     };
 
@@ -3719,6 +3721,8 @@
         window.open('https://fasawwa-ahmadi-aqna.github.io/nabi/', '_blank', 'noopener,noreferrer');
       } else if (activeKey === 'raport-tk') {
         window.open('https://fasawwa-ahmadi-aqna.github.io/raport/', '_blank', 'noopener,noreferrer');
+	  } else if (activeKey === 'jadwal-shalat') {
+        window.open('https://fasawwa-ahmadi-aqna.github.io/tahfidz/jadwal.html', '_blank', 'noopener,noreferrer');	  
       } else if (activeKey === 'music-player') {
         const current = mpState.currentIndex !== -1 ? mpState.playlist[mpState.currentIndex] : null;
         statusBanner.textContent = `Music Player: ${current ? current.title : 'belum ada track'} — status ${mpState.isPlaying ? 'memutar' : 'jeda'} (${mpState.playlist.length} lagu).`;
