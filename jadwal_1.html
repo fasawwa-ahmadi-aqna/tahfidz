@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fazz Mawaqit — Jadwal Waktu Sholat Astronomi</title>
+  <link rel="icon" type="image/png" href="logo_fazz.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060911',
+            surface: '#0d1322',
+            emeraldGlow: '#10b981',
+            goldAccent: '#f59e0b',
+          },
+          animation: {
+            'float-slow': 'floatSlow 9s ease-in-out infinite',
+            'float-delayed': 'floatSlow 11s ease-in-out 2s infinite',
+            'pulse-ring': 'pulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+            'fade-up': 'fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+              '50%': { transform: 'translate3d(16px, -22px, 0) scale(1.06)' },
+            },
+            pulseRing: {
+              '0%': { transform: 'scale(0.95)', opacity: '0.75' },
+              '70%': { transform: 'scale(1.35)', opacity: '0' },
+              '100%': { transform: 'scale(1.35)', opacity: '0' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(14px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060911;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(13, 19, 34, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: rgba(17, 25, 45, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.28s ease,
+                  background-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(21, 31, 56, 0.78);
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.65);
+    }
+    .active-prayer-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(245, 158, 11, 0.08)) !important;
+      border-color: rgba(16, 185, 129, 0.55) !important;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25), 0 18px 36px -14px rgba(16, 185, 129, 0.32);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Ambient Animated Background -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-24 h-96 w-96 rounded-full bg-emerald-500/15 blur-[120px] animate-float-slow"></div>
+    <div class="absolute top-1/3 -right-28 h-[28rem] w-[28rem] rounded-full bg-amber-500/10 blur-[130px] animate-float-delayed"></div>
+    <div class="absolute -bottom-32 left-1/3 h-96 w-96 rounded-full bg-teal-500/10 blur-[120px] animate-float-slow"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- Top Navigation / Header Bar -->
+    <header class="glass-panel rounded-2xl px-5 py-4 mb-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between animate-fade-up">
+      <div class="flex items-center gap-3.5">
+        <div class="relative flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 shadow-lg shadow-emerald-500/20">
+          <i data-lucide="moon-star" class="h-6 w-6 stroke-[2.2]"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-extrabold tracking-tight text-white">Fazz Mawaqit<span class="text-emerald-400">.</span></h1>
+            <span id="source-badge" class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+              Jadwal Shalat
+            </span>
+          </div>
+          <p id="gregorian-date" class="text-xs text-slate-400 mt-0.5">Memuat tanggal...</p>
+        </div>
+      </div>
+
+      <!-- Controls: GPS, City, Method, Reminder, Audio Test -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="gps-btn" type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/15 px-3.5 py-2 text-xs sm:text-sm font-semibold text-emerald-200 hover:bg-emerald-500/25 hover:border-emerald-400 transition cursor-pointer">
+          <i id="gps-icon" data-lucide="locate-fixed" class="h-4 w-4 text-emerald-300"></i>
+          <span id="gps-text">Lokasi GPS</span>
+        </button>
+
+        <div class="relative flex items-center">
+          <i data-lucide="map-pin" class="pointer-events-none absolute left-3 h-4 w-4 text-emerald-400"></i>
+          <select id="city-select" aria-label="Pilih Kota"
+            class="appearance-none rounded-xl bg-slate-900/90 border border-white/10 pl-9 pr-8 py-2 text-xs sm:text-sm font-medium text-slate-100 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 cursor-pointer transition">
+            <option value="semarang" selected>Semarang, ID</option>
+            <option value="jakarta">Jakarta, ID</option>
+            <option value="bandung">Bandung, ID</option>
+            <option value="surabaya">Surabaya, ID</option>
+            <option value="yogyakarta">Yogyakarta, ID</option>
+            <option value="makassar">Makassar, ID</option>
+            <option value="medan">Medan, ID</option>
+          </select>
+          <i data-lucide="chevron-down" class="pointer-events-none absolute right-2.5 h-4 w-4 text-slate-400"></i>
+        </div>
+
+        <div class="relative flex items-center">
+          <i data-lucide="sliders-horizontal" class="pointer-events-none absolute left-3 h-4 w-4 text-amber-400"></i>
+          <select id="method-select" aria-label="Metode Perhitungan"
+            class="appearance-none rounded-xl bg-slate-900/90 border border-white/10 pl-9 pr-8 py-2 text-xs sm:text-sm font-medium text-slate-100 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 cursor-pointer transition">
+            <option value="kemenag" selected>Kemenag RI (20° / 18°)</option>
+            <option value="mwl">MWL (18° / 17°)</option>
+            <option value="isna">ISNA (15° / 15°)</option>
+          </select>
+          <i data-lucide="chevron-down" class="pointer-events-none absolute right-2.5 h-4 w-4 text-slate-400"></i>
+        </div>
+
+        <!-- Reminder + Browser Notification + Auto Adzan Toggle -->
+        <button id="reminder-btn" type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2 text-xs sm:text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20 transition cursor-pointer">
+          <i id="reminder-icon" data-lucide="volume-2" class="h-4 w-4 text-emerald-400"></i>
+          <span id="reminder-text">Adzan & Notif Aktif</span>
+        </button>
+
+        <!-- Test / Stop Adzan Sound -->
+        <button id="audio-action-btn" type="button"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-900/90 px-3 py-2 text-xs sm:text-sm font-medium text-amber-300 hover:border-amber-400/40 hover:bg-amber-500/10 transition cursor-pointer">
+          <i id="audio-action-icon" data-lucide="play" class="h-4 w-4"></i>
+          <span id="audio-action-text">Tes Adzan</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Adzan Alert Banner -->
+    <div id="adzan-alert-banner"
+      class="hidden glass-panel border-amber-400/45 bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-amber-500/20 rounded-2xl px-5 py-3.5 mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 animate-fade-up">
+      <div class="flex items-center gap-3">
+        <span class="relative flex h-3 w-3 shrink-0">
+          <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-400"></span>
+        </span>
+        <div>
+          <p id="adzan-alert-title" class="text-sm font-bold text-white">Waktu Sholat Telah Tiba</p>
+          <p id="adzan-alert-sub" class="text-xs text-amber-200/90">Suara adzan sedang diputar...</p>
+        </div>
+      </div>
+      <button id="stop-adzan-banner-btn" type="button"
+        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40 px-3.5 py-1.5 text-xs font-bold text-amber-200 hover:bg-amber-400/30 transition cursor-pointer">
+        <i data-lucide="square" class="h-3.5 w-3.5"></i>
+        <span>Hentikan Suara</span>
+      </button>
+    </div>
+
+    <!-- Location Title Banner -->
+    <section aria-label="Informasi Lokasi Terkini"
+      class="glass-panel rounded-2xl px-5 py-3.5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-emerald-500/20 animate-fade-up"
+      style="animation-delay: 45ms;">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+          <i data-lucide="navigation" class="h-4 w-4"></i>
+        </div>
+        <h2 id="location-banner-title" class="text-sm sm:text-base font-bold text-white leading-snug">
+          Anda Sedang Berada di <span class="text-emerald-300">Semarang, Jawa Tengah</span> dengan ketinggian <span class="text-amber-300 font-mono">15 m MDPL</span>
+        </h2>
+      </div>
+      <span id="gps-accuracy-badge" class="text-[11px] font-mono text-slate-400 shrink-0">
+        Koordinat Referensi
+      </span>
+    </section>
+
+    <!-- Hero Countdown & Live Clock Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6 animate-fade-up" style="animation-delay: 80ms;">
+      <div class="lg:col-span-8 glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between">
+        <div class="absolute -right-12 -top-12 h-56 w-56 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+            </span>
+            <span>Waktu Berikutnya</span>
+          </div>
+          <span id="hijri-badge" class="text-xs font-medium text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-full px-3 py-1">
+            — Hijriyah
+          </span>
+        </div>
+
+        <div class="my-6 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div>
+            <p class="text-sm text-slate-400 mb-1">Menuju waktu</p>
+            <div class="flex items-baseline gap-3">
+              <h2 id="next-prayer-name" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">Subuh</h2>
+              <span id="next-prayer-time" class="font-mono text-xl sm:text-2xl font-semibold text-emerald-400 tabular-nums">04:00</span>
+            </div>
+          </div>
+
+          <div class="sm:text-right">
+            <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Sisa Waktu</p>
+            <div id="countdown-display" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+              00:00:00
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span id="prev-prayer-label">Sebelumnya: —</span>
+            <span id="progress-percent" class="font-mono text-emerald-300">0%</span>
+            <span id="next-prayer-label">Berikutnya: —</span>
+          </div>
+          <div class="h-2.5 w-full rounded-full bg-slate-800/90 overflow-hidden p-0.5 border border-white/5">
+            <div id="day-progress-bar"
+              class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-300 transition-all duration-700 ease-out"
+              style="width: 15%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-slate-400 text-xs mb-3">
+            <span class="uppercase tracking-wider font-semibold">Waktu Lokal</span>
+            <span id="timezone-label" class="font-mono text-slate-300 bg-white/5 px-2 py-0.5 rounded-md">WIB</span>
+          </div>
+          <div id="live-clock" class="font-mono text-4xl sm:text-5xl font-bold tracking-tight text-white tabular-nums">
+            00:00:00
+          </div>
+          <p id="coord-label" class="text-xs text-slate-400 mt-2 font-mono">6.9666° S, 110.4196° E</p>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="clock-alert" class="h-3.5 w-3.5 text-teal-400"></i> Imsak
+            </span>
+            <span id="imsak-time" class="font-mono font-semibold text-teal-300 tabular-nums">03:50</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="sunrise" class="h-3.5 w-3.5 text-amber-400"></i> Terbit (Syuruq)
+            </span>
+            <span id="syuruq-time" class="font-mono font-semibold text-slate-200 tabular-nums">05:30</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="mountain" class="h-3.5 w-3.5 text-amber-300"></i> Ketinggian
+            </span>
+            <span id="altitude-label" class="font-mono font-semibold text-slate-200 tabular-nums">15 m MDPL</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="compass" class="h-3.5 w-3.5 text-emerald-400"></i> Arah Kiblat
+            </span>
+            <span id="qibla-label" class="font-mono font-semibold text-slate-200 tabular-nums">293° (Barat Laut)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Daily Prayer Cards Grid (Imsak + 5 Sholat Wajib) -->
+    <section class="mb-6 animate-fade-up" style="animation-delay: 160ms;">
+      <div class="flex items-center justify-between mb-3.5">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Jadwal Imsak & Sholat Wajib Hari Ini</h3>
+        <span id="notif-status-note" class="text-xs text-slate-500">Notifikasi & adzan otomatis saat masuk waktu</span>
+      </div>
+
+      <div id="prayer-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+    </section>
+
+    <footer class="glass-panel rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 animate-fade-up" style="animation-delay: 240ms;">
+      <p>Perhitungan berbasis posisi matahari astronomis (Imsak = 10 menit sebelum Subuh); sesuaikan ihthiyat (±2 menit) dengan masjid setempat.</p>
+      <span class="font-mono text-[11px] text-slate-500">Fazz Mawaqit</span>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 opacity-0 transition-all duration-300 glass-panel border-emerald-500/40 rounded-2xl px-4 py-3 flex items-center gap-3 shadow-2xl">
+    <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+      <i data-lucide="sparkles" class="h-4 w-4"></i>
+    </div>
+    <p id="toast-msg" class="text-xs sm:text-sm font-medium text-slate-100"></p>
+  </div>
+
+  <script>
+    const ADZAN_AUDIO_URL = {
+      default: 'adzan.mp3',
+      subuh: 'adzan.mp3'
+    };
+
+    const CITIES = {
+      semarang: { name: 'Semarang, ID', placeTitle: 'Semarang, Jawa Tengah', lat: -6.9666, lon: 110.4196, altitude: 15, tz: 'WIB', ianaTz: 'Asia/Jakarta' },
+      jakarta: { name: 'Jakarta, ID', placeTitle: 'Jakarta, DKI Jakarta', lat: -6.2088, lon: 106.8456, altitude: 8, tz: 'WIB', ianaTz: 'Asia/Jakarta' },
+      bandung: { name: 'Bandung, ID', placeTitle: 'Bandung, Jawa Barat', lat: -6.9175, lon: 107.6191, altitude: 768, tz: 'WIB', ianaTz: 'Asia/Jakarta' },
+      surabaya: { name: 'Surabaya, ID', placeTitle: 'Surabaya, Jawa Timur', lat: -7.2575, lon: 112.7521, altitude: 5, tz: 'WIB', ianaTz: 'Asia/Jakarta' },
+      yogyakarta: { name: 'Yogyakarta, ID', placeTitle: 'Yogyakarta, DI Yogyakarta', lat: -7.7956, lon: 110.3695, altitude: 114, tz: 'WIB', ianaTz: 'Asia/Jakarta' },
+      makassar: { name: 'Makassar, ID', placeTitle: 'Makassar, Sulawesi Selatan', lat: -5.1477, lon: 119.4327, altitude: 10, tz: 'WITA', ianaTz: 'Asia/Makassar' },
+      medan: { name: 'Medan, ID', placeTitle: 'Medan, Sumatera Utara', lat: 3.5952, lon: 98.6722, altitude: 25, tz: 'WIB', ianaTz: 'Asia/Jakarta' }
+    };
+
+    const METHODS = {
+      kemenag: { fajrAngle: 20, ishaAngle: 18, asharFactor: 1 },
+      mwl:     { fajrAngle: 18, ishaAngle: 17, asharFactor: 1 },
+      isna:    { fajrAngle: 15, ishaAngle: 15, asharFactor: 1 }
+    };
+
+    const PRAYERS = [
+      { key: 'Imsak',   arabic: 'الإمساك', icon: 'clock-alert', desc: '10 mnt sebelum Subuh' },
+      { key: 'Subuh',   arabic: 'الفجر',   icon: 'sunrise',     desc: 'Awal fajar shadiq' },
+      { key: 'Dzuhur',  arabic: 'الظهر',   icon: 'sun',         desc: 'Matahari tergelincir' },
+      { key: 'Ashar',   arabic: 'العصر',   icon: 'sunset',      desc: 'Bayangan memanjang' },
+      { key: 'Maghrib', arabic: 'المغرب',  icon: 'flame',       desc: 'Matahari terbenam' },
+      { key: 'Isya',    arabic: 'العشاء',  icon: 'moon',        desc: 'Mega merah hilang' }
+    ];
+
+    let state = {
+      mode: 'city',
+      city: 'semarang',
+      method: 'kemenag',
+      reminder: true,
+      gps: null,
+      triggeredKeys: new Set(),
+      isPlayingAdzan: false
+    };
+
+    const citySelect = document.getElementById('city-select');
+    const methodSelect = document.getElementById('method-select');
+    const reminderBtn = document.getElementById('reminder-btn');
+    const gpsBtn = document.getElementById('gps-btn');
+    const audioActionBtn = document.getElementById('audio-action-btn');
+    const stopAdzanBannerBtn = document.getElementById('stop-adzan-banner-btn');
+
+    // --- Audio Engine ---
+    let htmlAudio = null;
+    let synthCtx = null;
+    let synthTimers = [];
+    let synthStopTimeout = null;
+
+    function unlockAudioContext() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!synthCtx) synthCtx = new AudioCtx();
+        if (synthCtx.state === 'suspended') {
+          synthCtx.resume();
+        }
+      } catch {}
+    }
+
+    function stopAdzanSound(silent = false) {
+      if (htmlAudio) {
+        htmlAudio.pause();
+        htmlAudio.currentTime = 0;
+        htmlAudio = null;
+      }
+      synthTimers.forEach((id) => clearTimeout(id));
+      synthTimers = [];
+      if (synthStopTimeout) {
+        clearTimeout(synthStopTimeout);
+        synthStopTimeout = null;
+      }
+      if (synthCtx && synthCtx.state === 'running') {
+        synthCtx.close().catch(() => {});
+        synthCtx = null;
+      }
+
+      state.isPlayingAdzan = false;
+      document.getElementById('adzan-alert-banner').classList.add('hidden');
+      document.getElementById('audio-action-text').textContent = 'Tes Adzan';
+      document.getElementById('audio-action-icon').setAttribute('data-lucide', 'play');
+      lucide.createIcons();
+
+      if (!silent) {
+        showToast('Suara adzan dihentikan');
+      }
+    }
+
+    function playSynthesizedAdzanChime(prayerName, onDone) {
+      unlockAudioContext();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        onDone?.();
+        return;
+      }
+
+      synthCtx = synthCtx || new AudioCtx();
+      if (synthCtx.state === 'suspended') {
+        synthCtx.resume().catch(() => {});
+      }
+
+      const motif = prayerName === 'Subuh'
+        ? [293.66, 329.63, 392.00, 440.00, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66]
+        : [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66, 261.63];
+
+      let offsetSec = 0;
+      motif.forEach((freq, idx) => {
+        const noteDur = idx === motif.length - 1 ? 1.1 : 0.45;
+        const timerId = setTimeout(() => {
+          if (!state.isPlayingAdzan || !synthCtx) return;
+          const now = synthCtx.currentTime;
+          const osc = synthCtx.createOscillator();
+          const gain = synthCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + noteDur);
+
+          osc.connect(gain);
+          gain.connect(synthCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + noteDur + 0.03);
+        }, offsetSec * 1000);
+
+        synthTimers.push(timerId);
+        offsetSec += noteDur + 0.08;
+      });
+
+      synthStopTimeout = setTimeout(() => {
+        if (state.isPlayingAdzan) {
+          stopAdzanSound(true);
+          onDone?.();
+        }
+      }, (offsetSec + 0.4) * 1000);
+    }
+
+    function triggerAdzanPlayback(prayerName, timeStr) {
+      if (!state.reminder) return;
+      unlockAudioContext();
+
+      stopAdzanSound(true);
+      state.isPlayingAdzan = true;
+
+      const banner = document.getElementById('adzan-alert-banner');
+      document.getElementById('adzan-alert-title').textContent = `Telah Masuk Waktu Sholat ${prayerName} (${timeStr})`;
+      document.getElementById('adzan-alert-sub').textContent =
+        prayerName === 'Subuh' ? 'Ash-shalatu khairun minan naum • Suara adzan aktif' : 'Hayya ‘alash-shalah • Suara adzan aktif';
+      banner.classList.remove('hidden');
+
+      document.getElementById('audio-action-text').textContent = 'Stop Suara';
+      document.getElementById('audio-action-icon').setAttribute('data-lucide', 'square');
+      lucide.createIcons();
+
+      const customUrl = (prayerName === 'Subuh' && ADZAN_AUDIO_URL.subuh)
+        ? ADZAN_AUDIO_URL.subuh
+        : ADZAN_AUDIO_URL.default;
+
+      if (customUrl) {
+        htmlAudio = new Audio(customUrl);
+        htmlAudio.onended = () => stopAdzanSound(true);
+        htmlAudio.onerror = () => {
+          htmlAudio = null;
+          playSynthesizedAdzanChime(prayerName);
+        };
+        htmlAudio.play().catch(() => {
+          htmlAudio = null;
+          playSynthesizedAdzanChime(prayerName);
+        });
+      } else {
+        playSynthesizedAdzanChime(prayerName);
+      }
+    }
+
+    // --- Browser Notification API ---
+    async function requestBrowserNotificationPermission() {
+      if (!('Notification' in window)) return 'unsupported';
+      if (Notification.permission === 'granted') return 'granted';
+      if (Notification.permission === 'denied') return 'denied';
+      try {
+        return await Notification.requestPermission();
+      } catch {
+        return 'denied';
+      }
+    }
+
+    function sendBrowserNotification(prayerName, timeStr, placeTitle) {
+      if (!state.reminder || !('Notification' in window)) return;
+      if (Notification.permission !== 'granted') return;
+
+      const isImsak = prayerName === 'Imsak';
+      try {
+        const notif = new Notification(
+          isImsak ? `Waktu Imsak — ${timeStr}` : `Waktu Sholat ${prayerName} — ${timeStr}`,
+          {
+            body: isImsak
+              ? `Telah masuk waktu Imsak di ${placeTitle}. Bersiap menuju waktu Subuh.`
+              : `Telah masuk waktu ${prayerName} di ${placeTitle}.`,
+            tag: `mawaqit-${prayerName.toLowerCase()}-${timeStr}`,
+            renotify: true
+          }
+        );
+        notif.onclick = () => {
+          window.focus();
+          notif.close();
+        };
+      } catch {}
+    }
+
+    function updateNotifStatusNote() {
+      const note = document.getElementById('notif-status-note');
+      if (!state.reminder) {
+        note.textContent = 'Pengingat, notifikasi & suara adzan dimatikan';
+        return;
+      }
+      if (!('Notification' in window)) {
+        note.textContent = 'Adzan otomatis aktif (notifikasi browser tidak didukung)';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        note.textContent = 'Notifikasi browser & adzan otomatis aktif';
+      } else if (Notification.permission === 'denied') {
+        note.textContent = 'Adzan aktif • Izinkan notifikasi di pengaturan browser';
+      } else {
+        note.textContent = 'Klik tombol pengingat untuk mengizinkan notifikasi browser';
+      }
+    }
+
+    // --- Astronomy & Location Engine ---
+    const deg2rad = (d) => (d * Math.PI) / 180;
+    const rad2deg = (r) => (r * 180) / Math.PI;
+    const normDeg = (d) => ((d % 360) + 360) % 360;
+
+    function formatCoords(lat, lon) {
+      const latDir = lat >= 0 ? 'N' : 'S';
+      const lonDir = lon >= 0 ? 'E' : 'W';
+      return `${Math.abs(lat).toFixed(4)}° ${latDir}, ${Math.abs(lon).toFixed(4)}° ${lonDir}`;
+    }
+
+    function calculateQibla(lat, lon) {
+      const kaabaLat = deg2rad(21.4225);
+      const kaabaLon = deg2rad(39.8262);
+      const userLat = deg2rad(lat);
+      const dLon = kaabaLon - deg2rad(lon);
+
+      const y = Math.sin(dLon) * Math.cos(kaabaLat);
+      const x = Math.cos(userLat) * Math.sin(kaabaLat) -
+                Math.sin(userLat) * Math.cos(kaabaLat) * Math.cos(dLon);
+      const rounded = Math.round(normDeg(rad2deg(Math.atan2(y, x))));
+
+      let cardinal = 'Barat Laut';
+      if (rounded >= 337.5 || rounded < 22.5) cardinal = 'Utara';
+      else if (rounded < 67.5) cardinal = 'Timur Laut';
+      else if (rounded < 112.5) cardinal = 'Timur';
+      else if (rounded < 157.5) cardinal = 'Tenggara';
+      else if (rounded < 202.5) cardinal = 'Selatan';
+      else if (rounded < 247.5) cardinal = 'Barat Daya';
+      else if (rounded < 292.5) cardinal = 'Barat';
+
+      return `${rounded}° (${cardinal})`;
+    }
+
+    function getUtcOffsetHoursForZone(date, ianaTz, fallbackLon) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: ianaTz,
+          timeZoneName: 'shortOffset'
+        }).formatToParts(date);
+        const tzStr = parts.find((p) => p.type === 'timeZoneName')?.value || '';
+        const match = tzStr.match(/GMT([+-]\d{1,2})(?::(\d{2}))?/i);
+        if (match) {
+          const hrs = parseInt(match[1], 10);
+          const mins = match[2] ? parseInt(match[2], 10) : 0;
+          return hrs + (hrs >= 0 ? mins / 60 : -mins / 60);
+        }
+      } catch {}
+      return Math.round(fallbackLon / 15);
+    }
+
+    function detectTimezoneInfo(lon, date = new Date()) {
+      const browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jakarta';
+      if (lon >= 94 && lon <= 142) {
+        if (lon < 114.5) return { short: 'WIB', ianaTz: 'Asia/Jakarta' };
+        if (lon < 130.5) return { short: 'WITA', ianaTz: 'Asia/Makassar' };
+        return { short: 'WIT', ianaTz: 'Asia/Jayapura' };
+      }
+      const parts = new Intl.DateTimeFormat('id-ID', { timeZone: browserTz, timeZoneName: 'short' }).formatToParts(date);
+      const tzPart = parts.find((p) => p.type === 'timeZoneName')?.value || browserTz;
+      return { short: tzPart, ianaTz: browserTz };
+    }
+
+    function getDateKeyInZone(date, ianaTz) {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: ianaTz,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(date);
+    }
+
+    function getJulianDate(date, ianaTz) {
+      const [year, month, day] = getDateKeyInZone(date, ianaTz).split('-').map(Number);
+      let y = year;
+      let m = month;
+      if (m <= 2) {
+        y -= 1;
+        m += 12;
+      }
+      const A = Math.floor(y / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + B - 1524.5;
+    }
+
+    function sunPosition(jd) {
+      const d = jd - 2451545.0;
+      const g = normDeg(357.529 + 0.98560028 * d);
+      const q = normDeg(280.459 + 0.98564736 * d);
+      const L = normDeg(q + 1.915 * Math.sin(deg2rad(g)) + 0.020 * Math.sin(deg2rad(2 * g)));
+      const e = 23.439 - 0.00000036 * d;
+
+      const dec = rad2deg(Math.asin(Math.sin(deg2rad(e)) * Math.sin(deg2rad(L))));
+      const RA = rad2deg(Math.atan2(Math.cos(deg2rad(e)) * Math.sin(deg2rad(L)), Math.cos(deg2rad(L)))) / 15;
+
+      let eqtHours = q / 15 - RA;
+      while (eqtHours > 12) eqtHours -= 24;
+      while (eqtHours < -12) eqtHours += 24;
+
+      return { declination: dec, eqTimeHours: eqtHours };
+    }
+
+    function hourAngleForAltitude(latDeg, decDeg, alphaDeg) {
+      const lat = deg2rad(latDeg);
+      const dec = deg2rad(decDeg);
+      const alpha = deg2rad(alphaDeg);
+      const cosH = (Math.sin(alpha) - Math.sin(lat) * Math.sin(dec)) / (Math.cos(lat) * Math.cos(dec));
+      if (cosH < -1 || cosH > 1) return null;
+      return rad2deg(Math.acos(cosH));
+    }
+
+    function hoursToHHMM(hoursFloat) {
+      const totalMins = Math.round(hoursFloat * 60);
+      const wrapped = ((totalMins % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(wrapped / 60)).padStart(2, '0');
+      const mm = String(wrapped % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function computeAstronomicalSchedule({ lat, lon, altitude = 0, tzOffsetHours, methodKey, date, ianaTz }) {
+      const cfg = METHODS[methodKey] || METHODS.kemenag;
+      const jdBase = getJulianDate(date, ianaTz);
+      const { declination: dec, eqTimeHours: eqt } = sunPosition(jdBase + 0.5 - tzOffsetHours / 24);
+
+      const elevMeters = Math.max(0, Number(altitude) || 0);
+      const dipAngle = 0.0347 * Math.sqrt(elevMeters);
+
+      const dhuhrHours = 12 + tzOffsetHours - lon / 15 - eqt;
+
+      const sunriseHA = hourAngleForAltitude(lat, dec, -(0.8333 + dipAngle));
+      const terbitHours = sunriseHA !== null ? dhuhrHours - sunriseHA / 15 : dhuhrHours - 6;
+      const maghribHours = sunriseHA !== null ? dhuhrHours + sunriseHA / 15 : dhuhrHours + 6;
+
+      const fajrHA = hourAngleForAltitude(lat, dec, -cfg.fajrAngle);
+      const subuhHours = fajrHA !== null ? dhuhrHours - fajrHA / 15 : terbitHours - 1.3;
+
+      // Imsak: 10 menit sebelum Subuh (standar Kemenag RI)
+      const imsakHours = subuhHours - (10 / 60);
+
+      const ishaHA = hourAngleForAltitude(lat, dec, -cfg.ishaAngle);
+      const isyaHours = ishaHA !== null ? dhuhrHours + ishaHA / 15 : maghribHours + 1.2;
+
+      const latRad = deg2rad(lat);
+      const decRad = deg2rad(dec);
+      const shadowAtNoon = Math.tan(Math.abs(latRad - decRad));
+      const asharAltRad = Math.atan(1 / (cfg.asharFactor + shadowAtNoon));
+      const asharHA = hourAngleForAltitude(lat, dec, rad2deg(asharAltRad));
+      const asharHours = asharHA !== null ? dhuhrHours + asharHA / 15 : dhuhrHours + 3.2;
+
+      return {
+        hours: {
+          Imsak: imsakHours,
+          Subuh: subuhHours,
+          Terbit: terbitHours,
+          Dzuhur: dhuhrHours,
+          Ashar: asharHours,
+          Maghrib: maghribHours,
+          Isya: isyaHours
+        },
+        formatted: {
+          Imsak: hoursToHHMM(imsakHours),
+          Subuh: hoursToHHMM(subuhHours),
+          Terbit: hoursToHHMM(terbitHours),
+          Dzuhur: hoursToHHMM(dhuhrHours),
+          Ashar: hoursToHHMM(asharHours),
+          Maghrib: hoursToHHMM(maghribHours),
+          Isya: hoursToHHMM(isyaHours)
+        }
+      };
+    }
+
+    function getTimePartsInZone(date, ianaTz) {
+      const str = new Intl.DateTimeFormat('en-GB', {
+        timeZone: ianaTz,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(date);
+      const [h, m, s] = str.split(':').map(Number);
+      return { h, m, s, formatted: str };
+    }
+
+    function getCurrentLocationContext(now = new Date()) {
+      if (state.mode === 'gps' && state.gps) {
+        const g = state.gps;
+        const tzOffsetHours = getUtcOffsetHoursForZone(now, g.ianaTz, g.lon);
+        const astro = computeAstronomicalSchedule({
+          lat: g.lat,
+          lon: g.lon,
+          altitude: g.altitude ?? 0,
+          tzOffsetHours,
+          methodKey: state.method,
+          date: now,
+          ianaTz: g.ianaTz
+        });
+
+        return {
+          placeTitle: g.placeTitle,
+          altitude: g.altitude,
+          tzShort: g.tzShort,
+          ianaTz: g.ianaTz,
+          coordsStr: g.coordsStr,
+          qibla: g.qibla,
+          times: astro.formatted,
+          hours: astro.hours
+        };
+      }
+
+      const c = CITIES[state.city];
+      const tzOffsetHours = getUtcOffsetHoursForZone(now, c.ianaTz, c.lon);
+      const astro = computeAstronomicalSchedule({
+        lat: c.lat,
+        lon: c.lon,
+        altitude: c.altitude,
+        tzOffsetHours,
+        methodKey: state.method,
+        date: now,
+        ianaTz: c.ianaTz
+      });
+
+      return {
+        placeTitle: c.placeTitle,
+        altitude: c.altitude,
+        tzShort: c.tz,
+        ianaTz: c.ianaTz,
+        coordsStr: formatCoords(c.lat, c.lon),
+        qibla: calculateQibla(c.lat, c.lon),
+        times: astro.formatted,
+        hours: astro.hours
+      };
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+
+    function updateDates() {
+      const ctx = getCurrentLocationContext();
+      const now = new Date();
+      document.getElementById('gregorian-date').textContent =
+        now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: ctx.ianaTz });
+
+      try {
+        const hijri = new Intl.DateTimeFormat('id-ID-u-ca-islamic', {
+          day: 'numeric', month: 'long', year: 'numeric', timeZone: ctx.ianaTz
+        }).format(now);
+        document.getElementById('hijri-badge').textContent = `${hijri} H`;
+      } catch {
+        document.getElementById('hijri-badge').textContent = 'Kalender Hijriyah';
+      }
+    }
+
+    function renderStaticMeta() {
+      const ctx = getCurrentLocationContext();
+      const altText = `${Math.round(ctx.altitude ?? 0)} m MDPL`;
+
+      document.getElementById('location-banner-title').innerHTML =
+        `Anda Sedang Berada di <span class="text-emerald-300">${ctx.placeTitle}</span> dengan ketinggian <span class="text-amber-300 font-mono">${altText}</span>`;
+
+      document.getElementById('timezone-label').textContent = ctx.tzShort;
+      document.getElementById('coord-label').textContent = ctx.coordsStr;
+      document.getElementById('altitude-label').textContent = altText;
+      document.getElementById('qibla-label').textContent = ctx.qibla;
+      document.getElementById('imsak-time').textContent = ctx.times.Imsak;
+      document.getElementById('syuruq-time').textContent = ctx.times.Terbit;
+
+      const sourceBadge = document.getElementById('source-badge');
+      const accBadge = document.getElementById('gps-accuracy-badge');
+
+      if (state.mode === 'gps' && state.gps) {
+        sourceBadge.textContent = 'GPS + Astronomi';
+        sourceBadge.className = 'rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200';
+        accBadge.textContent = state.gps.accuracy
+          ? `Akurasi GPS ±${Math.round(state.gps.accuracy)} m`
+          : 'Koordinat GPS';
+      } else {
+        sourceBadge.textContent = 'Jadwal Shalat';
+        sourceBadge.className = 'rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300';
+        accBadge.textContent = 'Koordinat Referensi';
+      }
+    }
+
+    async function reverseGeocode(lat, lon) {
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=14&addressdetails=1`,
+          { headers: { 'Accept-Language': 'id' } }
+        );
+        if (!res.ok) throw new Error('Reverse geocode gagal');
+        const data = await res.json();
+        const addr = data.address || {};
+        const locality = addr.suburb || addr.village || addr.town || addr.city || addr.county || '';
+        const region = addr.city || addr.state || addr.country || '';
+
+        if (locality && region && locality.toLowerCase() !== region.toLowerCase()) {
+          return `${locality}, ${region}`;
+        }
+        return locality || region || data.display_name?.split(',').slice(0, 2).join(', ') || `Lokasi (${lat.toFixed(2)}, ${lon.toFixed(2)})`;
+      } catch {
+        return `Koordinat ${Math.abs(lat).toFixed(3)}°${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(3)}°${lon >= 0 ? 'E' : 'W'}`;
+      }
+    }
+
+    async function fetchElevationFallback(lat, lon) {
+      try {
+        const res = await fetch(
+          `https://api.open-elevation.com/api/v1/lookup?locations=${encodeURIComponent(lat)},${encodeURIComponent(lon)}`
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        const elev = data?.results?.[0]?.elevation;
+        return typeof elev === 'number' ? elev : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function requestGpsLocation() {
+      unlockAudioContext();
+      if (!('geolocation' in navigator)) {
+        showToast('Perangkat/browser tidak mendukung GPS.');
+        return;
+      }
+
+      const gpsText = document.getElementById('gps-text');
+      const gpsIcon = document.getElementById('gps-icon');
+      gpsText.textContent = 'Mencari GPS...';
+      gpsIcon.classList.add('animate-spin');
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const { latitude: lat, longitude: lon, altitude, accuracy } = pos.coords;
+          const tzInfo = detectTimezoneInfo(lon);
+          const qibla = calculateQibla(lat, lon);
+          const coordsStr = formatCoords(lat, lon);
+
+          let finalAltitude = typeof altitude === 'number' && !Number.isNaN(altitude) ? altitude : null;
+          const placeTitle = await reverseGeocode(lat, lon);
+          if (finalAltitude === null) {
+            const fetchedElev = await fetchElevationFallback(lat, lon);
+            if (fetchedElev !== null) finalAltitude = fetchedElev;
+          }
+
+          state.mode = 'gps';
+          state.gps = {
+            lat,
+            lon,
+            altitude: finalAltitude ?? 0,
+            accuracy,
+            placeTitle,
+            tzShort: tzInfo.short,
+            ianaTz: tzInfo.ianaTz,
+            qibla,
+            coordsStr
+          };
+
+          gpsText.textContent = 'GPS Aktif';
+          gpsIcon.classList.remove('animate-spin');
+
+          updateDates();
+          renderStaticMeta();
+          tick();
+          showToast(`Jadwal dihitung astronomis untuk ${placeTitle}`);
+        },
+        (err) => {
+          gpsText.textContent = 'Lokasi GPS';
+          gpsIcon.classList.remove('animate-spin');
+          let msg = 'Gagal mengakses GPS HP.';
+          if (err.code === 1) msg = 'Izin lokasi ditolak. Aktifkan izin lokasi di browser/HP.';
+          else if (err.code === 2) msg = 'Sinyal GPS tidak tersedia saat ini.';
+          else if (err.code === 3) msg = 'Waktu pencarian GPS habis, coba lagi.';
+          showToast(msg);
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+      );
+    }
+
+    function checkPrayerTriggers(now, ctx, events, nowSec) {
+      if (!state.reminder) return;
+      const dateKey = getDateKeyInZone(now, ctx.ianaTz);
+
+      events.forEach((ev) => {
+        const triggerKey = `${dateKey}:${ev.key}:${ev.timeStr}`;
+        if (nowSec >= ev.sec && nowSec <= ev.sec + 2 && !state.triggeredKeys.has(triggerKey)) {
+          state.triggeredKeys.add(triggerKey);
+          sendBrowserNotification(ev.key, ev.timeStr, ctx.placeTitle);
+          if (ev.key !== 'Imsak') {
+            triggerAdzanPlayback(ev.key, ev.timeStr);
+          } else {
+            showToast(`Telah masuk waktu Imsak (${ev.timeStr})`);
+          }
+        }
+      });
+    }
+
+    function tick() {
+      const now = new Date();
+      const ctx = getCurrentLocationContext(now);
+      const { h, m, s, formatted } = getTimePartsInZone(now, ctx.ianaTz);
+      document.getElementById('live-clock').textContent = formatted;
+
+      const nowSec = h * 3600 + m * 60 + s;
+
+      const events = PRAYERS.map((p) => {
+        const sec = Math.max(0, Math.min(86399, Math.round(ctx.hours[p.key] * 3600)));
+        return { ...p, timeStr: ctx.times[p.key], sec };
+      });
+
+      checkPrayerTriggers(now, ctx, events, nowSec);
+
+      let nextIdx = events.findIndex((e) => e.sec > nowSec);
+      let isNextDay = false;
+      if (nextIdx === -1) {
+        nextIdx = 0;
+        isNextDay = true;
+      }
+
+      const nextPrayer = events[nextIdx];
+      const prevIdx = (nextIdx - 1 + events.length) % events.length;
+      const prevPrayer = events[prevIdx];
+
+      const targetSec = isNextDay ? nextPrayer.sec + 86400 : nextPrayer.sec;
+      const diffSec = Math.max(0, targetSec - nowSec);
+
+      const remH = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+      const remM = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+      const remS = String(diffSec % 60).padStart(2, '0');
+
+      document.getElementById('next-prayer-name').textContent = nextPrayer.key;
+      document.getElementById('next-prayer-time').textContent = nextPrayer.timeStr;
+      document.getElementById('countdown-display').textContent = `${remH}:${remM}:${remS}`;
+
+      const prevSecAdjusted = (prevIdx > nextIdx || (prevIdx === events.length - 1 && nextIdx === 0 && !isNextDay))
+        ? prevPrayer.sec - 86400
+        : prevPrayer.sec;
+      const span = Math.max(1, targetSec - prevSecAdjusted);
+      const elapsed = Math.min(span, Math.max(0, nowSec - prevSecAdjusted));
+      const pct = Math.round((elapsed / span) * 100);
+
+      document.getElementById('prev-prayer-label').textContent = `Sebelumnya: ${prevPrayer.key} (${prevPrayer.timeStr})`;
+      document.getElementById('next-prayer-label').textContent = `Berikutnya: ${nextPrayer.key} (${nextPrayer.timeStr})`;
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+      document.getElementById('day-progress-bar').style.width = `${pct}%`;
+
+      const grid = document.getElementById('prayer-grid');
+      grid.innerHTML = events.map((ev, idx) => {
+        const isNext = idx === nextIdx;
+        const isPassed = !isNextDay && ev.sec <= nowSec && idx !== nextIdx;
+
+        return `
+          <article class="glass-card rounded-2xl p-5 flex flex-col justify-between ${isNext ? 'active-prayer-card' : ''} ${isPassed ? 'opacity-65' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl ${isNext ? 'bg-emerald-400 text-slate-950' : 'bg-white/5 text-emerald-400'}">
+                <i data-lucide="${ev.icon}" class="h-5 w-5"></i>
+              </div>
+              <span class="text-base font-semibold text-amber-300/90 select-none">${ev.arabic}</span>
+            </div>
+
+            <div class="my-4">
+              <div class="flex items-center gap-2">
+                <h4 class="text-base font-bold text-white">${ev.key}</h4>
+                ${isNext ? '<span class="rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 text-[10px] font-bold uppercase">Berikutnya</span>' : ''}
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">${ev.desc}</p>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="font-mono text-2xl font-bold tracking-tight ${isNext ? 'text-emerald-300' : 'text-white'} tabular-nums">
+                ${ev.timeStr}
+              </span>
+              <span class="text-[11px] font-medium ${isPassed ? 'text-slate-500' : 'text-slate-400'}">
+                ${isPassed ? 'Terlewat' : isNext ? 'Menanti' : 'Mendatang'}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    gpsBtn.addEventListener('click', requestGpsLocation);
+
+    citySelect.addEventListener('change', (e) => {
+      unlockAudioContext();
+      state.mode = 'city';
+      state.city = e.target.value;
+      document.getElementById('gps-text').textContent = 'Lokasi GPS';
+      updateDates();
+      renderStaticMeta();
+      tick();
+      showToast(`Kota diubah ke ${CITIES[state.city].name}`);
+    });
+
+    methodSelect.addEventListener('change', (e) => {
+      unlockAudioContext();
+      state.method = e.target.value;
+      renderStaticMeta();
+      tick();
+      showToast('Sudut astronomi metode diperbarui');
+    });
+
+    reminderBtn.addEventListener('click', async () => {
+      unlockAudioContext();
+      state.reminder = !state.reminder;
+      const textEl = document.getElementById('reminder-text');
+      const iconEl = document.getElementById('reminder-icon');
+
+      if (state.reminder) {
+        const perm = await requestBrowserNotificationPermission();
+        textEl.textContent = 'Adzan & Notif Aktif';
+        iconEl.setAttribute('data-lucide', 'volume-2');
+        iconEl.classList.remove('text-slate-400');
+        iconEl.classList.add('text-emerald-400');
+        reminderBtn.className = 'inline-flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2 text-xs sm:text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20 transition cursor-pointer';
+        updateNotifStatusNote();
+        if (perm === 'granted') {
+          showToast('Notifikasi browser & adzan otomatis aktif');
+        } else if (perm === 'denied') {
+          showToast('Adzan aktif (notifikasi browser diblokir)');
+        } else {
+          showToast('Adzan otomatis diaktifkan');
+        }
+      } else {
+        stopAdzanSound(true);
+        textEl.textContent = 'Hening';
+        iconEl.setAttribute('data-lucide', 'volume-x');
+        iconEl.classList.remove('text-emerald-400');
+        iconEl.classList.add('text-slate-400');
+        reminderBtn.className = 'inline-flex items-center gap-2 rounded-xl border border-white/10 bg-slate-900/90 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:border-white/20 transition cursor-pointer';
+        updateNotifStatusNote();
+        showToast('Notifikasi & suara adzan dimatikan');
+      }
+      lucide.createIcons();
+    });
+
+    audioActionBtn.addEventListener('click', () => {
+      if (state.isPlayingAdzan) {
+        stopAdzanSound(false);
+      } else {
+        const nextName = document.getElementById('next-prayer-name').textContent || 'Dzuhur';
+        const nextTime = document.getElementById('next-prayer-time').textContent || '--:--';
+        triggerAdzanPlayback(nextName, nextTime);
+        showToast(`Memutar contoh suara adzan (${nextName})`);
+      }
+    });
+
+    stopAdzanBannerBtn.addEventListener('click', () => stopAdzanSound(false));
+
+    // Inisialisasi
+    updateNotifStatusNote();
+    updateDates();
+    renderStaticMeta();
+    tick();
+    setInterval(tick, 1000);
+    lucide.createIcons();
+  </script>
+</body>
+</html>
