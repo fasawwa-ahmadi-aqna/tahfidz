@@ -853,7 +853,7 @@
 		if (lockedNow) {
 		  el.compassRing.classList.add('compass-locked');
 		  el.qiblaLockBadge.classList.remove('hidden');
-		  el.compassStatus.textContent = `Arah kiblat terkunci (${Math.round(activeHeading)}°). HP sudah menghadap Kiblat.`;
+		  el.compassStatus.innerHTML = `Arah kiblat terkunci (${Math.round(activeHeading)}°).<br><strong>HP sudah menghadap Kiblat.</strong>`;
 
 		  if (!state.isQiblaLocked) {
 			state.isQiblaLocked = true;
@@ -863,7 +863,7 @@
 		  state.isQiblaLocked = false;
 		  el.compassRing.classList.remove('compass-locked');
 		  el.qiblaLockBadge.classList.add('hidden');
-		  el.compassStatus.textContent = `Kompas aktif (${Math.round(activeHeading)}°). Putar HP hingga jarum hijau lurus ke atas.`;
+		  el.compassStatus.innerHTML = `Kompas aktif (${Math.round(activeHeading)}°). <br><strong>Putar HP hingga jarum hijau lurus ke atas.</strong>`;
 		}
 	  } else {
 		state.isQiblaLocked = false;
