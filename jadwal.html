@@ -120,6 +120,7 @@
     </section>
 
     <!-- Notification & Adzan Audio Controls -->
+    <!-- Notification & Adzan Audio Controls -->
     <section class="glass rounded-2xl p-3.5 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
         <div>
@@ -135,13 +136,23 @@
         </button>
       </div>
 
-      <div class="flex items-center justify-between pt-2 border-t border-white/10 gap-2">
+      <div class="flex flex-wrap items-center justify-between pt-2 border-t border-white/10 gap-2">
         <label class="inline-flex items-center gap-2 cursor-pointer select-none">
           <input id="toggleAdzanSound" type="checkbox" checked class="accent-emerald-400 w-4 h-4 rounded" />
           <span class="text-xs text-slate-200 font-medium">Suara Adzan Otomatis</span>
         </label>
 
         <div class="flex items-center gap-1.5">
+          <select
+            id="adzanVoiceSelect"
+            aria-label="Pilih suara adzan"
+            class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-slate-200 focus:outline-none focus:border-emerald-400"
+			hidden
+          >
+            <option value="makkah" selected>Makkah (MP3)</option>
+            <option value="madinah">Madinah (MP3)</option>
+            <option value="chime">Chime Bawaan</option>
+          </select>
           <button
             id="btnTestAdzan"
             type="button"
@@ -337,7 +348,35 @@
       currentDayKey: '',
       audioCtx: null,
       stopAudioFlag: false,
+	  adzanVoice: 'makkah',
+	  adzanAudio: null,
+	  adzanFallbackTimer: null,
     };
+	
+	const ADZAN_STORAGE_KEY = 'fazz_mawaqit_adzan_voice';
+
+	const ADZAN_PROFILES = {
+	  makkah: {
+		label: 'Makkah',
+		tracks: {
+		  Fajr: 'adzan.mp3',
+		  Dhuhr: 'adzan.mp3',
+		  Asr: 'adzan.mp3',
+		  Maghrib: 'adzan.mp3',
+		  Isha: 'adzan.mp3',
+		},
+	  },
+	  madinah: {
+		label: 'Madinah',
+		tracks: {
+		  Fajr: 'adzan.mp3',
+		  Dhuhr: 'adzan.mp3',
+		  Asr: 'adzan.mp3',
+		  Maghrib: 'adzan.mp3',
+		  Isha: 'adzan.mp3',
+		},
+	  },
+	};
 
     const el = {
       dzikirTicker: document.getElementById('dzikirTicker'),
@@ -373,6 +412,7 @@
       toggleAdzanSound: document.getElementById('toggleAdzanSound'),
       btnTestAdzan: document.getElementById('btnTestAdzan'),
       btnStopAdzan: document.getElementById('btnStopAdzan'),
+	  adzanVoiceSelect: document.getElementById('adzanVoiceSelect'),
     };
 
     function startDzikirTicker() {
@@ -564,6 +604,22 @@
       osc.stop(ctx.currentTime + startOffset + duration + 0.05);
     }
 
+    function loadSavedAdzanVoice() {
+      let saved = 'makkah';
+      try {
+        const val = localStorage.getItem(ADZAN_STORAGE_KEY);
+        if (val && (ADZAN_PROFILES[val] || val === 'chime')) {
+          saved = val;
+        }
+      } catch {
+        // Abaikan jika storage diblokir
+      }
+      state.adzanVoice = saved;
+      if (el.adzanVoiceSelect) {
+        el.adzanVoiceSelect.value = saved;
+      }
+    }
+
     function playAdzanChime(prayerLabel = 'Waktu Shalat') {
       const ctx = ensureAudioContext();
       if (!ctx) return;
@@ -589,15 +645,60 @@
       });
 
       const totalMs = (cursor + 1) * 1000;
-      setTimeout(() => {
-        el.btnStopAdzan.classList.add('hidden');
+      clearTimeout(state.adzanFallbackTimer);
+      state.adzanFallbackTimer = setTimeout(() => {
+        if (!state.adzanAudio) el.btnStopAdzan.classList.add('hidden');
       }, totalMs);
 
-      showStatus(`Memutar panggilan adzan untuk ${prayerLabel} (${el.locationName.textContent}).`, 'info');
+      showStatus(`Memutar chime adzan untuk ${prayerLabel} (${el.locationName.textContent}).`, 'info');
+    }
+
+    function playAdzanSound(prayerKey = 'Dhuhr', prayerLabel = 'Waktu Shalat') {
+      stopAdzanSound();
+      const voice = state.adzanVoice || 'makkah';
+
+      if (voice === 'chime') {
+        playAdzanChime(prayerLabel);
+        return;
+      }
+
+      const profile = ADZAN_PROFILES[voice] || ADZAN_PROFILES.makkah;
+      const src = profile.tracks[prayerKey] || profile.tracks.Dhuhr;
+
+      const audio = new Audio(src);
+      audio.preload = 'auto';
+      state.adzanAudio = audio;
+      el.btnStopAdzan.classList.remove('hidden');
+
+      audio.onended = () => {
+        state.adzanAudio = null;
+        el.btnStopAdzan.classList.add('hidden');
+      };
+
+      audio.onerror = () => {
+        state.adzanAudio = null;
+        playAdzanChime(prayerLabel);
+      };
+
+      audio.play().catch(() => {
+        state.adzanAudio = null;
+        playAdzanChime(prayerLabel);
+      });
+
+      showStatus(`Memutar adzan ${profile.label} (${prayerKey}) untuk ${prayerLabel}.`, 'info');
     }
 
     function stopAdzanSound() {
       state.stopAudioFlag = true;
+      clearTimeout(state.adzanFallbackTimer);
+      state.adzanFallbackTimer = null;
+
+      if (state.adzanAudio) {
+        state.adzanAudio.pause();
+        state.adzanAudio.currentTime = 0;
+        state.adzanAudio = null;
+      }
+
       el.btnStopAdzan.classList.add('hidden');
       if (state.audioCtx) {
         state.audioCtx.close().catch(() => {});
@@ -620,11 +721,24 @@
       }
 
       if (el.toggleAdzanSound.checked && item.adzan) {
-        playAdzanChime(item.label);
+        playAdzanSound(item.key, item.label);
       } else {
         showStatus(`${title} — ${body}`, 'info');
       }
     }
+
+    el.adzanVoiceSelect.addEventListener('change', (e) => {
+      state.adzanVoice = e.target.value;
+      try {
+        localStorage.setItem(ADZAN_STORAGE_KEY, state.adzanVoice);
+      } catch {
+        // Abaikan jika storage diblokir
+      }
+      stopAdzanSound();
+    });
+
+    el.btnTestAdzan.addEventListener('click', () => playAdzanSound('Dhuhr', 'Uji Coba Dzuhur'));
+	
 
     function showStatus(msg, type = 'info') {
       el.statusBanner.classList.remove('hidden', 'bg-amber-500/15', 'border-amber-400/40', 'text-amber-200', 'bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200');
@@ -994,7 +1108,7 @@
     el.btnLocate.addEventListener('click', requestGPS);
     el.btnCompass.addEventListener('click', enableDeviceCompass);
     el.btnEnableNotif.addEventListener('click', requestNotificationPermission);
-    el.btnTestAdzan.addEventListener('click', () => playAdzanChime('Uji Coba'));
+    
     el.btnStopAdzan.addEventListener('click', stopAdzanSound);
     el.btnFindMosques.addEventListener('click', findNearbyMosques);
 
