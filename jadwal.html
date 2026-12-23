@@ -351,6 +351,7 @@
 	  adzanVoice: 'makkah',
 	  adzanAudio: null,
 	  adzanFallbackTimer: null,
+	  smoothedHeading: null,
     };
 	
 	const ADZAN_STORAGE_KEY = 'fazz_mawaqit_adzan_voice';
@@ -809,82 +810,168 @@
       }
     }
 
-    function updateCompassUI() {
-      if (state.qiblaBearing == null) return;
-      const deg = state.qiblaBearing;
-      el.qiblaDegBadge.textContent = `${deg.toFixed(1)}° U`;
-      el.qiblaAngleText.textContent = `${deg.toFixed(1)}° dari Utara`;
+	// Ganti fungsi kompas dengan ini:
+	function normalizeDeg(deg) {
+	  return ((deg % 360) + 360) % 360;
+	}
 
-      if (state.compassActive && state.deviceHeading != null) {
-        const dialRotation = -state.deviceHeading;
-        const needleRotation = deg - state.deviceHeading;
-        el.compassDial.style.transform = `rotate(${dialRotation}deg)`;
-        el.qiblaNeedle.style.transform = `rotate(${needleRotation}deg)`;
+	function lerpAngleDeg(current, target, factor = 0.22) {
+	  if (current == null) return normalizeDeg(target);
+	  const diff = ((target - current + 540) % 360) - 180;
+	  return normalizeDeg(current + diff * factor);
+	}
 
-        const delta = smallestAngleDiffDeg(state.deviceHeading, deg);
-        const lockedNow = delta <= QIBLA_LOCK_THRESHOLD_DEG;
+	function setCompassButtonUI(isActive) {
+	  if (!el.btnCompass) return;
+	  if (isActive) {
+		el.btnCompass.textContent = 'Nonaktifkan Kompas';
+		el.btnCompass.className =
+		  'mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 px-3 py-1.5 rounded-xl transition';
+	  } else {
+		el.btnCompass.textContent = 'Aktifkan Kompas HP';
+		el.btnCompass.className =
+		  'mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 px-3 py-1.5 rounded-xl transition';
+	  }
+	}
 
-        if (lockedNow) {
-          el.compassRing.classList.add('compass-locked');
-          el.qiblaLockBadge.classList.remove('hidden');
-          el.compassStatus.textContent = `Arah kiblat terkunci (${Math.round(state.deviceHeading)}°). HP sudah menghadap Kiblat.`;
+	function updateCompassUI() {
+	  if (state.qiblaBearing == null) return;
+	  const deg = normalizeDeg(state.qiblaBearing);
+	  el.qiblaDegBadge.textContent = `${deg.toFixed(1)}° U`;
+	  el.qiblaAngleText.textContent = `${deg.toFixed(1)}° dari Utara`;
 
-          if (!state.isQiblaLocked) {
-            state.isQiblaLocked = true;
-            triggerSoftVibrate();
-          }
-        } else {
-          state.isQiblaLocked = false;
-          el.compassRing.classList.remove('compass-locked');
-          el.qiblaLockBadge.classList.add('hidden');
-          el.compassStatus.textContent = `Kompas aktif (${Math.round(state.deviceHeading)}°). Putar HP hingga jarum hijau lurus ke atas.`;
-        }
-      } else {
-        state.isQiblaLocked = false;
-        el.compassRing.classList.remove('compass-locked');
-        el.qiblaLockBadge.classList.add('hidden');
-        el.compassDial.style.transform = 'rotate(0deg)';
-        el.qiblaNeedle.style.transform = `rotate(${deg}deg)`;
-      }
-    }
+	  const activeHeading = state.smoothedHeading ?? state.deviceHeading;
 
-    function handleOrientation(event) {
-      let heading = null;
-      if (typeof event.webkitCompassHeading === 'number' && !Number.isNaN(event.webkitCompassHeading)) {
-        heading = event.webkitCompassHeading;
-      } else if (typeof event.alpha === 'number') {
-        heading = (360 - event.alpha) % 360;
-      }
+	  if (state.compassActive && activeHeading != null) {
+		const dialRotation = -activeHeading;
+		const needleRotation = deg - activeHeading;
+		el.compassDial.style.transform = `rotate(${dialRotation}deg)`;
+		el.qiblaNeedle.style.transform = `rotate(${needleRotation}deg)`;
 
-      if (heading !== null) {
-        state.deviceHeading = heading;
-        state.compassActive = true;
-        updateCompassUI();
-      }
-    }
+		const delta = smallestAngleDiffDeg(activeHeading, deg);
+		const lockedNow = delta <= QIBLA_LOCK_THRESHOLD_DEG;
 
-    async function enableDeviceCompass() {
-      if (!window.DeviceOrientationEvent) {
-        el.compassStatus.textContent = 'Perangkat tidak mendukung sensor kompas. Jarum tetap menunjuk sudut kiblat dari Utara.';
-        return;
-      }
+		if (lockedNow) {
+		  el.compassRing.classList.add('compass-locked');
+		  el.qiblaLockBadge.classList.remove('hidden');
+		  el.compassStatus.textContent = `Arah kiblat terkunci (${Math.round(activeHeading)}°). HP sudah menghadap Kiblat.`;
 
-      try {
-        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-          const permission = await DeviceOrientationEvent.requestPermission();
-          if (permission !== 'granted') {
-            el.compassStatus.textContent = 'Izin sensor kompas ditolak. Jarum tetap menunjuk sudut kiblat dari Utara.';
-            return;
-          }
-        }
-        window.addEventListener('deviceorientationabsolute', handleOrientation, true);
-        window.addEventListener('deviceorientation', handleOrientation, true);
-        el.btnCompass.textContent = 'Kompas Aktif';
-        el.compassStatus.textContent = 'Memindai orientasi HP... jauhkan dari casing magnet.';
-      } catch {
-        el.compassStatus.textContent = 'Gagal mengaktifkan kompas. Jarum tetap menunjuk sudut kiblat dari Utara.';
-      }
-    }
+		  if (!state.isQiblaLocked) {
+			state.isQiblaLocked = true;
+			triggerSoftVibrate();
+		  }
+		} else {
+		  state.isQiblaLocked = false;
+		  el.compassRing.classList.remove('compass-locked');
+		  el.qiblaLockBadge.classList.add('hidden');
+		  el.compassStatus.textContent = `Kompas aktif (${Math.round(activeHeading)}°). Putar HP hingga jarum hijau lurus ke atas.`;
+		}
+	  } else {
+		state.isQiblaLocked = false;
+		el.compassRing.classList.remove('compass-locked');
+		el.qiblaLockBadge.classList.add('hidden');
+		el.compassDial.style.transform = 'rotate(0deg)';
+		el.qiblaNeedle.style.transform = `rotate(${deg}deg)`;
+	  }
+	}
+
+	function extractHeading(event) {
+	  if (typeof event.webkitCompassHeading === 'number' && !Number.isNaN(event.webkitCompassHeading)) {
+		return normalizeDeg(event.webkitCompassHeading);
+	  }
+
+	  const isAbsoluteEvent = event.type === 'deviceorientationabsolute' || event.absolute === true;
+	  if (typeof event.alpha === 'number' && !Number.isNaN(event.alpha)) {
+		// Jika perangkat tidak mengirim event absolut sama sekali, fallback ke alpha biasa
+		if (!isAbsoluteEvent && state._hasAbsoluteEvent) return null;
+		if (event.type === 'deviceorientationabsolute') state._hasAbsoluteEvent = true;
+		return normalizeDeg(360 - event.alpha);
+	  }
+
+	  return null;
+	}
+
+	function handleOrientation(event) {
+	  if (!state.compassActive) return;
+	  const heading = extractHeading(event);
+	  if (heading === null) return;
+
+	  state.deviceHeading = heading;
+	  state.smoothedHeading = lerpAngleDeg(state.smoothedHeading, heading, 0.25);
+	  updateCompassUI();
+	}
+
+	function disableDeviceCompass() {
+	  window.removeEventListener('deviceorientationabsolute', handleOrientation, true);
+	  window.removeEventListener('deviceorientation', handleOrientation, true);
+
+	  state.compassActive = false;
+	  state.deviceHeading = null;
+	  state.smoothedHeading = null;
+	  state.isQiblaLocked = false;
+	  state._hasAbsoluteEvent = false;
+
+	  setCompassButtonUI(false);
+	  el.compassStatus.textContent =
+		'Kompas HP dinonaktifkan. Jarum hijau tetap menunjukkan sudut kiblat dari Utara.';
+	  updateCompassUI();
+	}
+
+	async function enableDeviceCompass() {
+	  if (!window.DeviceOrientationEvent) {
+		el.compassStatus.textContent =
+		  'Perangkat tidak mendukung sensor kompas. Jarum tetap menunjuk sudut kiblat dari Utara.';
+		return;
+	  }
+
+	  if (!window.isSecureContext && location.hostname !== 'localhost') {
+		el.compassStatus.textContent =
+		  'Sensor kompas membutuhkan koneksi HTTPS (atau localhost/WebView aman).';
+		return;
+	  }
+
+	  try {
+		if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+		  const permission = await DeviceOrientationEvent.requestPermission();
+		  if (permission !== 'granted') {
+			el.compassStatus.textContent =
+			  'Izin sensor kompas ditolak. Jarum tetap menunjuk sudut kiblat dari Utara.';
+			return;
+		  }
+		}
+
+		// Bersihkan dulu agar tidak dobel listener
+		window.removeEventListener('deviceorientationabsolute', handleOrientation, true);
+		window.removeEventListener('deviceorientation', handleOrientation, true);
+
+		state._hasAbsoluteEvent = false;
+		state.smoothedHeading = null;
+		state.compassActive = true;
+
+		window.addEventListener('deviceorientationabsolute', handleOrientation, true);
+		window.addEventListener('deviceorientation', handleOrientation, true);
+
+		setCompassButtonUI(true);
+		el.compassStatus.textContent = 'Memindai orientasi HP... jauhkan dari casing magnet.';
+	  } catch {
+		disableDeviceCompass();
+		el.compassStatus.textContent =
+		  'Gagal mengaktifkan kompas. Jarum tetap menunjuk sudut kiblat dari Utara.';
+	  }
+	}
+
+	function toggleDeviceCompass() {
+	  if (state.compassActive) {
+		disableDeviceCompass();
+	  } else {
+		enableDeviceCompass();
+	  }
+	}
+
+	// Ganti listener tombol:
+	el.btnCompass.removeEventListener('click', enableDeviceCompass);
+	el.btnCompass.addEventListener('click', toggleDeviceCompass);
+    
 
     async function reverseGeocode(lat, lng, fallbackName) {
       try {
@@ -1106,7 +1193,7 @@
     }
 
     el.btnLocate.addEventListener('click', requestGPS);
-    el.btnCompass.addEventListener('click', enableDeviceCompass);
+    
     el.btnEnableNotif.addEventListener('click', requestNotificationPermission);
     
     el.btnStopAdzan.addEventListener('click', stopAdzanSound);
