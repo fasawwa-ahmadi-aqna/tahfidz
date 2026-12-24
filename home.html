@@ -1060,6 +1060,27 @@
       opacity: 1;
       transform: translateY(0);
     }
+	@keyframes dzikirFadeCycle {
+      0% {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      15% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      82% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
+    .dzikir-fade-infinite {
+      animation: dzikirFadeCycle 3.2s ease-in-out infinite;
+    }  
   </style>
 </head>
 <body class="relative selection:bg-sky-400/30 selection:text-sky-100">
@@ -1189,7 +1210,9 @@
           <img src="fazz_celestia2.png" alt="Fazz Celestia" style="width: 120px; height: auto; border-radius: 50%; opacity: 0.9" />
         </div>
         <div class="orbit-center-title">Fazz Celestia</div>
-        <div class="orbit-center-sub">Digital Platform</div>
+        <span id="dzikirTicker" class="dzikir-fade-infinite text-base font-semibold text-lime-300/95 tracking-wide">
+			Subhanallah
+		</span>
       </div>
 
       <div class="orbit-spinner" id="orbitSpinner">
@@ -1779,8 +1802,37 @@
       { key: 'fazz-messenger', title: 'Fazz Messenger', icon: 'message-circle', bg: 'rgba(14,165,233,0.15)', border: 'rgba(56,189,248,0.35)', iconColor: '#7dd3fc', ring: 2 },
     ];
 
+	const DZIKIR_LIST = [
+      'Subhanallah',
+      'Alhamdulillah',
+      'Laa ilaha illallah',
+      'Allahu Akbar',
+    ];
+
     const orbitSystem = document.querySelector('.orbit-system');
     const orbitInner = document.getElementById('orbitInner');
+	const el = {
+      dzikirTicker: document.getElementById('dzikirTicker'),
+	}
+	const dzikirState = {
+	  dzikirIndex: 0,
+	  dzikirInterval: null,
+	};
+
+	function startDzikirTicker() {
+	  if (!el.dzikirTicker) return;
+
+	  el.dzikirTicker.textContent = DZIKIR_LIST[dzikirState.dzikirIndex];
+	  if (dzikirState.dzikirInterval) clearInterval(dzikirState.dzikirInterval);
+
+	  dzikirState.dzikirInterval = setInterval(() => {
+		dzikirState.dzikirIndex = (dzikirState.dzikirIndex + 1) % DZIKIR_LIST.length;
+		el.dzikirTicker.classList.remove('dzikir-fade-infinite');
+		void el.dzikirTicker.offsetWidth; // trigger reflow agar animasi terulang
+		el.dzikirTicker.textContent = DZIKIR_LIST[dzikirState.dzikirIndex];
+		el.dzikirTicker.classList.add('dzikir-fade-infinite');
+	  }, 3200);
+	}  
 
     function computeOrbitRadii() {
       const containerW = orbitSystem.clientWidth;
@@ -3793,6 +3845,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       playLogoSplash();
+	  startDzikirTicker();	
     });
   </script>
 </body>
